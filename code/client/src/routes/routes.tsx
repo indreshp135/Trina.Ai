@@ -7,6 +7,7 @@ import { LandingPageContainer } from '@/pages/Landing.page';
 import { CreateEditJob } from '@/components/CreateEditJob';
 import { JobList } from '@/components/JobList';
 import { JobView } from '@/components/JobView';
+import { InterviewPage } from '@/pages/Interview.page';
 
 export const publicRoutes = [
   {
@@ -18,6 +19,11 @@ export const publicRoutes = [
     url: '/auth',
     component: <AuthPageContainer />,
     name: 'AuthPageContainer',
+  },
+  {
+    url: '/interview',
+    component: <InterviewPage />,
+    name: 'InterviewPage',
   },
 ];
 

@@ -37,8 +37,11 @@
     "@tiptap/starter-kit": "^2.2.4",
     "axios": "^1.6.7",
     "clsx": "^2.1.0",
+    "ffmpeg-extract-audio": "^1.0.2",
     "react": "^18.2.0",
+    "react-countdown-circle-timer": "^3.2.1",
     "react-dom": "^18.2.0",
+    "react-record-webcam": "^1.1.0",
     "react-router-dom": "^6.22.2"
   },
   "devDependencies": {
