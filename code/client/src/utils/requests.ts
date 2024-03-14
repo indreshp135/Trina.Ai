@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { LOGIN_URL, LOGOUT_URL, USER_URL } from './urls';
+import { LOGIN_URL, LOGOUT_URL, USER_URL, REGISTER_URL } from './urls';
 
 // requestConfig
 const requestConfig = () => ({
@@ -12,11 +12,11 @@ const requestConfig = () => ({
 });
 
 // auth requests
-export const loginRequest = ({ name, password }: LoginRequestDataType) =>
+export const loginRequest = ({ email, password }: LoginRequestDataType) =>
   axios.post(
     LOGIN_URL,
     {
-      name,
+      email,
       password,
     },
     requestConfig()
@@ -25,3 +25,15 @@ export const loginRequest = ({ name, password }: LoginRequestDataType) =>
 export const logoutRequest = () => axios.post(LOGOUT_URL, {}, requestConfig());
 
 export const userRequest = () => axios.get(USER_URL, requestConfig());
+
+export const registerRequest = ({ name, password, role, email }: RegisterRequestDataType) =>
+  axios.post(
+    REGISTER_URL,
+    {
+      name,
+      password,
+      role,
+      email,
+    },
+    requestConfig()
+  );

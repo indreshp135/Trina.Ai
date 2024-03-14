@@ -1,8 +1,6 @@
 interface LoginRequestDataType {
-  name: string;
   password: string;
-  role?: string;
-  email?: string;
+  email: string;
 }
 
 interface LoginResponseDataType {
@@ -13,6 +11,12 @@ interface LoginResponseDataType {
 interface UserDataType {
   name: string;
   email: string;
-  name: string;
   role: string;
+}
+
+interface RegisterRequestDataType {
+  name: string;
+  password: string;
+  role: string;
+  email: string;
 }

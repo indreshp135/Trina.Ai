@@ -1,9 +1,6 @@
 import { useToggle, upperFirst } from '@mantine/hooks';
 import { useForm } from '@mantine/form';
-import {
-  useEffect,
-  //useState
-} from 'react';
+import { useEffect } from 'react';
 import {
   TextInput,
   Title,
@@ -11,18 +8,18 @@ import {
   Group,
   Button,
   Anchor,
-  // Select,
+  Select,
   Stack,
   Container,
   Center,
   PasswordInput,
 } from '@mantine/core';
-// import { notifications } from '@mantine/notifications';
+import { notifications } from '@mantine/notifications';
 import { useNavigate } from 'react-router-dom';
-// import { getRolesRequest, registerRequest } from '../../utils/requests';
 import { DotLottiePlayer } from '@dotlottie/react-player';
+import { registerRequest } from '../../utils/requests';
 import { useAuth } from '../../hooks/useAuth';
-// import { useLoading } from '../../hooks/useLoading';
+import { useLoading } from '../../hooks/useLoading';
 // import { navLinks } from '../../routes/navLinks';
 import classes from './style.module.css';
 
@@ -30,41 +27,14 @@ export function Auth() {
   const [type, toggle] = useToggle(['login', 'register']);
   const navigate = useNavigate();
   const { login, user } = useAuth();
-  // const { request } = useLoading();
-  // const [roles, setRoles] = useState([]);
-
-  // const getAllRoles = async () => {
-  //   try {
-  //     const response = await request(getRolesRequest);
-  //     if (response.status === 200) {
-  //       setRoles(response.data);
-  //     } else {
-  //       notifications.show({
-  //         color: 'red',
-  //         title: 'Error while fetching data',
-  //         message: response.data.message
-  //       });
-  //     }
-  //   } catch (error) {
-  //     notifications.show({
-  //       color: 'red',
-  //       title: 'Error while fetching data',
-  //       message: error.response.data
-  //         && error.response.data.message ? error.response.data.message : error.message
-  //     });
-  //   }
-  // };
-
-  // useEffect(() => {
-  // getAllRoles();
-  // }, []);
+  const { request } = useLoading();
 
   const form = useForm({
     initialValues: {
       email: '',
       name: '',
       password: '',
-      role: 'User',
+      role: 'client',
     },
 
     validate: {
@@ -83,17 +53,15 @@ export function Auth() {
   const submitForm = async () => {
     if (type === 'login') {
       login(form.values);
-      // } else {
-      //   const response = await request(() => registerRequest(
-      //     form.values
-      //   ));
-      //   if (response.status === 201) {
-      //     notifications.show({
-      //       color: 'green',
-      //       type: 'success',
-      //       message: 'Registration successful'
-      //     });
-      //   }
+    } else {
+      const response = await request(() => registerRequest(form.values));
+      if (response.status === 201) {
+        notifications.show({
+          color: 'green',
+          type: 'success',
+          message: 'Registration successful',
+        });
+      }
     }
   };
 
@@ -145,19 +113,24 @@ export function Auth() {
                 error={form.errors.password && 'Password should include at least 6 characters'}
               />
 
-              {/* {type === 'register' && (
+              {type === 'register' && (
                 <Select
                   style={{ marginTop: 20, zIndex: 2 }}
-                  data={roles}
+                  data={[
+                    { label: 'Client', value: 'client' },
+                    { label: 'Admin', value: 'admin' },
+                  ]}
                   placeholder="Set role"
                   label="Role"
                   classNames={classes}
                   value={form.values.role}
                   onChange={(opted) => {
-                    form.setFieldValue('role', opted);
+                    if (opted) {
+                      form.setFieldValue('role', opted);
+                    }
                   }}
                 />
-              )} */}
+              )}
             </Stack>
 
             <Group justify="space-between" mt="xl">

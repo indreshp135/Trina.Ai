@@ -27,12 +27,12 @@ export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => 
   const links = navLinks.map((item) => (
     <a
       className={classes.link}
-      data-active={item.label === active || undefined}
+      data-active={item.link === active || undefined}
       href={item.link}
       key={item.label}
       onClick={(event) => {
         event.preventDefault();
-        setActive(item.label);
+        setActive(item.link);
         if (opened) toggle();
       }}
     >
@@ -42,7 +42,7 @@ export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => 
   ));
 
   return (
-    <nav className={classes.navbar}>
+    <>
       <div className={classes.navbarMain}>{links}</div>
       {opened && (
         <Center>
@@ -73,7 +73,7 @@ export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => 
           <span>Logout</span>
         </UnstyledButton>
       </div>
-    </nav>
+    </>
   );
 }
 

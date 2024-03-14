@@ -1,10 +1,11 @@
-import { AppShell, ScrollArea } from '@mantine/core';
+import { AppShell, ScrollArea, useMantineTheme } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { HeaderMenu } from '@/components/Header';
 import { NavbarMenu } from '@/components/NavBar';
 
 export function GeneralPageContainer({ child }: { child: React.ReactNode }) {
   const [opened, { toggle }] = useDisclosure(false);
+  const theme = useMantineTheme();
   return (
     <AppShell
       header={{ height: 60 }}
@@ -19,7 +20,11 @@ export function GeneralPageContainer({ child }: { child: React.ReactNode }) {
         <HeaderMenu opened={opened} handler={toggle} visible />
       </AppShell.Header>
 
-      <AppShell.Navbar>
+      <AppShell.Navbar
+        style={{
+          padding: theme.spacing.md,
+        }}
+      >
         <NavbarMenu toggle={toggle} opened={opened} />
       </AppShell.Navbar>
 
