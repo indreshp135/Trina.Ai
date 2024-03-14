@@ -15,8 +15,6 @@
     "vitest": "vitest run",
     "vitest:watch": "vitest",
     "test": "npm run typecheck && npm run prettier && npm run lint && npm run vitest && npm run build",
-    "storybook": "storybook dev -p 6006",
-    "storybook:build": "storybook build",
     "postinstall": "husky install"
   },
   "dependencies": {
@@ -43,13 +41,6 @@
     "react-router-dom": "^6.22.2"
   },
   "devDependencies": {
-    "@storybook/addon-essentials": "^7.6.6",
-    "@storybook/addon-interactions": "^7.6.6",
-    "@storybook/addon-links": "^7.6.6",
-    "@storybook/blocks": "^7.6.6",
-    "@storybook/react": "^7.6.6",
-    "@storybook/react-vite": "^7.6.6",
-    "@storybook/testing-library": "^0.2.2",
     "@testing-library/dom": "^9.3.3",
     "@testing-library/jest-dom": "^6.1.5",
     "@testing-library/react": "^14.1.2",
@@ -77,8 +68,6 @@
     "postcss-simple-vars": "^7.0.1",
     "prettier": "^3.1.1",
     "prop-types": "^15.8.1",
-    "storybook": "^7.6.6",
-    "storybook-dark-mode": "^3.0.3",
     "stylelint": "^16.0.2",
     "stylelint-config-standard-scss": "^12.0.0",
     "typescript": "^5.3.3",
