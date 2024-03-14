@@ -1,0 +1,19 @@
+{
+  "relevantSkillsAndExperience": [
+    "Experience with hydraulic components that meet military and FAA regulations",
+    "Utilized skills from LabView Course 1 training for LabView VI programs",
+    "Maintain and calibrate test instruments for certification requirements",
+    "Completed Lean Six Sigma/5s training seminar",
+    "Experience in overseeing high quality standards in production environment"
+  ],
+  "areasForConsideration": [
+    "Direct experience as a Java J2EE developer is not mentioned",
+    "Primary focus has been in aerospace and defense, not software development",
+    "Lacks evidence of software development projects or relevant programming skills related to Java J2EE"
+  ],
+  "overallSummary": "While the candidate demonstrates strong technical abilities in their field, specifically related to testing, maintenance, and quality assurance in aerospace engineering, there is a significant gap in the experience directly related to Java J2EE software development. Their background is impressive for roles within engineering and testing, especially concerning hydraulic and electrical systems, yet they do not seem to have the software development skills or experience required for a Java J2EE developer position.",
+  "rating": 0.2,
+  "confidence": 0.8,
+  "technicalKnowledgeRating": 0.6,
+  "id": "10030015"
+}

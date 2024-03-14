@@ -1,0 +1,10 @@
+{
+  "count": 3,
+  "metadata": { "confidenceScore": 0.87 },
+  "results": [
+    { "id": "10041713", "path": "10041713.pdf", "score": 0.2 },
+    { "id": "3547447", "path": "3547447.pdf", "score": 0.2 },
+    { "id": "10030015", "path": "10030015.pdf", "score": 0.2 }
+  ],
+  "status": "success"
+}

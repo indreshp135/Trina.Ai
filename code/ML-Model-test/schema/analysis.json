@@ -19,13 +19,27 @@
     "rating": {
       "type": "number",
       "minimum": 0,
-      "maximum": 10
+      "maximum": 1,
+      "description": "A number between 0 and 1 representing the rating of the candidate"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A number between 0 and 1 representing the confidence of the rating"
+    },
+    "technicalKnowledgeRating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A number between 0 and 1 representing the technical knowledge of the candidate"
     }
   },
   "required": [
     "relevantSkillsAndExperience",
     "areasForConsideration",
     "overallSummary",
-    "rating"
+    "rating",
+    "confidence"
   ]
 }

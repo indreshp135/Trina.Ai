@@ -142,7 +142,7 @@ venv.bak/
 .mypy_cache/
 .dmypy.json
 dmypy.json
-
+gcp_service_account.json
 # Pyre type checker
 .pyre/
 
