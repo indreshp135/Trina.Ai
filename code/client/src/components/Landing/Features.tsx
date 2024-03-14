@@ -33,7 +33,7 @@ const mockdata = [
   },
 ];
 
-export function Features() {
+export default function Features() {
   const theme = useMantineTheme();
   const features = mockdata.map((feature) => (
     <Card key={feature.title} shadow="md" radius="md" className={classes.card} padding="xl">

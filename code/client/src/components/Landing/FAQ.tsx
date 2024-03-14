@@ -2,7 +2,7 @@ import { Accordion, Grid, Container, Title } from '@mantine/core';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import classes from './FAQ.module.css';
 
-export function FAQ() {
+export default function FAQ() {
   return (
     <div className={classes.wrapper}>
       <Container size="lg">

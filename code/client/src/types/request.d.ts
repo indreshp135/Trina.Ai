@@ -26,6 +26,7 @@ interface CreateJobRequestDataType {
   description: string;
   location: string[];
   lob: string;
+  closing_date: string;
 }
 
 interface JobDataType {
@@ -36,4 +37,5 @@ interface JobDataType {
   lob: string;
   created_at: string;
   description: string;
+  closing_date: string;
 }

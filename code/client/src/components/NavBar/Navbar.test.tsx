@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '../../../test-utils';
 import { NavbarMenu } from '.';
 // import { useAuth } from '../../hooks/useAuth';
-import { navLinks } from '../../routes/routes';
+import { navLinks } from '../../routes/navLinks';
 
 // const mockAuth = useAuth();
 

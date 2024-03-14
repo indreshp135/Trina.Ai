@@ -8,7 +8,7 @@ import {
 } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useAuth } from '../../hooks/useAuth';
-import { navLinks } from '../../routes/routes';
+import { navLinks } from '../../routes/navLinks';
 import { UserInfo } from './UserInfo';
 import classes from './style.module.css';
 

@@ -1,59 +1,215 @@
-import { IconBriefcase } from '@tabler/icons-react';
+import { lazy, Suspense } from 'react';
 
+import { LoadingOverlay } from '@mantine/core';
+
+// Pages
 import { GeneralPageContainer } from '@/pages/General.page';
-import { AuthPageContainer } from '@/pages/Auth.page';
-import { LandingPageContainer } from '@/pages/Landing.page';
+import { HeaderPage } from '@/pages/Header.page';
 
-import { CreateEditJob } from '@/components/CreateEditJob';
-import { JobList } from '@/components/JobList';
-import { JobView } from '@/components/JobView';
-import { InterviewPage } from '@/pages/Interview.page';
+// Components
+const CreateEditJob = lazy(() => import('@/components/CreateEditJob'));
+const JobList = lazy(() => import('@/components/JobList'));
+const JobView = lazy(() => import('@/components/JobView'));
+const TopLanding = lazy(() => import('@/components/Landing/TopLanding'));
+const Features = lazy(() => import('@/components/Landing/Features'));
+const FAQ = lazy(() => import('@/components/Landing/FAQ'));
+const Auth = lazy(() => import('@/components/Auth'));
+const Interview = lazy(() => import('@/components/Interview'));
+const InterviewOver = lazy(() => import('@/components/InterviewOver'));
 
 export const publicRoutes = [
   {
     url: '/',
-    component: <LandingPageContainer />,
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <TopLanding />
+            <Features />
+            <FAQ />
+          </Suspense>
+        }
+      />
+    ),
     name: 'AuthPageContainer',
   },
   {
     url: '/auth',
-    component: <AuthPageContainer />,
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <Auth />
+          </Suspense>
+        }
+      />
+    ),
     name: 'AuthPageContainer',
   },
   {
     url: '/interview',
-    component: <InterviewPage />,
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <Interview />
+          </Suspense>
+        }
+      />
+    ),
     name: 'InterviewPage',
+  },
+  {
+    url: '/interview-over',
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <InterviewOver />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'InterviewOverPage',
   },
 ];
 
 export const privateRoutes = [
   {
     url: '/jobs',
-    component: <GeneralPageContainer child={<JobList />} />,
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <JobList />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'JobsPageContainer',
+  },
+  {
+    url: '/jobs/closed',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <JobList closed />
+          </Suspense>
+        }
+      />
+    ),
     name: 'JobsPageContainer',
   },
   {
     url: '/job/:id',
-    component: <GeneralPageContainer child={<JobView />} />,
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <JobView />
+          </Suspense>
+        }
+      />
+    ),
     name: 'JobPageContainer',
   },
   {
     url: '/create-job',
-    component: <GeneralPageContainer child={<CreateEditJob />} />,
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <CreateEditJob />
+          </Suspense>
+        }
+      />
+    ),
     name: 'CreateJobPageContainer',
   },
   {
     url: '/edit-job/:id',
-    component: <GeneralPageContainer child={<CreateEditJob />} />,
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <CreateEditJob />
+          </Suspense>
+        }
+      />
+    ),
     name: 'EditJobPageContainer',
-  },
-];
-
-export const navLinks = [
-  {
-    label: 'List Jobs',
-    link: '/jobs',
-    icon: IconBriefcase,
   },
 ];

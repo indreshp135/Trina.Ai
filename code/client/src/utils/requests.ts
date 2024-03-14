@@ -42,7 +42,9 @@ export const registerRequest = ({ name, password, role, email }: RegisterRequest
 export const createJobRequest = (data: CreateJobRequestDataType) =>
   axios.post(JOBS_URL, data, requestConfig());
 
-export const getAllJobsRequest = () => axios.get(`${JOBS_URL}all/`, requestConfig());
+export const getAllOpenJobsRequest = () => axios.get(`${JOBS_URL}open/`, requestConfig());
+
+export const getAllClosedJobsRequest = () => axios.get(`${JOBS_URL}closed/`, requestConfig());
 
 export const getJobRequest = (id: string) => axios.get(`${JOBS_URL}${id}/`, requestConfig());
 

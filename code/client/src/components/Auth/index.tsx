@@ -23,7 +23,7 @@ import { useLoading } from '../../hooks/useLoading';
 // import { navLinks } from '../../routes/navLinks';
 import classes from './style.module.css';
 
-export function Auth() {
+export default function Auth() {
   const [type, toggle] = useToggle(['login', 'register']);
   const navigate = useNavigate();
   const { login, user } = useAuth();

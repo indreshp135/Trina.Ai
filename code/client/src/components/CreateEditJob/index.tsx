@@ -7,16 +7,20 @@ import {
   Select,
   MultiSelect,
   Button,
+  rem,
 } from '@mantine/core';
+import '@mantine/dates/styles.css';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
-import { RTE } from '../RTE';
+import { DatePickerInput } from '@mantine/dates';
+import { IconCalendar } from '@tabler/icons-react';
+import { RTE } from './RTE';
 import { createJobRequest, getJobRequest, updateJobRequest } from '@/utils/requests';
 import { useLoading } from '@/hooks/useLoading';
 
-export const CreateEditJob = () => {
+export default function CreateEditJob() {
   const { id } = useParams();
 
   const form = useForm({
@@ -25,6 +29,7 @@ export const CreateEditJob = () => {
       lob: '',
       location: [],
       description: '',
+      closingDate: new Date(),
     },
     validate: {
       title: (val) => (val.length <= 3 ? 'Title should include at least 3 characters' : null),
@@ -53,12 +58,22 @@ export const CreateEditJob = () => {
   const handleSubmit = async () => {
     if (form.isValid()) {
       if (id) {
-        const response = await request(() => updateJobRequest(id, form.values));
+        const response = await request(() =>
+          updateJobRequest(id, {
+            ...form.values,
+            closing_date: `${form.values.closingDate.getFullYear()}-${form.values.closingDate.getMonth() + 1}-${form.values.closingDate.getDate()}`,
+          })
+        );
         if (response.status === 200) {
           notifications.show({ message: 'Job updated successfully', color: 'teal' });
         }
       } else {
-        const response = await request(() => createJobRequest(form.values));
+        const response = await request(() =>
+          createJobRequest({
+            ...form.values,
+            closing_date: `${form.values.closingDate.getFullYear()}-${form.values.closingDate.getMonth() + 1}-${form.values.closingDate.getDate()}`,
+          })
+        );
         if (response.status === 201) {
           notifications.show({ message: 'Job posted successfully', color: 'teal' });
         }
@@ -112,6 +127,14 @@ export const CreateEditJob = () => {
           required
           {...form.getInputProps('location')}
         />
+        <DatePickerInput
+          leftSection={<IconCalendar style={{ width: rem(18), height: rem(18) }} stroke={1.5} />}
+          label="Closing Date"
+          placeholder="Select closing date"
+          required
+          {...form.getInputProps('closingDate')}
+          minDate={new Date()}
+        />
       </Fieldset>
 
       <Fieldset legend="Job Description" p="md">
@@ -134,4 +157,4 @@ export const CreateEditJob = () => {
       </Center>
     </Container>
   );
-};
+}

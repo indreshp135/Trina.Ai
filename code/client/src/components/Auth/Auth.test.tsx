@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen, userEvent } from '../../../test-utils';
 
-import { Auth } from '.';
+import Auth from '.';
 // Adjust imports for mocked modules
 
 describe('Auth', () => {

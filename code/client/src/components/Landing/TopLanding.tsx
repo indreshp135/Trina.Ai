@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import classes from './TopLanding.module.css';
 
-export function TopLanding() {
+export default function TopLanding() {
   const navigate = useNavigate();
   return (
     <div>

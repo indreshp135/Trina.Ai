@@ -5,7 +5,7 @@ import { useLoading } from '@/hooks/useLoading';
 import { ViewCard } from './ViewCard';
 import { getJobRequest } from '@/utils/requests';
 
-export function JobView() {
+export default function JobView() {
   const { request } = useLoading();
 
   const { id } = useParams();
