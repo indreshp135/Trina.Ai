@@ -7,6 +7,8 @@ import { LoadingProvider } from './hooks/useLoading';
 import { Routers } from './routes';
 import '@mantine/notifications/styles.css';
 import '@mantine/tiptap/styles.css';
+import 'mantine-react-table/styles.css';
+import '@mantine/dates/styles.css';
 import '@dotlottie/react-player/dist/index.css';
 
 export default function App() {

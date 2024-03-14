@@ -2,20 +2,25 @@ import { useState, useEffect } from 'react';
 import { ActionIcon, Badge, Center, Container, Group, Title, Tooltip } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
-import {
-  DataGrid,
-  stringFilterFn,
-  highlightFilterValue,
-  numberFilterFn,
-  dateFilterFn,
-} from 'mantine-data-grid';
+import { useMantineReactTable, MantineReactTable } from 'mantine-react-table';
 import { useLoading } from '@/hooks/useLoading';
 import { getAllClosedJobsRequest, getAllOpenJobsRequest } from '@/utils/requests';
 
 export default function JobList({ closed }: { closed?: boolean }) {
   const { request } = useLoading();
 
-  const [jobs, setJobs] = useState<JobDataType[]>([]);
+  const [jobs, setJobs] = useState<JobDataType[]>([
+    {
+      job_id: 0,
+      title: '',
+      job_code: '',
+      lob: 'ICS',
+      location: [],
+      created_at: new Date().toISOString(),
+      closing_date: new Date().toISOString(),
+      description: '',
+    },
+  ]);
 
   const fetchJobs = async () => {
     const response = await request(closed ? getAllClosedJobsRequest : getAllOpenJobsRequest);
@@ -30,100 +35,98 @@ export default function JobList({ closed }: { closed?: boolean }) {
     fetchJobs();
   }, [closed]);
 
+  const table = useMantineReactTable({
+    enableColumnResizing: true,
+    enableGrouping: true,
+    enableColumnFilterModes: true,
+    enableColumnOrdering: true,
+    enableFacetedValues: true,
+    enablePinning: true,
+    paginationDisplayMode: 'pages',
+    positionToolbarAlertBanner: 'bottom',
+    mantinePaginationProps: {
+      radius: 'xl',
+      size: 'lg',
+    },
+    mantineSearchTextInputProps: {
+      placeholder: 'Search Jobs',
+    },
+    mantineTableBodyRowProps: ({ row }) => ({
+      onClick: () => navigate(`/job/${row.original.job_id}`),
+      style: {
+        cursor: 'pointer',
+      },
+    }),
+    columns: [
+      {
+        accessorKey: 'title',
+        filterVariant: 'autocomplete',
+        header: 'Title',
+      },
+      {
+        accessorKey: 'job_code',
+        filterVariant: 'text',
+        header: 'Job Code',
+        enableGrouping: false,
+      },
+      {
+        accessorKey: 'lob',
+        filterVariant: 'select',
+        header: 'LOB',
+      },
+      {
+        accessorKey: 'location',
+        enableColumnFilter: false,
+        header: 'Location',
+        enableGrouping: false,
+        Cell: ({ cell }) => (
+          <Group>
+            {cell.getValue<string[]>().map((loc) => (
+              <Badge key={loc} color="teal" variant="filled">
+                {loc}
+              </Badge>
+            ))}
+          </Group>
+        ),
+      },
+      {
+        accessorKey: 'created_at',
+        filterVariant: 'date',
+        header: 'Created At',
+        enableColumnFilter: false,
+        Cell: ({ cell }) => new Date(cell.getValue<Date>()).toLocaleDateString(),
+      },
+      {
+        accessorKey: 'closing_date',
+        filterVariant: 'date-range',
+        enableColumnFilter: false,
+        Cell: ({ cell }) => new Date(cell.getValue<Date>()).toLocaleDateString(),
+        header: 'Closing Date',
+      },
+      {
+        accessorKey: 'description',
+        enableColumnFilter: false,
+        enableGlobalFilter: false,
+        filterVariant: 'text',
+        enableGrouping: false,
+        Cell: ({ cell }) => {
+          const ele = document.createElement('div');
+          ele.innerHTML = cell.getValue<string>();
+          return ele.innerText.length > 100 ? `${ele.innerText.slice(0, 100)}...` : ele.innerText;
+        },
+        header: 'Description',
+      },
+    ],
+    data: jobs,
+  });
+
   return (
     <Container size="responsive">
       <Center>
         <Title order={1}>{closed ? 'Closed Jobs' : 'Open Jobs'}</Title>
       </Center>
       <Container size="md" p="md">
-        <DataGrid
-          data={jobs}
-          striped
-          highlightOnHover
-          withGlobalFilter
-          withPagination
-          withColumnFilters
-          withSorting
-          withColumnResizing
-          onRow={(row) => ({
-            onClick: () => navigate(`/job/${row.getAllCells()[0].getValue<number>()}`),
-          })}
-          columns={[
-            {
-              size: 90,
-              accessorKey: 'job_id',
-              filterFn: numberFilterFn,
-              header: 'ID',
-            },
-            {
-              accessorKey: 'title',
-              filterFn: stringFilterFn,
-              cell: highlightFilterValue,
-              header: 'Title',
-            },
-            {
-              accessorKey: 'job_code',
-              filterFn: stringFilterFn,
-              cell: highlightFilterValue,
-              header: 'Job Code',
-            },
-            {
-              accessorKey: 'lob',
-              size: 100,
-              filterFn: stringFilterFn,
-              cell: highlightFilterValue,
-              header: 'LOB',
-            },
-            {
-              accessorKey: 'location',
-              filterFn: stringFilterFn,
-              cell: (cell) => (
-                <Group>
-                  {cell.getValue<string[]>().map((loc) => (
-                    <Badge key={loc} variant="outline" color="teal" radius="xl">
-                      {loc}
-                    </Badge>
-                  ))}
-                </Group>
-              ),
-              header: 'Location',
-            },
-            {
-              accessorKey: 'created_at',
-              filterFn: dateFilterFn,
-              cell: (cell) =>
-                new Date(cell.getValue<Date>()).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                }),
-
-              header: 'Created At',
-            },
-            {
-              accessorKey: 'closing_date',
-              filterFn: dateFilterFn,
-              cell: (cell) =>
-                new Date(cell.getValue<Date>()).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                }),
-              header: 'Closing Date',
-            },
-            {
-              accessorKey: 'description',
-              size: 300,
-              filterFn: stringFilterFn,
-              cell: (cell) => {
-                const ele = document.createElement('div');
-                ele.innerHTML = cell.getValue<string>();
-                return ele.innerText;
-              },
-              header: 'Description',
-            },
-          ]}
-        />
+        <MantineReactTable table={table} />
       </Container>
       <Tooltip data-mantine-composable label="Create new job" position="left">
         <ActionIcon

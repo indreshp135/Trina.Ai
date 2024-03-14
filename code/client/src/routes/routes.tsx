@@ -5,6 +5,7 @@ import { LoadingOverlay } from '@mantine/core';
 // Pages
 import { GeneralPageContainer } from '@/pages/General.page';
 import { HeaderPage } from '@/pages/Header.page';
+import UploadResume from '@/components/UploadResume';
 
 // Components
 const CreateEditJob = lazy(() => import('@/components/CreateEditJob'));
@@ -211,5 +212,26 @@ export const privateRoutes = [
       />
     ),
     name: 'EditJobPageContainer',
+  },
+  {
+    url: '/upload-resume',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <UploadResume />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'ProfilePageContainer',
   },
 ];

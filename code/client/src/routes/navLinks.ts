@@ -1,4 +1,4 @@
-import { IconBriefcase, IconBriefcaseOff } from '@tabler/icons-react';
+import { IconBriefcase, IconBriefcaseOff, IconCloudUpload } from '@tabler/icons-react';
 
 export const navLinks = [
   {
@@ -10,5 +10,10 @@ export const navLinks = [
     label: 'Closed Jobs',
     link: '/jobs/closed',
     icon: IconBriefcaseOff,
+  },
+  {
+    label: 'Upload Resume',
+    link: '/upload-resume',
+    icon: IconCloudUpload,
   },
 ];

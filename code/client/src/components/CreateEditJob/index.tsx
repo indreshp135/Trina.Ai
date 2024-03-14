@@ -9,7 +9,6 @@ import {
   Button,
   rem,
 } from '@mantine/core';
-import '@mantine/dates/styles.css';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useParams, useNavigate } from 'react-router-dom';
