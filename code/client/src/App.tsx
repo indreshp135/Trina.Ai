@@ -1,6 +1,7 @@
 import '@mantine/core/styles.css';
 import { MantineProvider } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
+import { ModalsProvider } from '@mantine/modals';
 import { theme } from './utils/theme';
 import { LoadingProvider } from './hooks/useLoading';
 import { Routers } from './routes';
@@ -12,9 +13,11 @@ export default function App() {
   return (
     <MantineProvider theme={theme}>
       <Notifications />
-      <LoadingProvider>
-        <Routers />
-      </LoadingProvider>
+      <ModalsProvider>
+        <LoadingProvider>
+          <Routers />
+        </LoadingProvider>
+      </ModalsProvider>
     </MantineProvider>
   );
 }

@@ -20,3 +20,20 @@ interface RegisterRequestDataType {
   role: string;
   email: string;
 }
+
+interface CreateJobRequestDataType {
+  title: string;
+  description: string;
+  location: string[];
+  lob: string;
+}
+
+interface JobDataType {
+  job_id: number;
+  title: string;
+  job_code: string;
+  location: string[];
+  lob: string;
+  created_at: string;
+  description: string;
+}

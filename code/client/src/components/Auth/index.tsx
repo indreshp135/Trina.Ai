@@ -45,7 +45,7 @@ export function Auth() {
 
   useEffect(() => {
     if (user) {
-      navigate('/home');
+      navigate('/jobs');
       // navigate(navLinks.filter((link) => link.label === user.tabs[0])[0].link);
     }
   }, [user, navigate]);

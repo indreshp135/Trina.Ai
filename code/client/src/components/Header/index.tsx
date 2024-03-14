@@ -68,7 +68,7 @@ export function HeaderMenu({
           />
         )}
         <UnstyledButton className={classes.flexer} onClick={() => navigate('/')}>
-          <img src={logo} height={40} alt="logo" />
+          <img src={logo} height={60} alt="logo" />
         </UnstyledButton>
       </div>
       {visible && (

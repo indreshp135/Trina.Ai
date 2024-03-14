@@ -1,9 +1,12 @@
-import { IconHome } from '@tabler/icons-react';
+import { IconBriefcase } from '@tabler/icons-react';
 
 import { GeneralPageContainer } from '@/pages/General.page';
 import { AuthPageContainer } from '@/pages/Auth.page';
 import { LandingPageContainer } from '@/pages/Landing.page';
-import { RTE } from '@/components/RTE';
+
+import { CreateEditJob } from '@/components/CreateEditJob';
+import { JobList } from '@/components/JobList';
+import { JobView } from '@/components/JobView';
 
 export const publicRoutes = [
   {
@@ -16,25 +19,35 @@ export const publicRoutes = [
     component: <AuthPageContainer />,
     name: 'AuthPageContainer',
   },
-  {
-    url: '/home',
-    component: <GeneralPageContainer child={<RTE />} />,
-    name: 'AuthPageContainer',
-  },
 ];
 
 export const privateRoutes = [
-  // {
-  //   url: '/home',
-  //   component: <GeneralPageContainer child={<div>Home</div>} />,
-  //   name: 'AuthPageContainer'
-  // }
+  {
+    url: '/jobs',
+    component: <GeneralPageContainer child={<JobList />} />,
+    name: 'JobsPageContainer',
+  },
+  {
+    url: '/job/:id',
+    component: <GeneralPageContainer child={<JobView />} />,
+    name: 'JobPageContainer',
+  },
+  {
+    url: '/create-job',
+    component: <GeneralPageContainer child={<CreateEditJob />} />,
+    name: 'CreateJobPageContainer',
+  },
+  {
+    url: '/edit-job/:id',
+    component: <GeneralPageContainer child={<CreateEditJob />} />,
+    name: 'EditJobPageContainer',
+  },
 ];
 
 export const navLinks = [
   {
-    label: 'Home',
-    link: '/home',
-    icon: IconHome,
+    label: 'List Jobs',
+    link: '/jobs',
+    icon: IconBriefcase,
   },
 ];

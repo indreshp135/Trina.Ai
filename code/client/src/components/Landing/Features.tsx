@@ -9,26 +9,26 @@ import {
   rem,
   useMantineTheme,
 } from '@mantine/core';
-import { IconGauge, IconUser, IconCookie } from '@tabler/icons-react';
+import { IconGauge, IconCookie, IconChessBishop } from '@tabler/icons-react';
 import classes from './Features.module.css';
 
 const mockdata = [
   {
-    title: 'Extreme performance',
+    title: 'Semantic Understanding',
     description:
-      'This dust is actually a powerful poison that will even make a pro wrestler sick, Regice cloaks itself with frigid air of -328 degrees Fahrenheit',
+      'GPT comprehends job descriptions and resumes, ensuring accurate skill and experience matching.',
     icon: IconGauge,
   },
   {
-    title: 'Privacy focused',
+    title: 'Bias Reduction',
     description:
-      'People say it can run at the same speed as lightning striking, Its icy body is so cold, it will not melt even if it is immersed in magma',
-    icon: IconUser,
+      'Eliminates discrimination, fostering fair selection based solely on qualifications.',
+    icon: IconChessBishop,
   },
   {
-    title: 'No third parties',
+    title: 'Efficiency Boost',
     description:
-      'They’re popular, but they’re rare. Trainers who show them off recklessly may be targeted by thieves',
+      'Automates screening, swiftly identifying top candidates and optimizing recruiter productivity.',
     icon: IconCookie,
   },
 ];
@@ -60,12 +60,13 @@ export function Features() {
       </Group>
 
       <Title order={2} className={classes.title} ta="center" mt="sm">
-        Integrate effortlessly with any technology stack
+        Efficient, unbiased resume matching powered by GPT: smarter hiring, faster results.
       </Title>
 
       <Text c="dimmed" className={classes.description} ta="center" mt="md">
-        Every once in a while, you’ll see a Golbat that’s missing some fangs. This happens when
-        hunger drives it to try biting a Steel-type Pokémon.
+        GPT-powered resume filtering matches candidates with job descriptions by understanding
+        semantics, reducing bias, and increasing efficiency, resulting in accurate and fair
+        candidate selection while saving time for recruiters.
       </Text>
 
       <SimpleGrid cols={{ base: 1, md: 3 }} spacing="xl" mt={50}>

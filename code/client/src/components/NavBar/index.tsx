@@ -4,6 +4,7 @@ import { IconLogout, IconSun, IconMoonStars } from '@tabler/icons-react';
 import {
   // Link,
   useLocation,
+  useNavigate,
 } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useAuth } from '../../hooks/useAuth';
@@ -13,7 +14,7 @@ import classes from './style.module.css';
 
 export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => void }) {
   const location = useLocation();
-  const [active, setActive] = useState('/home');
+  const [active, setActive] = useState('');
 
   const { colorScheme, toggleColorScheme } = useMantineColorScheme();
 
@@ -22,6 +23,8 @@ export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => 
   useEffect(() => {
     setActive(location.pathname);
   }, [location]);
+
+  const navigate = useNavigate();
 
   // const links = navLinks.filter((item) => user.tabs.includes(item.label)).map((item) => (
   const links = navLinks.map((item) => (
@@ -32,6 +35,7 @@ export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => 
       key={item.label}
       onClick={(event) => {
         event.preventDefault();
+        navigate(item.link);
         setActive(item.link);
         if (opened) toggle();
       }}

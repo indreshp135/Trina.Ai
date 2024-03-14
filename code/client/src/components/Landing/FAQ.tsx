@@ -2,9 +2,6 @@ import { Accordion, Grid, Container, Title } from '@mantine/core';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import classes from './FAQ.module.css';
 
-const placeholder =
-  'It can’t help but hear a pin drop from over half a mile away, so it lives deep in the mountains where there aren’t many people or Pokémon.';
-
 export function FAQ() {
   return (
     <div className={classes.wrapper}>
@@ -23,25 +20,48 @@ export function FAQ() {
 
             <Accordion chevronPosition="right" defaultValue="reset-password" variant="separated">
               <Accordion.Item className={classes.item} value="reset-password">
-                <Accordion.Control>How can I reset my password?</Accordion.Control>
-                <Accordion.Panel>{placeholder}</Accordion.Panel>
+                <Accordion.Control>
+                  How does GPT ensure accurate resume filtering?
+                </Accordion.Control>
+                <Accordion.Panel>
+                  GPT leverages advanced natural language processing to understand the semantic
+                  meaning of both job descriptions and resumes. It comprehends context, synonyms,
+                  and industry-specific terminology, facilitating precise matching of candidate
+                  skills and qualifications with job requirements.
+                </Accordion.Panel>
               </Accordion.Item>
 
               <Accordion.Item className={classes.item} value="another-account">
-                <Accordion.Control>Can I create more that one account?</Accordion.Control>
-                <Accordion.Panel>{placeholder}</Accordion.Panel>
+                <Accordion.Control>Can GPT eliminate bias in the hiring process?</Accordion.Control>
+                <Accordion.Panel>
+                  Yes, GPT helps reduce bias by focusing solely on qualifications and skills
+                  mentioned in resumes, without considering factors like gender, ethnicity, or
+                  background. This fosters a fairer selection process based on merit alone.
+                </Accordion.Panel>
               </Accordion.Item>
 
               <Accordion.Item className={classes.item} value="newsletter">
-                <Accordion.Control>How can I subscribe to monthly newsletter?</Accordion.Control>
-                <Accordion.Panel>{placeholder}</Accordion.Panel>
+                <Accordion.Control>
+                  How does GPT improve efficiency in recruiting?
+                </Accordion.Control>
+                <Accordion.Panel>
+                  By automating the initial screening process, GPT swiftly identifies top
+                  candidates, saving recruiters significant time and effort. Recruiters can then
+                  concentrate on interviewing and evaluating the most promising applicants,
+                  streamlining the hiring process.
+                </Accordion.Panel>
               </Accordion.Item>
 
               <Accordion.Item className={classes.item} value="credit-card">
                 <Accordion.Control>
-                  Do you store credit card information securely?
+                  Is GPT adaptable to different resume formats and styles?
                 </Accordion.Control>
-                <Accordion.Panel>{placeholder}</Accordion.Panel>
+                <Accordion.Panel>
+                  Absolutely, GPT&apos;s natural language processing capabilities enable it to
+                  understand resumes written in various formats and styles. Whether it&apos;s a
+                  traditional resume or a more creative portfolio, GPT can extract relevant
+                  information accurately, ensuring flexibility in the screening process.
+                </Accordion.Panel>
               </Accordion.Item>
             </Accordion>
           </Grid.Col>

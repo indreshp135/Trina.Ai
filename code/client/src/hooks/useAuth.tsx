@@ -33,7 +33,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       notifications.show({
         message: 'Login successful',
       });
-      route('/home');
+      route('/jobs');
     }
   };
 

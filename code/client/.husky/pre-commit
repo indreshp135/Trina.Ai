@@ -1,6 +1,6 @@
 #!/bin/bash
 
-npx lint-staged
+yarn test
 
 if [[ $? -eq 0 ]]; then
    echo "Tests Passed"
