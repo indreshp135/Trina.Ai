@@ -5,16 +5,14 @@ import random
 import string
 import json
 import re
-import aiohttp
 import asyncio
 
 from chat_api import ChatAPI
 
 dotenv.load_dotenv()
 
-def download_all_files(bucket_name, destination_folder):
-    """Download all files from the specified Google Cloud Storage bucket to the
-    destination folder."""
+
+def download_files_from_bucket(bucket_name, destination_folder):
     storage_client = storage.Client()
     bucket = storage_client.bucket(bucket_name)
 
@@ -52,7 +50,7 @@ def calculate_confidence_score(results):
     return round(sum([r["confidence"] for r in results]) / len(results), 2)
 
 
-def generate_resume_ratings_response(all_analysis, threshold, maxMatches):
+def prepare_response_for_resume_ratings(all_analysis, threshold, maxMatches):
     # filter analysis by threshold
     all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
@@ -93,7 +91,7 @@ def get_bucket_name_from_url(inputPath):
     return re.search(r"storage/browser/(.*?)(/|$)", inputPath).group(1)
 
 
-async def get_open_api_response(chat_api: ChatAPI, pdf_id, pdf_text, context):
+async def get_openai_response(chat_api: ChatAPI, pdf_id, pdf_text, context):
     analysis_json = await chat_api.evaluate_resume(pdf_text, context)
     analysis_json = json.loads(analysis_json)
     analysis_json["id"] = pdf_id
@@ -102,24 +100,24 @@ async def get_open_api_response(chat_api: ChatAPI, pdf_id, pdf_text, context):
 
 # get_resume_ratings request mock
 async def get_resume_ratings(context, category, threshold, noOfMatches, inputPath):
+    bucket_name = get_bucket_name_from_url(inputPath)
     chat_api = ChatAPI(
         os.getenv("OPEN_AI_KEY"),
         os.getenv("OPEN_AI_ENDPOINT"),
     )
-    bucket_name = get_bucket_name_from_url(inputPath)
     if category == "resume":
         downloads_folder = "".join(
             random.choices(string.ascii_uppercase + string.digits, k=10)
         )
         os.makedirs(downloads_folder, exist_ok=True)
-        download_all_files(bucket_name, downloads_folder)
+        download_files_from_bucket(bucket_name, downloads_folder)
         pdf_texts = extract_text_from_pdfs(downloads_folder)
         all_analysis = []
         tasks = []
         for pdf_id, pdf_text in pdf_texts.items():
-            tasks.append(get_open_api_response(chat_api, pdf_id, pdf_text, context))
+            tasks.append(get_openai_response(chat_api, pdf_id, pdf_text, context))
         all_analysis = await asyncio.gather(*tasks)
-        return generate_resume_ratings_response(all_analysis, threshold, noOfMatches)
+        return prepare_response_for_resume_ratings(all_analysis, threshold, noOfMatches)
     else:
         return {}
 
