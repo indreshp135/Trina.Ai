@@ -14,6 +14,7 @@ class Job(models.Model):
     location = ArrayField(models.CharField(max_length=255, choices=Location.choices, default='BLR'))
     lob = models.CharField(max_length=255, choices=LobChoices.choices)
     description = models.TextField(default='This is a job description')
+    closing_date = models.DateField(null=True, blank=True)
     
     def __str__(self):
         return str(self.title)+' ('+str(self.job_code)+')'

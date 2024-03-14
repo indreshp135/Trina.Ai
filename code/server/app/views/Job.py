@@ -2,10 +2,17 @@ from rest_framework import generics
 from app.models import Job
 from app.serializers.JobSerializer import JobSerializer, JobListSerializer
 from rest_framework.authentication import TokenAuthentication
+from datetime import date
 
-class JobList(generics.ListAPIView):
+today = date.today()
+
+class JobListOpen(generics.ListAPIView):
     serializer_class=JobListSerializer
-    queryset = Job.objects.all()
+    queryset = Job.objects.filter(closing_date__gte=today)
+    
+class JobListClosed(generics.ListAPIView):
+    serializer_class=JobListSerializer
+    queryset = Job.objects.filter(closing_date__lt=today)
 
 class JobCreate(generics.CreateAPIView):
     queryset = Job.objects.all()
