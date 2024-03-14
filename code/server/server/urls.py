@@ -15,17 +15,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from app.views.health import ping
 from app.views.Job import JobCreate, JobList, JobDelete, JobUpdate
 from app.views.JobDescription import JDCreate, JDByJob, JDDelete, JDUpdate
 from app.views.Candidate import UploadDrive, UploadResume
-from django.conf.urls.static import static
-from rest_framework_swagger.views import get_swagger_view
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from rest_framework import permissions
-from django.conf import settings
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -38,6 +35,10 @@ urlpatterns = [
     path('docs/', schema_view.with_ui('swagger', cache_timeout=0),name='schema-swagger-ui'),
     path('admin/', admin.site.urls),
     path('ping/', ping, name='ping'),
+    
+    # Auth related
+    
+    path('auth/', include('authentication.urls')),
 
     ## Job related
     path('job/all', JobList.as_view(), name='All jobs'),
