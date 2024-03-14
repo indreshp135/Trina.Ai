@@ -18,14 +18,7 @@ class UploadResume(generics.CreateAPIView):
         return Response("GET API")
     
     @swagger_auto_schema(
-        request_body=openapi.Schema(
-            type=openapi.TYPE_OBJECT,
-            required=['file'],
-            properties={
-                'file': openapi.Schema(type=openapi.TYPE_STRING, format=openapi.FORMAT_BINARY),
-            },
-        ),
-        responses={200: 'Success'},
+        operation_description='File upload'
     )
     def post(self, request):
         file_uploaded = request.FILES.get('file_uploaded')
