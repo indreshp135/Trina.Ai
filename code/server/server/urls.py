@@ -19,7 +19,7 @@ from django.urls import path
 from app.views.health import ping
 from app.views.Job import JobCreate, JobList, JobDelete, JobUpdate
 from app.views.JobDescription import JDCreate, JDByJob, JDDelete, JDUpdate
-from app.views.Candidate import uploadDrive
+from app.views.Candidate import UploadDrive, UploadResume
 from django.conf.urls.static import static
 from rest_framework_swagger.views import get_swagger_view
 from drf_yasg.views import get_schema_view
@@ -52,7 +52,7 @@ urlpatterns = [
     path('jd/<int:pk>/update', JDUpdate.as_view(), name='Update Job description'),
 
     ##Candidate related
-    path('drive', uploadDrive, name='upload drive link')
-
+    path('resume/drive', UploadDrive, name='upload drive link'),
+    path('resume/upload', UploadResume.as_view(), name='upload resume')
 
 ]
