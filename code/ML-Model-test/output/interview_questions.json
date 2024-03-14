@@ -1,0 +1,30 @@
+```json
+{
+    "questions": [
+        {
+            "topic": "Python and Data Science",
+            "question": "Can you discuss a project where you utilized Python libraries such as NumPy, Pandas, or SciPy to solve a complex problem?"
+        },
+        {
+            "topic": "Big Data Technologies",
+            "question": "Can you share your experience working with Big Data technologies, like Hadoop/HDFS or Hive, and how you used them in your projects?"
+        },
+        {
+            "topic": "Agile Methodology",
+            "question": "How have you implemented Agile practices in your software development projects and what improvements did you notice?"
+        },
+        {
+            "topic": "Team Collaboration",
+            "question": "Can you provide an example of a challenge you faced while working with a global team and how you overcame it?"
+        },
+        {
+            "topic": "Problem-Solving",
+            "question": "Tell us about a time you identified a bug in a system or application you were working on. How did you go about fixing it?"
+        },
+        {
+            "topic": "Communication",
+            "question": "How do you ensure effective communication and understanding when working on projects with cross-functional teams?"
+        }
+    ]
+}
+```

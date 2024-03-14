@@ -1,0 +1,17 @@
+1. Can you discuss a project where you utilized Python libraries such as NumPy, Pandas, or SciPy to solve a complex problem?
+   Answer: In a recent project, I employed Python's NumPy and Pandas to analyze and preprocess large datasets, extracting meaningful insights for a client. The combination of these libraries allowed for efficient data manipulation and statistical analysis, ultimately addressing the complex challenges posed by the dataset.
+
+2. Can you share your experience working with Big Data technologies, like Hadoop/HDFS or Hive, and how you used them in your projects?
+   Answer: I have hands-on experience with Big Data technologies, specifically Hadoop and Hive. In a previous role, I implemented Hadoop for distributed storage and processing of massive datasets. Additionally, I utilized Hive to query and analyze structured data within the Hadoop ecosystem, optimizing data retrieval and contributing to scalable solutions.
+
+3. How have you implemented Agile practices in your software development projects and what improvements did you notice?
+   Answer: I have successfully implemented Agile practices in various software development projects by adopting Scrum methodologies. This involved regular sprint planning, daily stand-ups, and continuous feedback loops. The result was improved team collaboration, increased adaptability to changing requirements, and a noticeable boost in overall project transparency and efficiency.
+
+4. Can you provide an example of a challenge you faced while working with a global team and how you overcame it?
+   Answer: While collaborating with a global team, we encountered communication barriers and differing time zones. To address this, we established a well-defined communication plan, scheduled overlapping working hours for critical discussions, and utilized collaborative tools like Slack and video conferencing. These strategies not only improved communication but also fostered a sense of unity among team members, leading to successful project completion.
+
+5. Tell us about a time you identified a bug in a system or application you were working on. How did you go about fixing it?
+   Answer: In a recent project, I discovered a critical bug affecting the application's performance. I conducted a thorough root cause analysis, debugging the code to pinpoint the issue. After identifying the source, I collaborated with the development team to implement a comprehensive fix. I also introduced additional unit tests to prevent similar issues in the future, ensuring the overall stability of the system.
+
+6. How do you ensure effective communication and understanding when working on projects with cross-functional teams?
+   Answer: When collaborating with cross-functional teams, I prioritize open and transparent communication. Regular meetings, clear documentation, and utilizing collaboration tools facilitate information sharing. Additionally, I actively seek feedback from team members, encouraging a culture of continuous improvement. This approach ensures that everyone is aligned on project goals and promotes a cohesive working environment.

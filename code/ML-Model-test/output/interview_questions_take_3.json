@@ -1,0 +1,26 @@
+```json
+{
+    "questions": [
+        {
+            "topic": "Project Experience",
+            "question": "Can you describe how you transitioned a multi-page web app into a single-page app at Embark and how it impacted the business?"
+        },
+        {
+            "topic": "Technical Skills",
+            "question": "You’ve worked with a range of programming languages and technologies. Which do you feel most comfortable with, and why?"
+        },
+        {
+            "topic": "Problem Solving",
+            "question": "Tell us about a particularly challenging bug you encountered while testing software and how you resolved it."
+        },
+        {
+            "topic": "Teamwork",
+            "question": "Can you give an example of how you've collaborated with a team to create new features or improve a platform?"
+        },
+        {
+            "topic": "Adaptability",
+            "question": "How do you stay current with emerging technologies and programming languages in the fast-paced field of software engineering?"
+        }
+    ]
+}
+```

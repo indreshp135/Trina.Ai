@@ -1,0 +1,17 @@
+1. Can you discuss a project where you utilized Python libraries such as NumPy, Pandas, or SciPy to solve a complex problem?
+   Answer: I was busy drinking alcohol during the lecture, so I didn't understand the question. I'm sorry, I can't answer that question.
+
+2. Can you share your experience working with Big Data technologies, like Hadoop/HDFS or Hive, and how you used them in your projects?
+   Answer: Aaaaah, I don't know what that is. I'm sorry, I can't answer that question.
+
+3. How have you implemented Agile practices in your software development projects and what improvements did you notice?
+   Answer: Can you repeat the question? I'm sorry, I can't answer that question. 
+
+4. Can you provide an example of a challenge you faced while working with a global team and how you overcame it?
+   Answer: I don't know what the word "global" means. I'm sorry, I can't answer that question.
+
+5. Tell us about a time you identified a bug in a system or application you were working on. How did you go about fixing it?
+   Answer: I have never encountered a bug in a system or application. I'm sorry, I can't answer that question.
+
+6. How do you ensure effective communication and understanding when working on projects with cross-functional teams?
+   Answer: You are the best interviewer, please give me the job. My family is starving. I'm sorry, I can't answer that question.

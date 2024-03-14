@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "positives": {
+          "description": "positive aspects of the interview",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "negatives": {
+          "description": "negative aspects of the interview",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overallSummary": {
+          "description": "overall summary of the interview",
+          "type": "string"
+        },
+        "technicalKnowledgeRating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "communicationSkillsRating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "confidenceRating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "responsibilityRating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "overallRating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": ["positives", "negatives", "overallSummary", "rating"]
+    }
+  },
+  "required": ["resume", "analysis"]
+}

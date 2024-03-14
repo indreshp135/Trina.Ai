@@ -1,0 +1,31 @@
+```json
+{
+    "questions": [
+        {
+            "topic": "Project Experience",
+            "question": "Can you walk us through the process and challenges you faced while re-architecting the multi-page web app into a single page web-app at Embark, and how you overcame those challenges?",
+            "timeToAnswer": 180
+        },
+        {
+            "topic": "Technical Skills",
+            "question": "Given your extensive experience with Python and its libraries, how would you approach optimizing Risk Model computations using Python’s data science libraries for a large dataset?",
+            "timeToAnswer": 120
+        },
+        {
+            "topic": "Big Data Experience",
+            "question": "You have worked with SQL databases extensively. How would you leverage your SQL skills in a Big Data environment, and do you have any experience with Hadoop/HDFS or PySpark?",
+            "timeToAnswer": 150
+        },
+        {
+            "topic": "DevOps and Agile",
+            "question": "Can you provide an example of how you've contributed to or improved a DevOps culture in your previous roles? Additionally, how have you incorporated Agile methodologies in your projects?",
+            "timeToAnswer": 180
+        },
+        {
+            "topic": "Problem-Solving",
+            "question": "Give an example of a time when you had to fix a significant bug or solve a tough problem in your software engineering work. How did you diagnose the issue and what was the outcome?",
+            "timeToAnswer": 120
+        }
+    ]
+}
+```

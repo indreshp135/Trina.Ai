@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "resume": {
+      "type": "object",
+      "properties": {
+        "personal_information": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string", "format": "email" },
+            "phone": { "type": "string" },
+            "address": {
+              "type": "object",
+              "properties": {
+                "street": { "type": "string" },
+                "city": { "type": "string" },
+                "state": { "type": "string" },
+                "zip_code": { "type": "string" },
+                "country": { "type": "string" }
+              },
+              "required": ["street", "city", "state", "zip_code", "country"]
+            }
+          },
+          "required": ["name", "email", "phone", "address"]
+        },
+        "education": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "degree": { "type": "string" },
+              "major": { "type": "string" },
+              "school": { "type": "string" },
+              "graduation_year": { "type": "integer" }
+            },
+            "required": ["degree", "major", "school", "graduation_year"]
+          }
+        },
+        "work_experience": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position": { "type": "string" },
+              "company": { "type": "string" },
+              "start_date": { "type": "string", "format": "date" },
+              "end_date": { "type": ["string", "null"], "format": "date" },
+              "responsibilities": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": [
+              "position",
+              "company",
+              "start_date",
+              "responsibilities"
+            ]
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" },
+        "additional_details": {
+          "type": "object",
+          "properties": {
+            "languages": { "type": "array", "items": { "type": "string" } },
+            "certifications": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "interests": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["languages", "certifications", "interests"]
+        }
+      },
+      "required": [
+        "personal_information",
+        "education",
+        "work_experience",
+        "skills",
+        "summary",
+        "additional_details"
+      ]
+    }
+  },
+  "required": ["resume"]
+}

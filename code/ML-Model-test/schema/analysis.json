@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "relevantSkillsAndExperience": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "areasForConsideration": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overallSummary": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "required": [
+    "relevantSkillsAndExperience",
+    "areasForConsideration",
+    "overallSummary",
+    "rating"
+  ]
+}
