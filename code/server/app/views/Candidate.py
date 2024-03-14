@@ -50,7 +50,6 @@ class UploadResume(generics.CreateAPIView):
         404: "drive invalid",
     },
 )
-
 @api_view(["POST"])
 def UploadDrive(request):
     file_list = pdf_list_from_drive(request.data['drive'])
