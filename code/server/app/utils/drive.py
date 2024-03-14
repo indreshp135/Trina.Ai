@@ -6,12 +6,12 @@ from app.utils.ocr import ResumeOcr
 def pdf_list_from_drive(drive_link):
     api_key = os.environ.get('DRIVE_APIKEY')
     try:
-        print(drive_link)
-        print(api_key)
+        split_url = drive_link.split('/')
+        folder_id = split_url[-1]
         response = requests.get(
             f'https://www.googleapis.com/drive/v3/files',
             params={
-                'q': f"'{drive_link}' in parents",
+                'q': f"'{folder_id}' in parents",
                 'fields': 'files(id, name, mimeType)',
                 'key': api_key
             }
