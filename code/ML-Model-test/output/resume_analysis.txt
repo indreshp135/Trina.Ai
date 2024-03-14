@@ -1,0 +1,94 @@
+```json
+{
+  "resume": {
+    "personal_information": {
+      "name": "CHARLES MCTURLAND",
+      "email": "cmcturland@email.com",
+      "phone": "(123) 456-7890",
+      "address": {
+        "street": "",
+        "city": "New York",
+        "state": "NY",
+        "zip_code": "",
+        "country": "USA"
+      }
+    },
+    "education": [
+      {
+        "degree": "B.S.",
+        "major": "Computer Science",
+        "school": "University of Pittsburgh",
+        "graduation_year": 2012
+      }
+    ],
+    "work_experience": [
+      {
+        "position": "Software Engineer",
+        "company": "Embark",
+        "start_date": "2015-01-01",
+        "end_date": null,
+        "responsibilities": [
+          "Worked with product managers to re-architect a multi-page web app into a single page web-app, boosting yearly revenue by $1.4M",
+          "Constructed the logic for a streamlined ad-serving platform that scaled to our 35M users, which improved the page speed by 15% after implementation",
+          "Tested software for bugs and operating speed, fixing bugs and documenting processes to increase efficiency by 18%",
+          "Iterated platform for college admissions, collaborating with a group of 4 engineers to create features across the software"
+        ]
+      },
+      {
+        "position": "Software Engineer",
+        "company": "MarketSmart",
+        "start_date": "2012-04-01",
+        "end_date": "2015-01-01",
+        "responsibilities": [
+          "Built RESTful APIs that served data to the JavaScript front-end based on dynamically chosen user inputs that handled over 500,000 concurrent users",
+          "Built internal tool using NodeJS and Pupeteer.js to automate QA and monitoring of donor-facing web app, which improved CTR by 3%",
+          "Reviewed code and conducted testing for 3 additional features on donor-facing web app that increased contributions by 12%"
+        ]
+      },
+      {
+        "position": "Software Engineer Intern",
+        "company": "Marketing ScienceCompany",
+        "start_date": "2011-04-01",
+        "end_date": "2012-03-01",
+        "responsibilities": [
+          "Partnered with a developer to implement RESTful APIs in Django, enabling analytics team to increase reporting speed by 24%",
+          "Using Selenium I built out a unit testing infrastructure for a client application that reduced the number of bugs reported by the client by 11% month over month"
+        ]
+      }
+    ],
+    "skills": [
+      "Python (Django)",
+      "Javascript (NodeJS, ReactJS, jQuery)",
+      "SQL (MySQL, PostgreSQL, NoSQL)",
+      "HTML5/CSS",
+      "AWS",
+      "Unix",
+      "Git"
+    ],
+    "summary": "Experienced Software Engineer with a strong background in web development, specifically in Python, JavaScript, and various SQL databases. Proficient in developing scalable web applications and automating QA processes.",
+    "additional_details": {
+      "languages": [],
+      "certifications": [],
+      "interests": []
+    }
+  },
+  "analysis": {
+    "relevantSkillsAndExperience": [
+      "Hands on development experience and ability to convert functional requirements into code using Python.",
+      "Strong in data science python libraries including experience with libraries like NumPy and SciPy, through projects and professional work.",
+      "Experience with the Unix Operating system.",
+      "Proficiency in using Git for version control indicating familiarity with DevOps principles.",
+      "Familiarity with Agile through collaborative projects and professional work environments.",
+      "Strong experience in working with global delivery teams and established SDLC practices."
+    ],
+    "areasForConsideration": [
+      "Lack of direct experience with Big Data environments including Hadoop/HDFS and Hive as required by the job description.",
+      "No demonstrated experience with Anaconda, Airflow, and Conda Virtual Environments.",
+      "No explicit mention of experience with monitoring systems like Splunk, Dyna Trace.",
+      "Specific banking domain knowledge or experience in working with risk models platform is not mentioned."
+    ],
+    "overallSummary": "Charles McTurland possesses a strong software engineering background with comprehensive skills in Python, JavaScript, and database management, relevant to the Wells Fargo role. Charles has worked on significant projects that demonstrate the ability to innovate and improve efficiency within development teams. However, the lack of certain specific technical skills and direct experience in Big Data technologies and domain-specific knowledge might require additional training or learning on the job.",
+    "rating": 7
+  }
+}
+```

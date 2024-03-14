@@ -1,0 +1,95 @@
+```json
+{
+    "resume": {
+        "personal_information": {
+            "name": "Charles McTurland",
+            "email": "cmcturland@email.com",
+            "phone": "(123) 456-7890",
+            "address": {
+                "street": "",
+                "city": "New York",
+                "state": "NY",
+                "zip_code": "",
+                "country": ""
+            }
+        },
+        "education": [
+            {
+                "degree": "B.S.",
+                "major": "Computer Science",
+                "school": "University of Pittsburgh",
+                "graduation_year": 2012
+            }
+        ],
+        "work_experience": [
+            {
+                "position": "Software Engineer",
+                "company": "Embark",
+                "start_date": "2015-01-01",
+                "end_date": "current",
+                "responsibilities": [
+                    "Re-architected a multi-page web app into a single page web-app, boosting yearly revenue by $1.4M",
+                    "Constructed logic for a streamlined ad-serving platform that scaled to 35M users, improving page speed by 15%",
+                    "Tested software for bugs and operating speed, increasing efficiency by 18%",
+                    "Collaborated with a group of 4 engineers to iterate a platform for college admissions"
+                ]
+            },
+            {
+                "position": "Software Engineer",
+                "company": "MarketSmart",
+                "start_date": "2012-04-01",
+                "end_date": "2015-01-01",
+                "responsibilities": [
+                    "Built RESTful APIs serving data to JavaScript front-end for over 500,000 concurrent users",
+                    "Developed internal automation tools improving CTR by 3%",
+                    "Reviewed code, conducted testing, and added features increasing contributions by 12%"
+                ]
+            },
+            {
+                "position": "Software Engineer Intern",
+                "company": "Marketing Science Company",
+                "start_date": "2011-04-01",
+                "end_date": "2012-03-01",
+                "responsibilities": [
+                    "Implemented RESTful APIs in Django to speed up reporting for analytics team by 24%",
+                    "Built unit testing infrastructure using Selenium to reduce bugs reported by the client"
+                ]
+            }
+        ],
+        "skills": [
+            "Python (Django)",
+            "Javascript (NodeJS, ReactJS, jQuery)",
+            "SQL (MySQL, PostgreSQL, NoSQL)",
+            "HTML5/CSS",
+            "AWS",
+            "Unix",
+            "Git"
+        ],
+        "summary": "Experienced Software Engineer with a strong background in full-stack development, RESTful API design, and data analysis. Skilled in Python, Javascript, SQL, AWS, and Unix. Demonstrated ability to improve system efficiency, boost revenue, and enhance user experience through innovative solutions.",
+        "additional_details": {
+            "languages": [],
+            "certifications": [],
+            "interests": []
+        }
+    },
+    "analysis": {
+        "relevantSkillsAndExperience": [
+            "Strong experience in Python including data science libraries like NumPy, Pandas, and SciPy",
+            "Experience in building RESTful APIs",
+            "Familiarity with NodeJS, Selenium, and Django",
+            "Worked on full-stack web applications",
+            "Experience in collaborating with teams to implement features and improve software performance"
+        ],
+        "areasForConsideration": [
+            "Lack of specific mention of experience with Hadoop/HDFS and Hive (Big Data technologies)",
+            "No specific mention of experience in PySpark or distributed computing"
+        ],
+        "overallSummary": "Charles McTurland is an experienced Software Engineer with a strong focus on full-stack development and creating solutions that drive revenue and improve user experience. He has a solid educational background in Computer Science and has demonstrated strong skills in Python, JavaScript, SQL, and AWS. While Charles excels in various programming languages and technologies, there are some gaps in experience with specific tools like Hadoop/HDFS and PySpark mentioned in the job description.",
+        "rating": 8
+    }
+}
+```
+
+things to note:
+    - with gpt 3.5 turbo after explicitly giving examples for fields in analysis
+    

@@ -1,0 +1,97 @@
+```json
+{
+  "resume": {
+    "personal_information": {
+      "name": "CHARLES MCTURLAND",
+      "email": "cmcturland@email.com",
+      "phone": "(123) 456-7890",
+      "address": {
+        "street": "",
+        "city": "New York",
+        "state": "NY",
+        "zip_code": "",
+        "country": "USA"
+      }
+    },
+    "education": [
+      {
+        "degree": "B.S.",
+        "major": "Computer Science",
+        "school": "University of Pittsburgh",
+        "graduation_year": 2012
+      }
+    ],
+    "work_experience": [
+      {
+        "position": "Software Engineer",
+        "company": "Embark",
+        "start_date": "2015-01-01",
+        "end_date": null,
+        "responsibilities": [
+          "Worked with product managers to re-architect a multi-page web app into a single page web-app, boosting yearly revenue by $1.4M",
+          "Constructed the logic for a streamlined ad-serving platform that scaled to our 35M users, which improved the page speed by 15% after implementation",
+          "Tested software for bugs and operating speed, fixing bugs and documenting processes to increase efficiency by 18%",
+          "Iterated platform for college admissions, collaborating with a group of 4 engineers to create features across the software"
+        ]
+      },
+      {
+        "position": "Software Engineer",
+        "company": "MarketSmart",
+        "start_date": "2012-04-01",
+        "end_date": "2015-01-01",
+        "responsibilities": [
+          "Built RESTful APIs that served data to the JavaScript front-end based on dynamically chosen user inputs that handled over 500,000 concurrent users",
+          "Built internal tool using NodeJS and Pupeteer.js to automate QA and monitoring of donor-facing web app, which improved CTR by 3%",
+          "Reviewed code and conducted testing for 3 additional features on donor-facing web app that increased contributions by 12%"
+        ]
+      },
+      {
+        "position": "Software Engineer Intern",
+        "company": "Marketing ScienceCompany",
+        "start_date": "2011-04-01",
+        "end_date": "2012-03-01",
+        "responsibilities": [
+          "Partnered with a developer to implement RESTful APIs in Django, enabling analytics team to increase reporting speed by 24%",
+          "Using Selenium I built out a unit testing infrastructure for a client application that reduced the number of bugs reported by the client by 11% month over month"
+        ]
+      }
+    ],
+    "skills": [
+      "Python (Django)",
+      "Javascript (NodeJS, ReactJS, jQuery)",
+      "SQL (MySQL, PostgreSQL, NoSQL)",
+      "HTML5/CSS",
+      "AWS",
+      "Unix",
+      "Git"
+    ],
+    "summary": "Experienced Software Engineer with a demonstrated history of working in the technology and marketing industries. Skilled in Python, JavaScript, SQL, and web development frameworks.",
+    "additional_details": {
+      "languages": [],
+      "certifications": [],
+      "interests": []
+    }
+  },
+  "analysis": {
+    "relevantSkillsAndExperience": [
+      "Bachelor's degree in engineering (Computer Science) from a reputed university.",
+      "Overall 8+ years IT industry experience",
+      "Hands on developer with strong proficiency in Python (including Django) and JavaScript (NodeJS, ReactJS), meeting the coding and functional requirements criteria.",
+      "Experience with SQL databases such as MySQL and PostgreSQL exhibits strong data handling abilities relevant for managing large volumes of data.",
+      "Experience with Unix, reflecting the requirement for strong and working experience on Unix Operating System.",
+      "Demonstrated skills in web development and application architecture, which are complementary to working in a Big Data and computing platform environment."
+    ],
+    "areasForConsideration": [
+      "While Charles has an extensive background in software engineering, there is no specific mention of direct experience with Big Data technologies like Hadoop/HDFS and Hive schema. However, his broad experience in software development and data handling might compensate for this.",
+      "Lack of explicit mention of experience with PySpark, HDFS or distributed computing technologies. While foundational skills in related areas are strong, specific experience in these technologies is not documented.",
+      "No direct mention of experience with DevOps tools and principles, Anaconda, Airflow, Conda Virtual Environments, Splunk, or Dyna Trace.",
+      "No direct evidence of experience in banking domain risk models platform build or experience working in a support environment tailored for risk model computations."
+    ],
+    "overallSummary": "Charles McTurland possesses a strong foundation in software development with over 8 years of experience, highlighting capabilities in Python, JavaScript, and web development frameworks. The resume demonstrates the ability to address complex coding and application design challenges, notably in web and software development, which are critical to the role at Wells Fargo. While specific tools and technologies directly related to the Big Data and risk model computation environment are not explicitly mentioned, Charles's broad software engineering background suggests a capacity to rapidly adapt to these requirements.",
+    "rating": 7.5
+  }
+}
+```
+
+things to note: 
+  - this is from gpt 4 turbo, and its better

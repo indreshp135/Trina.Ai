@@ -1,0 +1,95 @@
+{
+  "resume": {
+    "personal_information": {
+      "name": "Charles McTurland",
+      "email": "cmcturland@email.com",
+      "phone": "(123) 456-7890",
+      "address": {
+        "street": "New York, NY",
+        "city": "",
+        "state": "",
+        "zip_code": "",
+        "country": ""
+      }
+    },
+    "education": [
+      {
+        "degree": "B.S.",
+        "major": "Computer Science",
+        "school": "University of Pittsburgh",
+        "graduation_year": 2012
+      }
+    ],
+    "work_experience": [
+      {
+        "position": "Software Engineer",
+        "company": "Embark",
+        "start_date": "2015-01-01",
+        "end_date": "current",
+        "responsibilities": [
+          "Re-architected a multi-page web app into a single page web-app, boosting revenue by $1.4M",
+          "Constructed logic for a streamlined ad-serving platform that scaled to 35M users, improving page speed by 15%",
+          "Tested software for bugs and operating speed, increasing efficiency by 18%",
+          "Iterated platform for college admissions, creating features across the software"
+        ]
+      },
+      {
+        "position": "Software Engineer",
+        "company": "MarketSmart",
+        "start_date": "2012-04-01",
+        "end_date": "2015-01-01",
+        "responsibilities": [
+          "Built RESTful APIs for JavaScript front-end handling over 500,000 concurrent users",
+          "Built internal tool using NodeJS and Pupeteer.js for QA automation and monitoring, improving CTR by 3%",
+          "Reviewed code and conducted testing for donor-facing web app features, increasing contributions by 12%"
+        ]
+      },
+      {
+        "position": "Software Engineer Intern",
+        "company": "Marketing ScienceCompany",
+        "start_date": "2011-04-01",
+        "end_date": "2012-03-01",
+        "responsibilities": [
+          "Implemented RESTful APIs in Django to increase reporting speed by 24%",
+          "Built unit testing infrastructure for client application with Selenium, reducing bugs reported by 11% month over month"
+        ]
+      }
+    ],
+    "skills": [
+      "Python (Django)",
+      "Javascript (NodeJS, ReactJS, jQuery)",
+      "SQL (MySQL, PostgreSQL, NoSQL)",
+      "HTML5/CSS",
+      "AWS",
+      "Unix",
+      "Git"
+    ],
+    "summary": "Experienced software engineer with a strong background in developing RESTful APIs, building web applications, and conducting testing and QA processes.",
+    "additional_details": {
+      "languages": [],
+      "certifications": [],
+      "interests": []
+    }
+  },
+  "analysis": {
+    "relevantSkillsAndExperience": [
+      "RESTful APIs development",
+      "Full-stack web app development",
+      "Python (Django)",
+      "Javascript (NodeJS, ReactJS)",
+      "SQL (MySQL, PostgreSQL, NoSQL)",
+      "AWS",
+      "Git",
+      "Quality assurance and testing",
+      "Collaboration on software projects"
+    ],
+    "areasForConsideration": [],
+    "overallSummary": "Charles McTurland possesses strong technical skills in software development, particularly in building web applications, RESTful APIs, and conducting testing. His experience aligns well with the requirements of the Software Engineer position at Wells Fargo India & Philippines.",
+    "rating": 8.5
+  }
+}
+
+
+things to do:
+- areasForConsideration consideration is empty, need to give description and example of what we are expecting
+ 

@@ -1,0 +1,70 @@
+{
+  "resume": {
+    "personal_information": {
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "phone": "+1 (555) 123-4567",
+      "address": {
+        "street": "123 Main Street",
+        "city": "Cityville",
+        "state": "State",
+        "zip_code": "12345",
+        "country": "Country"
+      }
+    },
+    "education": [
+      {
+        "degree": "Bachelor of Science",
+        "major": "Computer Science",
+        "school": "University XYZ",
+        "graduation_year": 2020
+      },
+      {
+        "degree": "Master of Business Administration",
+        "major": "Business Administration",
+        "school": "Business School ABC",
+        "graduation_year": 2022
+      }
+    ],
+    "work_experience": [
+      {
+        "position": "Software Engineer",
+        "company": "Tech Solutions Inc.",
+        "start_date": "2018-01-01",
+        "end_date": "2022-12-31",
+        "responsibilities": [
+          "Developed and maintained web applications.",
+          "Collaborated with cross-functional teams."
+        ]
+      },
+      {
+        "position": "Project Manager",
+        "company": "Project Management Co.",
+        "start_date": "2023-01-01",
+        "end_date": null,
+        "responsibilities": [
+          "Led project planning and execution.",
+          "Managed project budgets and timelines."
+        ]
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "Django",
+      "JavaScript",
+      "SQL",
+      "Agile",
+      "Project Management"
+    ],
+    "summary": "Experienced and versatile professional with a strong background in software engineering and project management. Proficient in Java, Python, and Django. Skilled in agile methodologies and project planning.",
+    "additional_details": {
+      "languages": ["English", "Spanish"],
+      "certifications": [
+        "Certified ScrumMaster (CSM)",
+        "AWS Certified Developer"
+      ],
+      "interests": ["Reading", "Traveling", "Photography"]
+    }
+  }
+}

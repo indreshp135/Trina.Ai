@@ -1,0 +1,125 @@
+{
+  "type": "object",
+  "properties": {
+    "resume": {
+      "type": "object",
+      "properties": {
+        "personal_information": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string", "format": "email" },
+            "phone": { "type": "string" },
+            "address": {
+              "type": "object",
+              "properties": {
+                "street": { "type": "string" },
+                "city": { "type": "string" },
+                "state": { "type": "string" },
+                "zip_code": { "type": "string" },
+                "country": { "type": "string" }
+              },
+              "required": ["street", "city", "state", "zip_code", "country"]
+            }
+          },
+          "required": ["name", "email", "phone", "address"]
+        },
+        "education": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "degree": { "type": "string" },
+              "major": { "type": "string" },
+              "school": { "type": "string" },
+              "graduation_year": { "type": "integer" }
+            },
+            "required": ["degree", "major", "school", "graduation_year"]
+          }
+        },
+        "work_experience": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position": { "type": "string" },
+              "company": { "type": "string" },
+              "start_date": { "type": "string", "format": "date" },
+              "end_date": { "type": ["string", "null"], "format": "date" },
+              "responsibilities": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "required": [
+              "position",
+              "company",
+              "start_date",
+              "responsibilities"
+            ]
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "summary": { "type": "string" },
+        "additional_details": {
+          "type": "object",
+          "properties": {
+            "languages": { "type": "array", "items": { "type": "string" } },
+            "certifications": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "interests": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["languages", "certifications", "interests"]
+        }
+      },
+      "required": [
+        "personal_information",
+        "education",
+        "work_experience",
+        "skills",
+        "summary",
+        "additional_details"
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "relevantSkillsAndExperience": {
+          "description": "List of skills and experience that are relevant to the job description. eg.) Python Expertise: Charles has experience working with Python, including using data science libraries like NumPy, Pandas, and SciPy, which are required for the position.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "areasForConsideration": {
+          "description": "List of areas that need to be considered for the job. eg.) Lack of Experience with Hadoop/HDFS and Hive: While John Doe has experience with X, there is no specific mention of experience with Y and Z.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overallSummary": {
+          "description": "Overall summary of the resume. eg.) John Doe has a strong background in X and has worked with a variety of tools and technologies. He has experience with A, C, and C, and has worked with P technologies like Q and R. He has a strong educational background with a Y degree in Z and has worked with a variety of companies in the past. He has a strong understanding of I and has worked on a variety of projects in the past.",
+          "type": "string"
+        },
+        "rating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "relevantSkillsAndExperience",
+        "areasForConsideration",
+        "overallSummary",
+        "rating"
+      ]
+    }
+  },
+  "required": ["resume", "analysis"]
+}

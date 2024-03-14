@@ -1,0 +1,62 @@
+About Wells Fargo India & Philippines
+
+Wells Fargo India & Philippines enables global talent capabilities for Wells Fargo Bank NA., by supporting over half of Wells Fargo's business lines and staff functions across Technology, Business Services, Risk Services and Knowledge Services. Wells Fargo India & Philippines operates in Hyderabad, Bengaluru and Chennai in India and in Manila, Philippines. Learn more about Wells Fargo India & Philippines at our International Careers website
+
+Department Overview
+
+Enterprise Business Technology is responsible for supporting enterprise technology initiatives related to messaging and collaboration, risk technology, corporate systems data, and various internal systems and tools. Our services include support for database administration, data warehousing, email, Intranet, system development tools, HR systems, and General Ledger systems.
+
+About the Role
+
+You will work as part of the Calculations Services technology group. The group is responsible for building/ supporting computing platform/tools that enable Risk Model computations for regulatory and forecasting requirements. The platforms manage large volumes of data backed by Big Data technologies, and provide compute capabilities for large datasets and complex models. It also provides capabilities for analyzing the inputs and outputs of the models and enable reporting features on input/output data. The team is responsible for ensuring the stability of products designed for Corporate Risk Technology (CRT) - Model Governance and Validation area.
+
+Must to have Skills:
+
+Bachelor’s degree in engineering (CS/Math/Electronics/Electricals) from reputed universities.
+Overall 8+ years IT industry experience
+Hands on developer, ability to convert functional requirements into code using best practices and industry standards using Python
+Strong in data science python libraries like NumPy, Pandas and SciPy
+Strong and working experience on Big Data environment including: Hadoop/HDFS, Hive schema/tables/views and partitioned tables
+Strong skills in Big data, PySpark, HDFS and distributed computing
+Strong and working experience on Unix Operating system
+Familiarity with Anaconda, Airflow, Conda Virtual Environments is preferred
+Comfortable using Splunk, Dyna Trace, and Monitoring systems
+Knowledge and understanding of DevOps Tools and principles
+Experience working in a support environment
+JIRA/Confluence Proficiency
+Strong written and verbal communication skills
+Strong business partnering skills with resources across the organization in a matrix environment.
+Strong knowledge of Agile
+Strong Experience in working with global delivery teams
+Strong Experience in establishing end-to-end SDLC practices and DEVOPS
+Nice to have Skills:
+
+Java experience
+Experience with Spring, Spring Batch, and Spring Boot
+Experience in Selenium, Blazemeter, Jmeter (Automation testing)
+Understanding of Python code automatic deployment process
+Banking domain risk models platform build 
+Posting End Date: 
+
+24 Feb 2024
+*Job posting may come down early due to volume of applicants.
+
+We Value Diversity
+
+At Wells Fargo, we believe in diversity, equity and inclusion in the workplace; accordingly, we welcome applications for employment from all qualified candidates, regardless of race, color, gender, national origin, religion, age, sexual orientation, gender identity, gender expression, genetic information, individuals with disabilities, pregnancy, marital status, status as a protected veteran or any other status protected by applicable law.
+
+Employees support our focus on building strong customer relationships balanced with a strong risk mitigating and compliance-driven culture which firmly establishes those disciplines as critical to the success of our customers and company. They are accountable for execution of all applicable risk programs (Credit, Market, Financial Crimes, Operational, Regulatory Compliance), which includes effectively following and adhering to applicable Wells Fargo policies and procedures, appropriately fulfilling risk and compliance obligations, timely and effective escalation and remediation of issues, and making sound risk decisions. There is emphasis on proactive monitoring, governance, risk identification and escalation, as well as making sound risk decisions commensurate with the business unit’s risk appetite and all risk and compliance program requirements.
+
+Candidates applying to job openings posted in US: All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, status as a protected veteran, or any other legally protected characteristic.
+
+Candidates applying to job openings posted in Canada: Applications for employment are encouraged from all qualified candidates, including women, persons with disabilities, aboriginal peoples and visible minorities. Accommodation for applicants with disabilities is available upon request in connection with the recruitment process.
+
+Applicants with Disabilities
+
+To request a medical accommodation during the application or interview process, visit Disability Inclusion at Wells Fargo.
+
+Drug and Alcohol Policy
+
+ 
+
+Wells Fargo maintains a drug free workplace.  Please see our Drug and Alcohol Policy to learn more.
