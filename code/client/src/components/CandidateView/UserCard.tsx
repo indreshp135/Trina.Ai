@@ -1,6 +1,14 @@
 import { Avatar, Text, Paper, Stack } from '@mantine/core';
 
-export function UserCard({ name, email, phone }: { name: string; email: string; phone: string }) {
+export default function UserCard({
+  name,
+  email,
+  phone,
+}: {
+  name: string;
+  email: string;
+  phone: string;
+}) {
   return (
     <Paper radius="md" withBorder p="lg" bg="var(--mantine-color-body)">
       <Stack gap="xs" align="center">

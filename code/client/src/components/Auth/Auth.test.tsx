@@ -9,7 +9,7 @@ describe('Auth', () => {
     render(<Auth />);
 
     expect(screen.getByRole('heading', { name: /login/i })).toBeInTheDocument();
-    expect(screen.getByPlaceholderText('hello@wellsfargo.com')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText('hello@gmail.com')).toBeInTheDocument();
     expect(screen.getByTestId('password-input')).toBeInTheDocument();
     expect(screen.queryByTestId('name-input')).not.toBeInTheDocument(); // Not rendered for login
     expect(screen.getByText("Don't have an account? Register")).toBeInTheDocument();

@@ -1,7 +1,7 @@
 import { Group, Stack, Text, Title, Card, Badge } from '@mantine/core';
 import { IconSchool } from '@tabler/icons-react';
 
-export function Education({
+export default function Education({
   education,
 }: {
   education: {

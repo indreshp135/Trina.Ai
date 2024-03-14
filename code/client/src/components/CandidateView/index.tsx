@@ -10,35 +10,40 @@ import {
   Center,
   Tabs,
   Container,
+  LoadingOverlay,
 } from '@mantine/core';
 import { IconNotebook, IconPresentationAnalytics, IconTools } from '@tabler/icons-react';
-import { Viewer, Worker } from '@react-pdf-viewer/core';
-import { defaultLayoutPlugin } from '@react-pdf-viewer/default-layout';
+
+import { lazy, Suspense } from 'react';
 import data from './data.json';
-import { UserCard } from './UserCard';
-import { Analysis } from './Tabs/Analysis';
-import { Education } from './Tabs/Education';
-import { Experience } from './Tabs/Experience';
 
-// Import styles
-import '@react-pdf-viewer/core/lib/styles/index.css';
-import '@react-pdf-viewer/default-layout/lib/styles/index.css';
-
-import pdf from './resume.pdf';
+const UserCard = lazy(() => import('./UserCard'));
+const Analysis = lazy(() => import('./Tabs/Analysis'));
+const Education = lazy(() => import('./Tabs/Education'));
+const Experience = lazy(() => import('./Tabs/Experience'));
+const Resume = lazy(() => import('./Tabs/Resume'));
 
 export default function CandidateView() {
   const { resume, analysis } = data;
 
-  // Create new plugin instance
-  const defaultLayoutPluginInstance = defaultLayoutPlugin();
   return (
     <>
       <Flex gap="md">
-        <UserCard
-          name={resume.personal_information.name}
-          email={resume.personal_information.email}
-          phone={resume.personal_information.phone}
-        />
+        <Suspense
+          fallback={
+            <LoadingOverlay
+              loaderProps={{
+                type: 'bars',
+              }}
+            />
+          }
+        >
+          <UserCard
+            name={resume.personal_information.name}
+            email={resume.personal_information.email}
+            phone={resume.personal_information.phone}
+          />
+        </Suspense>
         <Paper p="lg" radius="md" withBorder>
           <Stack gap="md" align="stretch" justify="space-between">
             <Title order={3}>Summary</Title>
@@ -101,17 +106,35 @@ export default function CandidateView() {
             </Tabs.Tab>
           </Tabs.List>
           <Tabs.Panel value="Analysis">
-            <Analysis analysis={analysis} />
+            <Suspense
+              fallback={
+                <LoadingOverlay
+                  loaderProps={{
+                    type: 'bars',
+                  }}
+                />
+              }
+            >
+              <Analysis analysis={analysis} />
+            </Suspense>
           </Tabs.Panel>
           <Tabs.Panel value="Education and Experience">
-            <Education education={resume.education} />
-            <Experience experience={resume.work_experience} />
+            <Suspense
+              fallback={
+                <LoadingOverlay
+                  loaderProps={{
+                    type: 'bars',
+                  }}
+                />
+              }
+            >
+              <Education education={resume.education} />
+              <Experience experience={resume.work_experience} />
+            </Suspense>
           </Tabs.Panel>
           <Tabs.Panel value="Resume">
             <Container mt="md">
-              <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.4.120/build/pdf.worker.min.js">
-                <Viewer fileUrl={pdf} plugins={[defaultLayoutPluginInstance]} />
-              </Worker>
+              <Resume />
             </Container>
           </Tabs.Panel>
         </Tabs>

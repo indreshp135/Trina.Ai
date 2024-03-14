@@ -1,7 +1,7 @@
 import { Group, Stack, Text, Title, Card, Badge, List } from '@mantine/core';
 import { IconTool } from '@tabler/icons-react';
 
-export function Experience({
+export default function Experience({
   experience,
 }: {
   experience: {

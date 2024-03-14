@@ -52,7 +52,7 @@ export default function JobList({ closed }: { closed?: boolean }) {
       placeholder: 'Search Jobs',
     },
     mantineTableBodyRowProps: ({ row }) => ({
-      onClick: () => navigate(`/job/${row.original.job_id}`),
+      onClick: () => (!closed ? navigate(`/job/${row.original.job_id}`) : navigate(`/candidates`)),
       style: {
         cursor: 'pointer',
       },
@@ -112,7 +112,7 @@ export default function JobList({ closed }: { closed?: boolean }) {
         Cell: ({ cell }) => {
           const ele = document.createElement('div');
           ele.innerHTML = cell.getValue<string>();
-          return ele.innerText.length > 100 ? `${ele.innerText.slice(0, 100)}...` : ele.innerText;
+          return ele.innerText.length > 50 ? `${ele.innerText.slice(0, 50)}...` : ele.innerText;
         },
         header: 'Description',
       },
@@ -128,22 +128,24 @@ export default function JobList({ closed }: { closed?: boolean }) {
       <Container size="md" p="md">
         <MantineReactTable table={table} />
       </Container>
-      <Tooltip data-mantine-composable label="Create new job" position="left">
-        <ActionIcon
-          variant="filled"
-          color="teal"
-          radius="xl"
-          size="xl"
-          style={{
-            position: 'fixed',
-            bottom: 20,
-            right: 20,
-          }}
-          onClick={() => navigate('/create-job')}
-        >
-          <IconPlus />
-        </ActionIcon>
-      </Tooltip>
+      {!closed && (
+        <Tooltip data-mantine-composable label="Create new job" position="left">
+          <ActionIcon
+            variant="filled"
+            color="teal"
+            radius="xl"
+            size="xl"
+            style={{
+              position: 'fixed',
+              bottom: 20,
+              right: 20,
+            }}
+            onClick={() => navigate('/create-job')}
+          >
+            <IconPlus />
+          </ActionIcon>
+        </Tooltip>
+      )}
     </Container>
   );
 }

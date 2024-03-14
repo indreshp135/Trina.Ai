@@ -1,7 +1,7 @@
 import { Title, Container, List, ThemeIcon, rem, Stack, Text } from '@mantine/core';
 import { IconCircleDashed } from '@tabler/icons-react';
 
-export function Analysis({
+export default function Analysis({
   analysis,
 }: {
   analysis: {
