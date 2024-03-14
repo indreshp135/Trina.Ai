@@ -14,7 +14,7 @@ class Job(models.Model):
     lob = models.CharField(max_length=255, choices=LobChoices.choices)
     
     def __str__(self):
-        return self.title+' ('+self.job_code+')'
+        return str(self.title)+' ('+str(self.job_code)+')'
 
 class JobDescription(models.Model):
     jd_id = models.AutoField(primary_key=True)
@@ -23,5 +23,5 @@ class JobDescription(models.Model):
     description = models.TextField()
 
     def __str__(self):
-        return self.job_id + '-' + self.category + '-' + self.jd_id
+        return str(self.job_id) + '-' + str(self.category) + '-' + str(self.jd_id)
 
