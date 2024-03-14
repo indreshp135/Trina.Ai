@@ -3,6 +3,7 @@ from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from app.utils.enums import LobChoices, Location
+from django.contrib.postgres.fields import ArrayField
 
 
 class Job(models.Model):
@@ -10,8 +11,9 @@ class Job(models.Model):
     job_code = models.CharField(max_length=255, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
     title = models.CharField(max_length=255, default='Program Analyst')
-    location = models.CharField(max_length=255, choices=Location.choices, default='BLR')
+    location = ArrayField(models.CharField(max_length=255, choices=Location.choices, default='BLR'))
     lob = models.CharField(max_length=255, choices=LobChoices.choices)
+    description = models.TextField(default='This is a job description')
     
     def __str__(self):
         return str(self.title)+' ('+str(self.job_code)+')'

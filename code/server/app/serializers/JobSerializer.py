@@ -11,7 +11,7 @@ class JobListSerializer(serializers.ModelSerializer):
 class JobSerializer(serializers.ModelSerializer):
     class Meta:
         model = Job
-        fields = ["lob", "title", "location"]
+        fields = ["lob", "title", "location", "description"]
     
     def save(self, **kwargs):
         random_number = ''.join([str(random.randint(0, 9)) for _ in range(6)])
@@ -23,5 +23,6 @@ class JobSerializer(serializers.ModelSerializer):
             title = self.validated_data['title'],
             location = self.validated_data['location'],
             job_code = job_code, 
-            created_at = datetime.now()
+            created_at = datetime.now(),
+            description = self.validated_data['description']
         )

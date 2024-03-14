@@ -1,6 +1,7 @@
 from rest_framework import generics
 from app.models import Job
 from app.serializers.JobSerializer import JobSerializer, JobListSerializer
+from rest_framework.authentication import TokenAuthentication
 
 class JobList(generics.ListAPIView):
     serializer_class=JobListSerializer
@@ -9,6 +10,7 @@ class JobList(generics.ListAPIView):
 class JobCreate(generics.CreateAPIView):
     queryset = Job.objects.all()
     serializer_class = JobSerializer
+    authentication_classes = [TokenAuthentication]
 
 class JobDelete(generics.DestroyAPIView):
     serializer_class=JobListSerializer
@@ -17,3 +19,9 @@ class JobDelete(generics.DestroyAPIView):
 class JobUpdate(generics.UpdateAPIView):
     serializer_class=JobListSerializer
     queryset = Job.objects.all()
+    
+class Job(generics.RetrieveAPIView):
+    serializer_class=JobListSerializer
+    queryset = Job.objects.all()
+    lookup_field = 'job_id'
+    lookup_url_kwarg = 'job_id'

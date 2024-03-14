@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from app.views.health import ping
-from app.views.Job import JobCreate, JobList, JobDelete, JobUpdate
+from app.views.Job import JobCreate, JobList, JobDelete, JobUpdate, Job
 from app.views.JobDescription import JDCreate, JDByJob, JDDelete, JDUpdate
 from app.views.Candidate import UploadDrive, UploadResume
 from drf_yasg.views import get_schema_view
@@ -41,19 +41,20 @@ urlpatterns = [
     path('auth/', include('authentication.urls')),
 
     ## Job related
-    path('job/all', JobList.as_view(), name='All jobs'),
-    path('job', JobCreate.as_view(), name='Create Job'),
-    path('job/<int:pk>/delete', JobDelete.as_view(), name='Delete Job'),
-    path('job/<int:pk>/update', JobUpdate.as_view(), name='Update Job'),
+    path('job/all/', JobList.as_view(), name='All jobs'),
+    path('job/', JobCreate.as_view(), name='Create Job'),
+    path('job/<int:pk>/delete/', JobDelete.as_view(), name='Delete Job'),
+    path('job/<int:pk>/update/', JobUpdate.as_view(), name='Update Job'),
+    path('job/<int:job_id>/', Job.as_view(), name='Get Job by job id'),
 
     ##JD related
-    path('jd', JDCreate.as_view(), name='create job description'),
-    path('jd/<int:job_id>/job', JDByJob.as_view(), name='get job description by job id'),
-    path('jd/<int:pk>/delete', JDDelete.as_view(), name='delete job description'),
-    path('jd/<int:pk>/update', JDUpdate.as_view(), name='Update Job description'),
+    path('jd/', JDCreate.as_view(), name='create job description'),
+    path('jd/<int:job_id>/job/', JDByJob.as_view(), name='get job description by job id'),
+    path('jd/<int:pk>/delete/', JDDelete.as_view(), name='delete job description'),
+    path('jd/<int:pk>/update/', JDUpdate.as_view(), name='Update Job description'),
 
     ##Candidate related
-    path('resume/drive', UploadDrive, name='upload drive link'),
-    path('resume/upload', UploadResume.as_view(), name='upload resume')
+    path('resume/drive/', UploadDrive, name='upload drive link'),
+    path('resume/upload/', UploadResume.as_view(), name='upload resume')
 
 ]
