@@ -1,4 +1,4 @@
-import { Avatar, Text, Group, Paper, Flex, Stack, Button } from '@mantine/core';
+import { Avatar, Text, Group, Paper, Stack, Button, Center } from '@mantine/core';
 import { IconEdit, IconMapPin2, IconRecharging, IconTrash } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { modals } from '@mantine/modals';
@@ -49,7 +49,7 @@ export function ViewCard({
 
   return (
     <Paper shadow="sm" radius="md" withBorder p="xl">
-      <Flex justify="space-between">
+      <Group justify="space-between">
         <Group wrap="nowrap">
           <Avatar
             src={`https://ui-avatars.com/api/?background=random&name=${jobCode}`}
@@ -80,27 +80,29 @@ export function ViewCard({
             </Group>
           </div>
         </Group>
-        <Stack gap="md" justify="space-around">
-          <Button
-            variant="light"
-            color="yellow"
-            justify="space-between"
-            rightSection={<IconEdit size={14} />}
-            onClick={() => navigate(`/edit-job/${id}`)}
-          >
-            Edit
-          </Button>
-          <Button
-            variant="light"
-            color="red"
-            justify="space-between"
-            rightSection={<IconTrash size={14} />}
-            onClick={openModal}
-          >
-            Delete
-          </Button>
-        </Stack>
-      </Flex>
+        <Center>
+          <Stack gap="md" justify="space-around" align="stretch">
+            <Button
+              variant="light"
+              color="yellow"
+              justify="space-between"
+              rightSection={<IconEdit size={14} />}
+              onClick={() => navigate(`/edit-job/${id}`)}
+            >
+              Edit
+            </Button>
+            <Button
+              variant="light"
+              color="red"
+              justify="space-between"
+              rightSection={<IconTrash size={14} />}
+              onClick={openModal}
+            >
+              Delete
+            </Button>
+          </Stack>
+        </Center>
+      </Group>
     </Paper>
   );
 }
