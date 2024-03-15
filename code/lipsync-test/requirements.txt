@@ -1,0 +1,5 @@
+gtts
+youtube-dl
+ffmpeg-python
+pydub
+moviepy
