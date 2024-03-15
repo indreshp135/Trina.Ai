@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "properties": {
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "topic": {
+                        "type": "string"
+                    },
+                    "question": {
+                        "type": "string"
+                    }
+                },
+                "required": ["topic", "question"]
+            }
+        }
+    },
+    "required": ["questions"]
+}

@@ -12,7 +12,7 @@ from app.utils.drive import pdf_list_from_drive
 from app.utils.ocr import ResumeOcr
 from app.models import JobApplication, Job, InitialScreening
 from rest_framework.authentication import TokenAuthentication, BasicAuthentication
-from utils.extract_answers import extract_answers
+from app.utils.extract_answers import extract_answers
 
 class GetVideoList(views.APIView):
     @swagger_auto_schema( operation_description='Get video list for job application')
