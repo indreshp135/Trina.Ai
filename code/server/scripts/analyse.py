@@ -102,10 +102,13 @@ def analyze_answers(today, client: ChatAPI):
     for ja in jas:
         question_with_answers = ''
         iss = InitialScreening.objects.filter(job_application=ja)
-        for is_ in iss:
-            if is_.answer_text is None:
-                question_with_answers += f"Q: {is_.question_text}\nA: {is_.answer_text}\n"
         print(f'Analyzing answers for {ja}')
+        print(f'Found {iss.count()} initial screenings for {ja}')
+        for is_ in iss:
+            if is_.answer_text:
+                question_with_answers += f"Q: {is_.question_text}\nA: {is_.answer_text}\n"
+                # print(f'Question with answers for {is_} is {question_with_answers}')
+        print(f'Question with answers for {ja} is {question_with_answers}')
         if question_with_answers != '':
             print(f'Analyzing answers for {ja}')
             answers = client.evaluate_interview_answers(question_with_answers)

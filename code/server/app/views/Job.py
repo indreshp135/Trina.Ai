@@ -12,11 +12,11 @@ class JobListOpen(generics.ListAPIView):
     
 class JobListClosed(generics.ListAPIView):
     serializer_class=JobListSerializer
-    queryset = Job.objects.filter(closing_date__lt=today, closing_date__gte = today + timedelta(days=2))
+    queryset = Job.objects.filter(closing_date__lt=today, closing_date__gte = today - timedelta(days=2))
     
 class JobListInterviewed(generics.ListAPIView):
     serializer_class=JobListSerializer
-    queryset = Job.objects.filter(closing_date__lt=today + timedelta(days=2))
+    queryset = Job.objects.filter(closing_date__lt=today - timedelta(days=2))
 
 class JobCreate(generics.CreateAPIView):
     queryset = Job.objects.all()
