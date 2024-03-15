@@ -178,6 +178,28 @@ export const privateRoutes = [
     user: 'admin',
   },
   {
+    url: '/jobs/interviewed',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <JobList interviewed />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'JobsPageContainer',
+    user: 'admin',
+  },
+  {
     url: '/jobs/:id',
     component: (
       <GeneralPageContainer
@@ -288,7 +310,7 @@ export const privateRoutes = [
     user: 'admin',
   },
   {
-    url: '/candidates/:id',
+    url: '/job/closed/:id',
     component: (
       <GeneralPageContainer
         child={
@@ -302,6 +324,28 @@ export const privateRoutes = [
             }
           >
             <CandidateList />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'CandidatesPage',
+    user: 'admin',
+  },
+  {
+    url: '/jobs/interviewed/:id',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <CandidateList interviewed />
           </Suspense>
         }
       />

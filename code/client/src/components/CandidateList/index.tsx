@@ -15,7 +15,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useLoading } from '@/hooks/useLoading';
 import { getCandidatesRequest } from '@/utils/requests';
 
-export default function CandidateList() {
+export default function CandidateList({ interviewed }: { interviewed?: boolean }) {
   const navigate = useNavigate();
 
   const { id } = useParams();
@@ -31,8 +31,18 @@ export default function CandidateList() {
         id: item.ja_id,
         name: item.candidate.first_name,
         email: item.candidate.email,
-        rating: JSON.parse(item.resume_analysis.replace('\n', '').replace('\\"', '"')).analysis
-          .rating,
+        resume_rating: JSON.parse(item.resume_analysis.replace('\n', '').replace('\\"', '"'))
+          .analysis.rating,
+        technicalKnowledgeRating: JSON.parse(
+          item.answer_analysis.replace('\n', '').replace('\\"', '"')
+        ).analysis.technicalKnowledgeRating,
+        communicationSkillsRating: JSON.parse(
+          item.answer_analysis.replace('\n', '').replace('\\"', '"')
+        ).analysis.communicationSkillsRating,
+        confidenceRating: JSON.parse(item.answer_analysis.replace('\n', '').replace('\\"', '"'))
+          .analysis.confidenceRating,
+        responsibilityRating: JSON.parse(item.answer_analysis.replace('\n', '').replace('\\"', '"'))
+          .analysis.responsibilityRating,
       }))
     );
   };
@@ -47,7 +57,7 @@ export default function CandidateList() {
       style={{
         cursor: 'pointer',
       }}
-      onClick={() => navigate(`/candidate/${item.id}`)}
+      onClick={() => (!interviewed ? navigate(`/candidate/${item.id}`) : null)}
     >
       <Table.Td>
         <Group gap="sm">
@@ -68,21 +78,93 @@ export default function CandidateList() {
         </Anchor>
       </Table.Td>
 
-      <Tooltip label={`${item.rating}/10`} position="top" withArrow my={20}>
+      <Tooltip label={`${item.resume_rating}/10`} position="top" withArrow my={20}>
         <Table.Td>
           <Progress.Root size="sm">
             <Progress.Section
-              value={item.rating * 10}
-              color={item.rating > 7.5 ? 'teal' : item.rating > 5 ? 'yellow' : 'red'}
+              value={item.resume_rating * 10}
+              color={item.resume_rating > 7.5 ? 'teal' : item.resume_rating > 5 ? 'yellow' : 'red'}
             />
           </Progress.Root>
         </Table.Td>
       </Tooltip>
+
+      {interviewed && (
+        <>
+          <Tooltip label={`${item.technicalKnowledgeRating}/10`} position="top" withArrow my={20}>
+            <Table.Td>
+              <Progress.Root size="sm">
+                <Progress.Section
+                  value={item.technicalKnowledgeRating * 10}
+                  color={
+                    item.technicalKnowledgeRating > 7.5
+                      ? 'teal'
+                      : item.technicalKnowledgeRating > 5
+                        ? 'yellow'
+                        : 'red'
+                  }
+                />
+              </Progress.Root>
+            </Table.Td>
+          </Tooltip>
+
+          <Tooltip label={`${item.communicationSkillsRating}/10`} position="top" withArrow my={20}>
+            <Table.Td>
+              <Progress.Root size="sm">
+                <Progress.Section
+                  value={item.communicationSkillsRating * 10}
+                  color={
+                    item.communicationSkillsRating > 7.5
+                      ? 'teal'
+                      : item.communicationSkillsRating > 5
+                        ? 'yellow'
+                        : 'red'
+                  }
+                />
+              </Progress.Root>
+            </Table.Td>
+          </Tooltip>
+
+          <Tooltip label={`${item.confidenceRating}/10`} position="top" withArrow my={20}>
+            <Table.Td>
+              <Progress.Root size="sm">
+                <Progress.Section
+                  value={item.confidenceRating * 10}
+                  color={
+                    item.confidenceRating > 7.5
+                      ? 'teal'
+                      : item.confidenceRating > 5
+                        ? 'yellow'
+                        : 'red'
+                  }
+                />
+              </Progress.Root>
+            </Table.Td>
+          </Tooltip>
+
+          <Tooltip label={`${item.responsibilityRating}/10`} position="top" withArrow my={20}>
+            <Table.Td>
+              <Progress.Root size="sm">
+                <Progress.Section
+                  value={item.responsibilityRating * 10}
+                  color={
+                    item.responsibilityRating > 7.5
+                      ? 'teal'
+                      : item.responsibilityRating > 5
+                        ? 'yellow'
+                        : 'red'
+                  }
+                />
+              </Progress.Root>
+            </Table.Td>
+          </Tooltip>
+        </>
+      )}
     </Table.Tr>
   ));
 
   return (
-    <Container>
+    <Container size="xl">
       <Center>
         <Title order={2} style={{ marginBottom: 20 }}>
           Candidates list
@@ -94,7 +176,15 @@ export default function CandidateList() {
             <Table.Tr>
               <Table.Th>Employee</Table.Th>
               <Table.Th>Email</Table.Th>
-              <Table.Th>Rating</Table.Th>
+              <Table.Th>Resume Rating</Table.Th>
+              {interviewed && (
+                <>
+                  <Table.Th>Technical Knowledge</Table.Th>
+                  <Table.Th>Communication Skills</Table.Th>
+                  <Table.Th>Confidence</Table.Th>
+                  <Table.Th>Responsibility</Table.Th>
+                </>
+              )}
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>{rows}</Table.Tbody>

@@ -56,6 +56,9 @@ export const getAllOpenJobsRequest = () => axios.get(`${JOBS_URL}open/`, request
 
 export const getAllClosedJobsRequest = () => axios.get(`${JOBS_URL}closed/`, requestConfig());
 
+export const getAllInterviewedJobsRequest = () =>
+  axios.get(`${JOBS_URL}interviewed/`, requestConfig());
+
 export const getJobRequest = (id: string) => axios.get(`${JOBS_URL}${id}/`, requestConfig());
 
 export const updateJobRequest = (id: string, data: CreateJobRequestDataType) =>

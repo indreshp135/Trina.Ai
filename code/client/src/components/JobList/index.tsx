@@ -4,9 +4,21 @@ import { IconPlus } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { useMantineReactTable, MantineReactTable } from 'mantine-react-table';
 import { useLoading } from '@/hooks/useLoading';
-import { getAllClosedJobsRequest, getAllOpenJobsRequest } from '@/utils/requests';
+import {
+  getAllClosedJobsRequest,
+  getAllInterviewedJobsRequest,
+  getAllOpenJobsRequest,
+} from '@/utils/requests';
 
-export default function JobList({ closed, client }: { closed?: boolean; client?: boolean }) {
+export default function JobList({
+  closed,
+  client,
+  interviewed,
+}: {
+  closed?: boolean;
+  client?: boolean;
+  interviewed?: boolean;
+}) {
   const { request } = useLoading();
 
   const [jobs, setJobs] = useState<JobDataType[]>([
@@ -23,7 +35,13 @@ export default function JobList({ closed, client }: { closed?: boolean; client?:
   ]);
 
   const fetchJobs = async () => {
-    const response = await request(closed ? getAllClosedJobsRequest : getAllOpenJobsRequest);
+    const response = await request(
+      closed
+        ? getAllClosedJobsRequest
+        : interviewed
+          ? getAllInterviewedJobsRequest
+          : getAllOpenJobsRequest
+    );
     if (response.status === 200) {
       setJobs(response.data);
     }
@@ -33,7 +51,7 @@ export default function JobList({ closed, client }: { closed?: boolean; client?:
 
   useEffect(() => {
     fetchJobs();
-  }, [closed]);
+  }, [closed, client, interviewed]);
 
   const table = useMantineReactTable({
     enableColumnResizing: true,
@@ -52,7 +70,7 @@ export default function JobList({ closed, client }: { closed?: boolean; client?:
       placeholder: 'Search Jobs',
     },
     mantineTableBodyRowProps: ({ row }) => ({
-      onClick: () => (!closed ? navigate(`./${row.original.job_id}`) : navigate(`/candidates`)),
+      onClick: () => navigate(`./${row.original.job_id}`),
       style: {
         cursor: 'pointer',
       },
@@ -128,7 +146,7 @@ export default function JobList({ closed, client }: { closed?: boolean; client?:
       <Container size="md" p="md">
         <MantineReactTable table={table} />
       </Container>
-      {!closed && !client && (
+      {!closed && !client && !interviewed && (
         <Tooltip data-mantine-composable label="Create new job" position="left">
           <ActionIcon
             variant="filled"

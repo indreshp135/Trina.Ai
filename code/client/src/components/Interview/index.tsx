@@ -27,7 +27,7 @@ import { getQuestionsRequest } from '@/utils/requests';
 import { BACKEND_URL } from '@/config';
 import { ANSWER_URL } from '@/utils/urls';
 
-const INTERVIEW_DURATION = 10;
+const INTERVIEW_DURATION = 60;
 
 export default function Interview() {
   const navigate = useNavigate();
@@ -116,6 +116,7 @@ export default function Interview() {
   const endinterview = async () => {
     if (!aicam.current) return;
     aicam.current.src = '/ending.mp4';
+    setVtt('/ending.vtt');
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -130,6 +131,7 @@ export default function Interview() {
         message: 'Interview has ended.',
         color: 'green',
       });
+      setVtt('');
       closeCamera(activeRecordings[0].id);
 
       navigate('/interview-over');
@@ -174,6 +176,7 @@ export default function Interview() {
     }
     if (!aicam.current) return;
     aicam.current.src = onTime ? '/ontime.mp4' : '/timeup.mp4';
+    setVtt(onTime ? '/ontime.vtt' : '/timeup.vtt');
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -184,6 +187,7 @@ export default function Interview() {
 
     aicam.current.onended = async () => {
       await setAiPlaying(false);
+      await setVtt('');
       playQuestion();
     };
   };
@@ -234,10 +238,12 @@ export default function Interview() {
 
   const startInterview = async () => {
     if (!aicam.current) return;
-    aicam.current.src = '/ontime.mp4';
+    aicam.current.src = '/starting.mp4';
     aicam.current.textTracks[0].mode = 'showing';
 
     await setTimeout(() => {}, 1000);
+
+    setVtt('/starting.vtt');
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -248,6 +254,7 @@ export default function Interview() {
 
     aicam.current.onended = async () => {
       await setAiPlaying(false);
+      await setVtt('');
       playQuestion();
     };
   };
