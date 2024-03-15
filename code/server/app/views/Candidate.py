@@ -6,7 +6,7 @@ from django.http import HttpResponse, JsonResponse
 from rest_framework.parsers import FileUploadParser, MultiPartParser, FormParser
 from rest_framework.viewsets import ViewSet
 from rest_framework.response import Response
-from app.serializers.FileSerializer import UploadSerializer
+from app.serializers.FileSerializer import UploadSerializer, UploadAnswerSerializer
 from rest_framework import generics
 from app.utils.drive import pdf_list_from_drive
 from app.utils.ocr import ResumeOcr
@@ -94,6 +94,7 @@ def UploadDrive(request):
 
 class UploadAnswer(generics.CreateAPIView):
     parser_classes= (MultiPartParser, FormParser)
+    serializer_class = UploadAnswerSerializer
     
     @swagger_auto_schema(
         manual_parameters=[
@@ -106,13 +107,12 @@ class UploadAnswer(generics.CreateAPIView):
         file_uploaded = request.FILES.get('file_uploaded')
         question_id = request.data['question_id']
 
-        serializer = UploadSerializer(data=request.data)
+        serializer = UploadAnswerSerializer(data=request.data)
 
         if serializer.is_valid():
             question = InitialScreening.objects.get(is_id = question_id)
             question.answer_video = file_uploaded
             question.save()
             response = "POST API and you have uploaded a video file"
-            Response(response)
-            
-            extract_answers(question_id)
+            extract_answers.delay(question_id)
+            return Response(response)

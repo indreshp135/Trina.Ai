@@ -30,7 +30,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
+CRONJOBS = [
+('30 2 * * *', 'app.cron.check','>> '+ os.path.join(BASE_DIR, 'log/cron.log'+' 2>&1 '))
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -46,7 +48,9 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'drf_yasg',
-    'django_extensions'
+    'django_extensions',
+    'django_crontab'
+    
 ]
 
 MIDDLEWARE = [
@@ -170,3 +174,20 @@ ALLOWED_HOSTS = ['*']
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+# Celery
+
+REDIS_HOST = os.environ.get('REDIS_HOST')
+REDIS_PORT = os.environ.get('REDIS_PORT')
+REDIS_USERNAME = os.environ.get('REDIS_USERNAME')
+REDIS_PASSWORD = os.environ.get('REDIS_PASSWORD')
+
+BROKER_URL = ('redis://{}:{}').format(REDIS_HOST, REDIS_PORT)
+
+if (REDIS_PASSWORD):
+    BROKER_URL = ('redis://{}:{}@{}:{}').format(REDIS_USERNAME,
+                                                REDIS_PASSWORD, REDIS_HOST, REDIS_PORT)
+
+CELERY_BROKER_URL = BROKER_URL
+
+CELERY_IMPORTS = ('app.utils.extract_answers',)

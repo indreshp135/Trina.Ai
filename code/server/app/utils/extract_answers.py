@@ -1,13 +1,13 @@
 from app.models import InitialScreening
-from datetime import date, timedelta
 import os
 import speech_recognition as sr
-from django.db.models import Q
+
+from celery import shared_task
 
 # Create a recognizer object
 recognizer = sr.Recognizer()
 
-
+@shared_task
 def extract_answers(id):
     ans = InitialScreening.objects.get(is_id=id)
 
