@@ -7,6 +7,7 @@ tts = gTTS(
     I am an AI-based interviewer designed to conduct this interview. My purpose is to gather information, assess your qualifications, and facilitate the selection process for this position.
     I will ask you 5 questions. You will have 1 minute to respond to each question. Please ensure that you are in a quiet environment and that you have a stable internet connection.
     Don't worry if you are nervous. Just be yourself and answer the questions to the best of your ability. Good luck!
+    Now, let's get started.
     """,
     lang='hi')
 
