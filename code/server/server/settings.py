@@ -163,3 +163,5 @@ CORS_ALLOWED_ORIGINS = [
 CORS_ALLOWED_ORIGIN_REGEXES = [
     os.getenv('FRONTEND_URL', 'http://localhost:5173'),
 ]
+
+ALLOWED_HOSTS = ['*']
