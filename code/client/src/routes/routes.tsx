@@ -266,7 +266,7 @@ export const privateRoutes = [
     user: 'admin',
   },
   {
-    url: '/candidate',
+    url: '/candidate/:id',
     component: (
       <GeneralPageContainer
         child={
@@ -288,7 +288,7 @@ export const privateRoutes = [
     user: 'admin',
   },
   {
-    url: '/candidates',
+    url: '/candidates/:id',
     component: (
       <GeneralPageContainer
         child={

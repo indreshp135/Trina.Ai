@@ -14,8 +14,10 @@ import {
 } from '@mantine/core';
 import { IconNotebook, IconPresentationAnalytics, IconTools } from '@tabler/icons-react';
 
-import { lazy, Suspense } from 'react';
-import data from './data.json';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useLoading } from '@/hooks/useLoading';
+import { getCandidateRequest } from '@/utils/requests';
 
 const UserCard = lazy(() => import('./UserCard'));
 const Analysis = lazy(() => import('./Tabs/Analysis'));
@@ -24,7 +26,48 @@ const Experience = lazy(() => import('./Tabs/Experience'));
 const Resume = lazy(() => import('./Tabs/Resume'));
 
 export default function CandidateView() {
-  const { resume, analysis } = data;
+  const { id } = useParams();
+
+  const [resume, setResume] = useState({
+    personal_information: {
+      name: '',
+      email: '',
+      phone: '',
+    },
+    summary: '',
+    skills: [],
+    education: [],
+    work_experience: [],
+  });
+
+  const [analysis, setAnalysis] = useState({
+    relevantSkillsAndExperience: [],
+    areasForConsideration: [],
+    overallSummary: '',
+    rating: 0,
+  });
+
+  const [resumePDF, setResumePDF] = useState('' as string);
+
+  const { request } = useLoading();
+
+  const getData = async () => {
+    if (!id) return;
+    const response = await request(() => getCandidateRequest(id));
+    setResume(
+      JSON.parse(response.data.resume_analysis.replace('\n', '').replace('\\"', '"')).resume
+    );
+
+    setAnalysis(
+      JSON.parse(response.data.resume_analysis.replace('\n', '').replace('\\"', '"')).analysis
+    );
+
+    setResumePDF(response.data.resume_pdf);
+  };
+
+  useEffect(() => {
+    getData();
+  }, [id]);
 
   return (
     <>
@@ -134,7 +177,7 @@ export default function CandidateView() {
           </Tabs.Panel>
           <Tabs.Panel value="Resume">
             <Container mt="md">
-              <Resume />
+              <Resume resume={resumePDF} />
             </Container>
           </Tabs.Panel>
         </Tabs>

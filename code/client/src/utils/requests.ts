@@ -8,6 +8,8 @@ import {
   JOBS_URL,
   QUESTION_URL,
   UPLOAD_RESUME_URL,
+  JA_URL,
+  JA_LIST_URL,
 } from './urls';
 
 // requestConfig
@@ -77,5 +79,9 @@ export const uploadResumeRequest = (data: FormData) =>
     },
   });
 
+// get candidates data
+export const getCandidatesRequest = (id: string) =>
+  axios.get(`${JA_LIST_URL}${id}/`, requestConfig());
+
 // get candidate data
-export const getCandidateDataRequest = () => axios.get(USER_URL, requestConfig());
+export const getCandidateRequest = (id: string) => axios.get(`${JA_URL}${id}/`, requestConfig());

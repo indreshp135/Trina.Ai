@@ -16,3 +16,7 @@ export const ANSWER_URL = `${BACKEND_URL}/answer/`;
 export const QUESTION_URL = `${BACKEND_URL}/video/list/`;
 
 export const UPLOAD_RESUME_URL = `${BACKEND_URL}/resume/upload/`;
+
+// ja
+export const JA_URL = `${BACKEND_URL}/ja/`;
+export const JA_LIST_URL = `${BACKEND_URL}/job/ja/`;

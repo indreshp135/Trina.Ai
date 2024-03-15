@@ -4,106 +4,50 @@ import {
   Group,
   Text,
   Anchor,
-  rem,
-  Rating,
   Container,
   Title,
   Center,
+  Progress,
+  Tooltip,
 } from '@mantine/core';
-import {
-  IconMoodCry,
-  IconMoodSad,
-  IconMoodSmile,
-  IconMoodHappy,
-  IconMoodCrazyHappy,
-} from '@tabler/icons-react';
-import { useNavigate } from 'react-router-dom';
-
-const getIconStyle = (color?: string) => ({
-  width: rem(24),
-  height: rem(24),
-  color: color ? `var(--mantine-color-${color}-7)` : undefined,
-});
-
-const data = [
-  {
-    name: 'Robert Wolfkisser',
-    rating: 4.5,
-    email: 'rob_wolf@gmail.com',
-    phone: '+44 (452) 886 09 12',
-  },
-  {
-    name: 'Jill Jailbreaker',
-    rating: 7.8,
-    email: 'jj@breaker.com',
-    phone: '+44 (934) 777 12 76',
-  },
-  {
-    name: 'Henry Silkeater',
-    rating: 6.2,
-    email: 'henry@silkeater.io',
-    phone: '+44 (901) 384 88 34',
-  },
-  {
-    name: 'Bill Horsefighter',
-    rating: 8.3,
-    email: 'bhorsefighter@gmail.com',
-    phone: '+44 (667) 341 45 22',
-  },
-  {
-    name: 'Jeremy Footviewer',
-    rating: 5.4,
-    email: 'jeremy@foot.dev',
-    phone: '+44 (881) 245 65 65',
-  },
-];
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useLoading } from '@/hooks/useLoading';
+import { getCandidatesRequest } from '@/utils/requests';
 
 export default function CandidateList() {
-  const getEmptyIcon = (value: number) => {
-    const iconStyle = getIconStyle();
-
-    switch (value) {
-      case 1:
-        return <IconMoodCry style={iconStyle} />;
-      case 2:
-        return <IconMoodSad style={iconStyle} />;
-      case 3:
-        return <IconMoodSmile style={iconStyle} />;
-      case 4:
-        return <IconMoodHappy style={iconStyle} />;
-      case 5:
-        return <IconMoodCrazyHappy style={iconStyle} />;
-      default:
-        return null;
-    }
-  };
-
-  const getFullIcon = (value: number) => {
-    switch (value) {
-      case 1:
-        return <IconMoodCry style={getIconStyle('red')} />;
-      case 2:
-        return <IconMoodSad style={getIconStyle('orange')} />;
-      case 3:
-        return <IconMoodSmile style={getIconStyle('yellow')} />;
-      case 4:
-        return <IconMoodHappy style={getIconStyle('lime')} />;
-      case 5:
-        return <IconMoodCrazyHappy style={getIconStyle('green')} />;
-      default:
-        return null;
-    }
-  };
-
   const navigate = useNavigate();
 
-  const rows = data.map((item) => (
+  const { id } = useParams();
+  const { request } = useLoading();
+
+  const [data, setData] = useState([]);
+
+  const getData = async () => {
+    if (!id) return;
+    const response = await request(() => getCandidatesRequest(id));
+    setData(
+      response.data.map((item: any) => ({
+        id: item.ja_id,
+        name: item.candidate.first_name,
+        email: item.candidate.email,
+        rating: JSON.parse(item.resume_analysis.replace('\n', '').replace('\\"', '"')).analysis
+          .rating,
+      }))
+    );
+  };
+
+  useEffect(() => {
+    getData();
+  }, [id]);
+
+  const rows = data.map((item: any) => (
     <Table.Tr
       key={item.name}
       style={{
         cursor: 'pointer',
       }}
-      onClick={() => navigate('/candidate')}
+      onClick={() => navigate(`/candidate/${item.id}`)}
     >
       <Table.Td>
         <Group gap="sm">
@@ -119,23 +63,21 @@ export default function CandidateList() {
       </Table.Td>
 
       <Table.Td>
-        <Rating
-          readOnly
-          value={item.rating / 2}
-          emptySymbol={getEmptyIcon}
-          fullSymbol={getFullIcon}
-          size={20}
-          highlightSelectedOnly
-        />
-      </Table.Td>
-      <Table.Td>
         <Anchor component="button" size="sm">
           {item.email}
         </Anchor>
       </Table.Td>
-      <Table.Td>
-        <Text fz="sm">{item.phone}</Text>
-      </Table.Td>
+
+      <Tooltip label={`${item.rating}/10`} position="top" withArrow my={20}>
+        <Table.Td>
+          <Progress.Root size="sm">
+            <Progress.Section
+              value={item.rating * 10}
+              color={item.rating > 7.5 ? 'teal' : item.rating > 5 ? 'yellow' : 'red'}
+            />
+          </Progress.Root>
+        </Table.Td>
+      </Tooltip>
     </Table.Tr>
   ));
 
@@ -151,9 +93,8 @@ export default function CandidateList() {
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Employee</Table.Th>
-              <Table.Th>Rating</Table.Th>
               <Table.Th>Email</Table.Th>
-              <Table.Th>Phone</Table.Th>
+              <Table.Th>Rating</Table.Th>
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>{rows}</Table.Tbody>
