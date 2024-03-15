@@ -10,4 +10,10 @@ class JobApplicationList(generics.ListAPIView):
         # include candidate details
         job_id = self.kwargs['job_id']
         return JobApplication.objects.filter(job_id=job_id).select_related('candidate')
-    
+
+
+class JobApplicationIndividual(generics.RetrieveAPIView):
+    serializer_class = JobApplicationListSerializer
+    queryset = JobApplication.objects.all()
+    lookup_field = 'ja_id'
+    lookup_url_kwarg = 'ja_id'
