@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from app.views.health import ping
-from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed
+from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed, JobListInterviewed
 from app.views.JobApplication import JobApplicationList, JobApplicationIndividual
 from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer
 from drf_yasg.views import get_schema_view
@@ -43,6 +43,7 @@ urlpatterns = [
     ## Job related
     path('job/open/', JobListOpen.as_view(), name='All jobs'),
     path('job/closed/', JobListClosed.as_view(), name='All closed jobs'),
+    path('job/interviewed/', JobListInterviewed.as_view(), name='All interviewed jobs'),
     path('job/', JobCreate.as_view(), name='Create Job'),
     path('job/<int:pk>/delete/', JobDelete.as_view(), name='Delete Job'),
     path('job/<int:pk>/update/', JobUpdate.as_view(), name='Update Job'),
