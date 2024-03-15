@@ -3,3 +3,13 @@ youtube-dl
 ffmpeg-python
 pydub
 moviepy
+
+# for whisper
+soundfile
+git+https://github.com/openai/whisper
+
+# # for Vosk
+# vosk
+
+# # for sphinx
+# pocketsphinx

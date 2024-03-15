@@ -1,5 +1,8 @@
 venv
 *.mp3
+*.wav
 __pycache__
 *.pth
 output
+model
+*.webm
