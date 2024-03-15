@@ -1,5 +1,5 @@
 from datetime import date
-from scripts.analyse_resume import analyze_resumes
+from scripts.analyse import analyze_resumes, analyze_answers
 from app.utils.chat_api import ChatAPI
 import os
 
@@ -10,3 +10,4 @@ def everyday():
     client = ChatAPI(api_key=api_key)
 
     analyze_resumes(today, client)
+    analyze_answers(today, client)

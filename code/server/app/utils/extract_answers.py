@@ -1,7 +1,7 @@
 from app.models import InitialScreening
 import os
 import speech_recognition as sr
-
+from pydub import AudioSegment
 from celery import shared_task
 
 # Create a recognizer object
@@ -18,6 +18,16 @@ def extract_answers(id):
         answer_video), ans.answer_video.name.split('/')[1].split('.')[0] + '.wav')
 
     os.system(f"ffmpeg -i {answer_video} -vn {audio_path}")
+    
+    # pad audio with silence
+    audio = AudioSegment.from_wav(audio_path)
+
+    padding_duration_in_ms = 300
+
+    audio = AudioSegment.silent(duration=padding_duration_in_ms) + \
+        audio + AudioSegment.silent(duration=padding_duration_in_ms)
+        
+    audio.export(audio_path, format="wav")
 
     with sr.AudioFile(audio_path) as source:
         # Adjust for ambient noise if necessary

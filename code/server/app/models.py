@@ -34,6 +34,7 @@ class JobApplication(models.Model):
     resume_contents = models.TextField()
     resume_pdf = models.FileField(upload_to='resumes/', null=True, blank=True)
     resume_analysis = models.JSONField(null=True, blank=True)
+    answer_analysis = models.JSONField(null=True, blank=True)
     def __str__(self):
         return f"{self.candidate.username} - {self.job_id}"
 

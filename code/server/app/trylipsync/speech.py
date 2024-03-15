@@ -24,7 +24,7 @@ def generate_video(qn, fileName):
 
     audio = AudioSegment.from_mp3(audio_file_path)
 
-    padding_duration_in_ms = 1000
+    padding_duration_in_ms = 300
 
     audio = AudioSegment.silent(duration=padding_duration_in_ms) + \
         audio + AudioSegment.silent(duration=padding_duration_in_ms)
