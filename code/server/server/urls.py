@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from app.views.health import ping
 from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed
-from app.views.JobDescription import JDCreate, JDByJob, JDDelete, JDUpdate
+from app.views.JobApplication import JobApplicationList
 from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
@@ -47,12 +47,9 @@ urlpatterns = [
     path('job/<int:pk>/delete/', JobDelete.as_view(), name='Delete Job'),
     path('job/<int:pk>/update/', JobUpdate.as_view(), name='Update Job'),
     path('job/<int:job_id>/', Job.as_view(), name='Get Job by job id'),
-
-    ##JD related
-    path('jd/', JDCreate.as_view(), name='create job description'),
-    path('jd/<int:job_id>/job/', JDByJob.as_view(), name='get job description by job id'),
-    path('jd/<int:pk>/delete/', JDDelete.as_view(), name='delete job description'),
-    path('jd/<int:pk>/update/', JDUpdate.as_view(), name='Update Job description'),
+    
+    ## Job Application related
+    path('ja/<int:job_id>', JobApplicationList.as_view(), name='Get all job applications'),
 
     ##Candidate related
     path('resume/drive/', UploadDrive, name='upload drive link'),

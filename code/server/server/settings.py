@@ -31,7 +31,8 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 CRONJOBS = [
-('0 1 * * *', 'app.cron.everyday','>> '+ os.path.join(BASE_DIR, 'log/cron.log'+' 2>&1 '))
+    ('0 1 * * *', 'app.cron.everyday', '>> ' +
+     os.path.join(BASE_DIR, 'log/cron.log'+' 2>&1 '))
 ]
 # Application definition
 
@@ -50,7 +51,6 @@ INSTALLED_APPS = [
     'drf_yasg',
     'django_extensions',
     'django_crontab'
-    
 ]
 
 MIDDLEWARE = [

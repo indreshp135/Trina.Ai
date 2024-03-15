@@ -52,3 +52,4 @@ soundfile
 git+https://github.com/openai/whisper
 celery
 redis
+django-crontab

@@ -3,21 +3,23 @@ from gtts import gTTS
 from pydub import AudioSegment
 import os
 from django.conf import settings
-import sys
+import whisper
+from whisper.utils import get_writer
+
 
 def generate_video(qn, fileName):
 
     tts = gTTS(
         qn,
-        lang='hi')
-    
+        lang='en')
+
     BASE_DIR = settings.BASE_DIR
-    audio_file_path = os.path.join(BASE_DIR,f'app/audio_files/{fileName}.mp3')
-    video_file_path = os.path.join(BASE_DIR,f'app/video_files/{fileName}.mp4')
-    interviewer_path = os.path.join(BASE_DIR,'app/interviewer/video.mp4')
-    checkpoint_path = os.path.join(BASE_DIR,'app/trylipsync/wav2lip_gan.pth')
-    cache_dir = os.path.join(BASE_DIR,"app/trylipsync/cache")
-    
+    audio_file_path = os.path.join(BASE_DIR, f'app/audio_files/{fileName}.mp3')
+    video_file_path = os.path.join(BASE_DIR, f'app/video_files/{fileName}.mp4')
+    interviewer_path = os.path.join(BASE_DIR, 'app/interviewer/video.mp4')
+    checkpoint_path = os.path.join(BASE_DIR, 'app/trylipsync/wav2lip_gan.pth')
+    cache_dir = os.path.join(BASE_DIR, "app/trylipsync/cache")
+
     tts.save(audio_file_path)
 
     audio = AudioSegment.from_mp3(audio_file_path)
@@ -44,3 +46,22 @@ def generate_video(qn, fileName):
 
     lip.sync(interviewer_path, audio_file_path, video_file_path)
 
+    model = whisper.load_model("base")  # Change this to your desired model
+    print("Whisper model loaded.")
+    transcribe = model.transcribe(audio=audio_file_path)
+    print(transcribe)
+    segments = transcribe['segments']
+
+    # add create vtt file
+    vtt_file_path = os.path.join(BASE_DIR, f'app/vtt_files/{fileName}.vtt')
+
+    with open(vtt_file_path, 'w') as file:
+        file.write("WEBVTT\n\n")
+        for segment in segments:
+            start = segment['start']
+            end = segment['end']
+            # Format to HH:MM:SS.mmm
+            start = f"{int(start/3600):02}:{int((start%3600)/60):02}:{start%60:06.3f}"
+            end = f"{int(end/3600):02}:{int((end%3600)/60):02}:{end%60:06.3f}"
+            text = segment['text']
+            file.write(f"{start} --> {end}\n{text}\n\n")

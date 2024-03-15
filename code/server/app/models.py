@@ -44,6 +44,7 @@ class InitialScreening(models.Model):
     answer_text = models.TextField(null=True, blank=True)
     question_video = models.FileField(upload_to='questions/', null=True, blank=True)
     question_text = models.TextField(null=True, blank=True)
+    vtt_file = models.FileField(upload_to='vtt/', null=True, blank=True)
 
     def __str__(self):
         return str(self.is_id) + ' - ' + str(self.job_application) + ' - ' + str(self.question_text)

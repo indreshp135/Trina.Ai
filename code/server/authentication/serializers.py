@@ -9,4 +9,4 @@ class RegisterSerializer(serializers.Serializer):
     email = serializers.CharField()
     password = serializers.CharField(style={'input_type': 'password'})
     name = serializers.CharField()
-    role = serializers.ChoiceField(choices=['admin', 'user'])
+    role = serializers.ChoiceField(choices=['admin', 'client'])
