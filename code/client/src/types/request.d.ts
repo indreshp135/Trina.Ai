@@ -39,3 +39,8 @@ interface JobDataType {
   description: string;
   closing_date: string;
 }
+
+interface QuestionDataType {
+  url: string;
+  id: string;
+}

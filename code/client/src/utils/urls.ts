@@ -8,3 +8,9 @@ export const REGISTER_URL = `${BACKEND_URL}/auth/register/`;
 
 // jobs
 export const JOBS_URL = `${BACKEND_URL}/job/`;
+
+// answer
+export const ANSWER_URL = `${BACKEND_URL}/answer/`;
+
+// question
+export const QUESTION_URL = `${BACKEND_URL}/video/list/`;

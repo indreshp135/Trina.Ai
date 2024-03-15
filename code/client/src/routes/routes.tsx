@@ -66,7 +66,7 @@ export const publicRoutes = [
     name: 'AuthPageContainer',
   },
   {
-    url: '/interview',
+    url: '/interview/:id',
     component: (
       <HeaderPage
         child={

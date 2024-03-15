@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { LOGIN_URL, LOGOUT_URL, USER_URL, REGISTER_URL, JOBS_URL } from './urls';
+import { LOGIN_URL, LOGOUT_URL, USER_URL, REGISTER_URL, JOBS_URL, QUESTION_URL } from './urls';
 
 // requestConfig
 const requestConfig = () => ({
@@ -53,3 +53,8 @@ export const updateJobRequest = (id: string, data: CreateJobRequestDataType) =>
 
 export const deleteJobRequest = (id: number) =>
   axios.delete(`${JOBS_URL}${id}/delete/`, requestConfig());
+
+// GET questions
+
+export const getQuestionsRequest = (id: string) =>
+  axios.get(`${QUESTION_URL}${id}/`, requestConfig());

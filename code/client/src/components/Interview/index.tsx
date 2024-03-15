@@ -15,11 +15,16 @@ import {
 } from '@mantine/core';
 import { FullScreen, useFullScreenHandle } from 'react-full-screen';
 import { notifications } from '@mantine/notifications';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { preloadVideo } from '@remotion/preload';
 import { CountdownCircleTimer } from 'react-countdown-circle-timer';
+import axios from 'axios';
 import { Instructions } from './Instructions';
 import aiperson from './aiperson.png';
+import { useLoading } from '@/hooks/useLoading';
+import { getQuestionsRequest } from '@/utils/requests';
+import { BACKEND_URL } from '@/config';
+import { ANSWER_URL } from '@/utils/urls';
 
 const INTERVIEW_DURATION = 10;
 
@@ -28,11 +33,11 @@ export default function Interview() {
   const {
     activeRecordings,
     // cancelRecording,
-    clearPreview,
+    // clearPreview,
     createRecording,
     devicesByType,
     // devicesById,
-    download,
+    // download,
     // muteRecording,
     openCamera,
     closeCamera,
@@ -74,23 +79,32 @@ export default function Interview() {
     transition: 'all 0.5s ease-in',
   };
 
+  const { id } = useParams();
+
   const [aicamStyle, setAicamStyle] = React.useState<React.CSSProperties>(centerView);
 
   const [webcamStyle, setWebcamStyle] = React.useState<React.CSSProperties>(cornerView);
 
   const [duration, setDuration] = React.useState(INTERVIEW_DURATION);
 
-  const interviewVideosUrl = ['q5.mp4', 'q2.mp4', 'q3.mp4']; //, 'q4.mp4', 'q1.mp4'];
+  const [interviewVideosUrl, setInterviewVideosUrl] = React.useState<QuestionDataType[]>([]);
+
+  const { request } = useLoading();
 
   const prefetch = async () => {
-    interviewVideosUrl.forEach((url) => {
-      preloadVideo(url);
+    if (!id) return;
+    const response = await request(() => getQuestionsRequest(id));
+    if (response) {
+      await setInterviewVideosUrl(response.data.list_of_videos);
+    }
+    interviewVideosUrl.forEach((videos: QuestionDataType) => {
+      preloadVideo(BACKEND_URL + videos.url);
     });
   };
 
   useEffect(() => {
     prefetch();
-  }, []);
+  }, [id]);
 
   const [aiPlaying, setAiPlaying] = React.useState(false);
   const [capturing, setCapturing] = React.useState(false);
@@ -98,7 +112,7 @@ export default function Interview() {
 
   const endinterview = async () => {
     if (!aicam.current) return;
-    aicam.current.src = 'ending.mp4';
+    aicam.current.src = '/ending.mp4';
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -132,7 +146,7 @@ export default function Interview() {
       return;
     }
     if (!aicam.current) return;
-    aicam.current.src = interviewVideosUrl[currentQuestion];
+    aicam.current.src = BACKEND_URL + interviewVideosUrl[currentQuestion].url;
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -154,7 +168,7 @@ export default function Interview() {
       return;
     }
     if (!aicam.current) return;
-    aicam.current.src = onTime ? 'ontime.mp4' : 'timeup.mp4';
+    aicam.current.src = onTime ? '/ontime.mp4' : '/timeup.mp4';
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -176,8 +190,38 @@ export default function Interview() {
     // console.log(`recording for ${currentQuestion}`, activeRecordings[0].objectURL);
     await setAicamStyle(centerView);
     await setWebcamStyle(cornerView);
-    await download(activeRecordings[0].id);
-    await clearPreview(activeRecordings[0].id);
+    const formData = new FormData();
+    const file = new File(
+      [activeRecordings[0].blobChunks[currentQuestion - 1]],
+      `${`${interviewVideosUrl[currentQuestion - 1].id}_${id}_${currentQuestion - 1}`}.webm`
+    );
+    formData.append('file_uploaded', file);
+    formData.append('question_id', interviewVideosUrl[currentQuestion - 1].id);
+
+    axios
+      .post(ANSWER_URL, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Token ${localStorage.getItem('token')}`,
+        },
+      })
+      .then(() => {
+        notifications.show({
+          title: `Question ${currentQuestion}`,
+          message: 'Answer submitted successfully.',
+          color: 'green',
+        });
+      })
+      .catch((error) => {
+        notifications.show({
+          title: `Question ${currentQuestion}`,
+          message: error.response,
+          color: 'red',
+        });
+      });
+
+    // await download(activeRecordings[0].id);
+    // await clearPreview(activeRecordings[0].id);
     setTimeout(() => {
       appreciation(onTime);
     }, 1000);
@@ -189,11 +233,12 @@ export default function Interview() {
       return;
     }
     if (!aicam.current) return;
-    aicam.current.src = 'ontime.mp4';
+    aicam.current.src = '/ontime.mp4';
 
     await setTimeout(() => {}, 1000);
 
     aicam.current.onloadeddata = () => {
+      console.log('starting interview');
       setAiPlaying(true);
       setAicamStyle(centerView);
       setWebcamStyle(cornerView);
