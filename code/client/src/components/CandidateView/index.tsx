@@ -13,6 +13,7 @@ import {
   LoadingOverlay,
 } from '@mantine/core';
 import {
+  IconAccessPoint,
   IconBrowser,
   IconNotebook,
   IconPresentationAnalytics,
@@ -22,14 +23,17 @@ import '@mantine/charts/styles.css';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { LineChart } from '@mantine/charts';
+import { preloadVideo } from '@remotion/preload';
 import { useLoading } from '@/hooks/useLoading';
-import { getCandidateRequest } from '@/utils/requests';
+import { getCandidateRequest, getAnswersRequest } from '@/utils/requests';
+import { BACKEND_URL } from '@/config';
 
 const UserCard = lazy(() => import('./UserCard'));
 const Analysis = lazy(() => import('./Tabs/Analysis'));
 const Education = lazy(() => import('./Tabs/Education'));
 const Experience = lazy(() => import('./Tabs/Experience'));
 const Resume = lazy(() => import('./Tabs/Resume'));
+const AnswersTab = lazy(() => import('./Tabs/AnswersTab'));
 
 export default function CandidateView({ interviewed }: { interviewed?: boolean }) {
   const { id } = useParams();
@@ -67,6 +71,19 @@ export default function CandidateView({ interviewed }: { interviewed?: boolean }
 
   const { request } = useLoading();
 
+  const [interview, setInterview] = useState<AnswerDataType[]>([]);
+
+  const prefetch = async () => {
+    if (!id) return;
+    const response = await request(() => getAnswersRequest(id));
+    if (response) {
+      await setInterview(response.data.list_of_videos);
+    }
+    interview.forEach((videos: AnswerDataType) => {
+      preloadVideo(BACKEND_URL + videos.url);
+    });
+  };
+
   const getData = async () => {
     if (!id) return;
     const response = await request(() => getCandidateRequest(id));
@@ -91,6 +108,7 @@ export default function CandidateView({ interviewed }: { interviewed?: boolean }
 
   useEffect(() => {
     getData();
+    if (interviewed) prefetch();
   }, [id]);
 
   return (
@@ -193,9 +211,16 @@ export default function CandidateView({ interviewed }: { interviewed?: boolean }
             <Tabs.Tab value="Education and Experience" leftSection={<IconTools />}>
               Education and Experience
             </Tabs.Tab>
-            <Tabs.Tab value="Interview Analysis" leftSection={<IconBrowser />}>
-              Interview Analysis
-            </Tabs.Tab>
+            {interviewed && (
+              <>
+                <Tabs.Tab value="Interview Details" leftSection={<IconAccessPoint />}>
+                  Interview Details
+                </Tabs.Tab>
+                <Tabs.Tab value="Interview Analysis" leftSection={<IconBrowser />}>
+                  Interview Analysis
+                </Tabs.Tab>
+              </>
+            )}
             <Tabs.Tab value="Resume Analysis" leftSection={<IconPresentationAnalytics />}>
               Resume Analysis
             </Tabs.Tab>
@@ -233,6 +258,19 @@ export default function CandidateView({ interviewed }: { interviewed?: boolean }
                   overallSummary: answer_analysis.overallSummary,
                 }}
               />
+            </Suspense>
+          </Tabs.Panel>
+          <Tabs.Panel value="Interview Details">
+            <Suspense
+              fallback={
+                <LoadingOverlay
+                  loaderProps={{
+                    type: 'bars',
+                  }}
+                />
+              }
+            >
+              <AnswersTab answers={interview} />
             </Suspense>
           </Tabs.Panel>
           <Tabs.Panel value="Education and Experience">

@@ -45,3 +45,10 @@ interface QuestionDataType {
   id: string;
   vtt: string;
 }
+
+interface AnswerDataType {
+  url: string;
+  id: string;
+  answer_text: string;
+  question_text: string;
+}

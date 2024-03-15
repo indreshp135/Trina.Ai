@@ -11,6 +11,7 @@ export const JOBS_URL = `${BACKEND_URL}/job/`;
 
 // answer
 export const ANSWER_URL = `${BACKEND_URL}/answer/`;
+export const ANSWER_VIDEO_URL = `${BACKEND_URL}/answer/video/`;
 
 // question
 export const QUESTION_URL = `${BACKEND_URL}/video/list/`;

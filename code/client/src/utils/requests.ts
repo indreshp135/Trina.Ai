@@ -10,6 +10,7 @@ import {
   UPLOAD_RESUME_URL,
   JA_URL,
   JA_LIST_URL,
+  ANSWER_VIDEO_URL,
 } from './urls';
 
 // requestConfig
@@ -71,6 +72,9 @@ export const deleteJobRequest = (id: number) =>
 
 export const getQuestionsRequest = (id: string) =>
   axios.get(`${QUESTION_URL}${id}/`, requestConfig());
+
+export const getAnswersRequest = (id: string) =>
+  axios.get(`${ANSWER_VIDEO_URL}${id}`, requestConfig());
 
 // POST resume
 export const uploadResumeRequest = (data: FormData) =>
