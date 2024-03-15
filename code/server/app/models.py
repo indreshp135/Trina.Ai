@@ -1,9 +1,8 @@
 from django.utils.translation import gettext_lazy as _
 from django.db import models
-from django.db.models.signals import post_save
-from django.dispatch import receiver
 from app.utils.enums import LobChoices, Location
 from django.contrib.postgres.fields import ArrayField
+from django.contrib.auth.models import User
 
 
 class Job(models.Model):
@@ -17,11 +16,11 @@ class Job(models.Model):
     closing_date = models.DateField(null=True, blank=True)
     
     def __str__(self):
-        return str(self.title)+' ('+str(self.job_code)+')'
+        return str(self.title)+' ('+str(self.job_code)+')' + ' - ' + str(self.job_id)
 
 class JobDescription(models.Model):
     jd_id = models.AutoField(primary_key=True)
-    job_id = models.ForeignKey(Job, related_name='job_description', on_delete=models.CASCADE)
+    job_id = models.ForeignKey(Job, related_name='job_descriptions', on_delete=models.CASCADE)
     category = models.CharField(max_length=255)
     description = models.TextField()
 
@@ -30,22 +29,21 @@ class JobDescription(models.Model):
 
 class JobApplication(models.Model):
     ja_id = models.AutoField(primary_key=True)
-    job_id = models.ForeignKey(Job, related_name='job_application', on_delete=models.CASCADE)
-    #add candidate specific details later
-    candidate_name = models.CharField(max_length=255)
-    resume_contents = models.TextField()
+    job_id = models.ForeignKey(Job, related_name='job_applications', on_delete=models.CASCADE, default=1)
+    candidate = models.ForeignKey(User, related_name='job_applications', on_delete=models.CASCADE, default=1)
+    resume_contents = models.JSONField()
+    resume_pdf = models.FileField(upload_to='resumes/', null=True, blank=True)
 
     def __str__(self):
-        return str(self.candidate_name) + str(self.job_id)
+        return f"{self.candidate.username} - {self.job_id}"
 
 class InitialScreening(models.Model):
     is_id = models.AutoField(primary_key=True)
-    job_application = models.ForeignKey(JobApplication, related_name='questions', on_delete=models.CASCADE)
-    answer_video = models.CharField(max_length=255, null=True, blank=True)
-    answer_text = models.TextField( null=True, blank=True)
-    question_video = models.CharField(max_length=255, null=True, blank=True)
-    question_text = models.TextField( null=True, blank=True)
+    job_application = models.ForeignKey(JobApplication, related_name='initial_screenings', on_delete=models.CASCADE, default=1)
+    answer_video = models.FileField(upload_to='answers/', null=True, blank=True)
+    answer_text = models.TextField(null=True, blank=True)
+    question_video = models.FileField(upload_to='questions/', null=True, blank=True)
+    question_text = models.TextField(null=True, blank=True)
 
     def __str__(self):
-        return str(self.is_id)
-    
+        return str(self.is_id) + ' - ' + str(self.job_application) + ' - ' + str(self.question_text)
