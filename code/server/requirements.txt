@@ -29,3 +29,20 @@ sqlparse==0.4.4
 typing_extensions==4.9.0
 uritemplate==4.1.1
 urllib3==2.2.1
+environ
+gtts
+youtube-dl
+ffmpeg-python
+pydub
+moviepy
+librosa==0.9.1
+numpy
+opencv-contrib-python
+opencv-python
+-f https://download.pytorch.org/whl/torch_stable.html
+torch
+torchvision
+tqdm
+numba
+openai==1.12.0
+

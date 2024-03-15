@@ -28,3 +28,24 @@ class JobDescription(models.Model):
     def __str__(self):
         return str(self.job_id) + '-' + str(self.category) + '-' + str(self.jd_id)
 
+class JobApplication(models.Model):
+    ja_id = models.AutoField(primary_key=True)
+    job_id = models.ForeignKey(Job, related_name='job_application', on_delete=models.CASCADE)
+    #add candidate specific details later
+    candidate_name = models.CharField(max_length=255)
+    resume_contents = models.TextField()
+
+    def __str__(self):
+        return str(self.candidate_name) + str(self.job_id)
+
+class InitialScreening(models.Model):
+    is_id = models.AutoField(primary_key=True)
+    job_application = models.ForeignKey(JobApplication, related_name='questions', on_delete=models.CASCADE)
+    answer_video = models.CharField(max_length=255, null=True, blank=True)
+    answer_text = models.TextField( null=True, blank=True)
+    question_video = models.CharField(max_length=255, null=True, blank=True)
+    question_text = models.TextField( null=True, blank=True)
+
+    def __str__(self):
+        return str(self.is_id)
+    

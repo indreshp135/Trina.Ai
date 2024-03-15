@@ -1,0 +1,11 @@
+.pth filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+/app/interviewer/video.mp4 filter=lfs diff=lfs merge=lfs -text
+/app/video_files/1.mp4 filter=lfs diff=lfs merge=lfs -text
+/app/video_files/2.mp4 filter=lfs diff=lfs merge=lfs -text
+/app/trylipsync/Wav2Lip/checkpoints/wav2lip.pth filter=lfs diff=lfs merge=lfs -text
+/app/trylipsync/Wav2Lip/face_detection/detection/sfd/s3fd.pth filter=lfs diff=lfs merge=lfs -text
+/app/trylipsync/audio.mp3 filter=lfs diff=lfs merge=lfs -text
+/app/trylipsync/cache/video.mp4.pk filter=lfs diff=lfs merge=lfs -text
+/app/trylipsync/output/output.mp4 filter=lfs diff=lfs merge=lfs -text
+/app/trylipsync/wav2lip_gan.pth filter=lfs diff=lfs merge=lfs -text

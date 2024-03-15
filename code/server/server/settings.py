@@ -45,7 +45,8 @@ INSTALLED_APPS = [
     'rest_framework_swagger',
     'rest_framework',
     'rest_framework.authtoken',
-    'drf_yasg'
+    'drf_yasg',
+    'django_extensions'
 ]
 
 MIDDLEWARE = [
