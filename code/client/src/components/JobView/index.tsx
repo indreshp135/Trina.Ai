@@ -5,7 +5,7 @@ import { useLoading } from '@/hooks/useLoading';
 import { ViewCard } from './ViewCard';
 import { getJobRequest } from '@/utils/requests';
 
-export default function JobView() {
+export default function JobView({ apply }: { apply?: boolean }) {
   const { request } = useLoading();
 
   const { id } = useParams();
@@ -32,6 +32,7 @@ export default function JobView() {
         title={job?.title}
         lob={job?.lob}
         jobCode={job?.job_code}
+        apply={apply || false}
       />
 
       <Center m="md">

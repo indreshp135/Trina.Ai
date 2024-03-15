@@ -43,4 +43,5 @@ interface JobDataType {
 interface QuestionDataType {
   url: string;
   id: string;
+  vtt: string;
 }

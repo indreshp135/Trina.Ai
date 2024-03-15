@@ -16,7 +16,6 @@ const FAQ = lazy(() => import('@/components/Landing/FAQ'));
 const Auth = lazy(() => import('@/components/Auth'));
 const Interview = lazy(() => import('@/components/Interview'));
 const InterviewOver = lazy(() => import('@/components/InterviewOver'));
-const UploadResume = lazy(() => import('@/components/UploadResume'));
 const CandidateView = lazy(() => import('@/components/CandidateView'));
 const CandidateList = lazy(() => import('@/components/CandidateList'));
 
@@ -42,7 +41,7 @@ export const publicRoutes = [
         }
       />
     ),
-    name: 'AuthPageContainer',
+    name: 'LandingPage',
   },
   {
     url: '/auth',
@@ -63,8 +62,11 @@ export const publicRoutes = [
         }
       />
     ),
-    name: 'AuthPageContainer',
+    name: 'AuthPage',
   },
+];
+
+export const privateRoutes = [
   {
     url: '/interview/:id',
     component: (
@@ -85,6 +87,7 @@ export const publicRoutes = [
       />
     ),
     name: 'InterviewPage',
+    user: 'client',
   },
   {
     url: '/interview-over',
@@ -106,10 +109,8 @@ export const publicRoutes = [
       />
     ),
     name: 'InterviewOverPage',
+    user: 'client',
   },
-];
-
-export const privateRoutes = [
   {
     url: '/jobs',
     component: (
@@ -129,7 +130,30 @@ export const privateRoutes = [
         }
       />
     ),
-    name: 'JobsPageContainer',
+    name: 'JobsPage',
+    user: 'admin',
+  },
+  {
+    url: '/search-jobs',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <JobList client />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'SearchJobsPage',
+    user: 'client',
   },
   {
     url: '/jobs/closed',
@@ -151,9 +175,10 @@ export const privateRoutes = [
       />
     ),
     name: 'JobsPageContainer',
+    user: 'admin',
   },
   {
-    url: '/job/:id',
+    url: '/jobs/:id',
     component: (
       <GeneralPageContainer
         child={
@@ -171,7 +196,30 @@ export const privateRoutes = [
         }
       />
     ),
-    name: 'JobPageContainer',
+    name: 'JobPage',
+    user: 'admin',
+  },
+  {
+    url: '/search-jobs/:id',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <JobView apply />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'JobPage',
+    user: 'client',
   },
   {
     url: '/create-job',
@@ -192,7 +240,8 @@ export const privateRoutes = [
         }
       />
     ),
-    name: 'CreateJobPageContainer',
+    name: 'CreateJobPage',
+    user: 'admin',
   },
   {
     url: '/edit-job/:id',
@@ -213,28 +262,8 @@ export const privateRoutes = [
         }
       />
     ),
-    name: 'EditJobPageContainer',
-  },
-  {
-    url: '/upload-resume',
-    component: (
-      <GeneralPageContainer
-        child={
-          <Suspense
-            fallback={
-              <LoadingOverlay
-                loaderProps={{
-                  type: 'bars',
-                }}
-              />
-            }
-          >
-            <UploadResume />
-          </Suspense>
-        }
-      />
-    ),
-    name: 'ProfilePageContainer',
+    name: 'EditJobPage',
+    user: 'admin',
   },
   {
     url: '/candidate',
@@ -255,7 +284,8 @@ export const privateRoutes = [
         }
       />
     ),
-    name: 'ProfilePageContainer',
+    name: 'IndividualProfilePage',
+    user: 'admin',
   },
   {
     url: '/candidates',
@@ -276,6 +306,7 @@ export const privateRoutes = [
         }
       />
     ),
-    name: 'ProfilePageContainer',
+    name: 'CandidatesPage',
+    user: 'admin',
   },
 ];

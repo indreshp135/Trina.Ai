@@ -1,6 +1,14 @@
 import axios from 'axios';
 
-import { LOGIN_URL, LOGOUT_URL, USER_URL, REGISTER_URL, JOBS_URL, QUESTION_URL } from './urls';
+import {
+  LOGIN_URL,
+  LOGOUT_URL,
+  USER_URL,
+  REGISTER_URL,
+  JOBS_URL,
+  QUESTION_URL,
+  UPLOAD_RESUME_URL,
+} from './urls';
 
 // requestConfig
 const requestConfig = () => ({
@@ -58,3 +66,16 @@ export const deleteJobRequest = (id: number) =>
 
 export const getQuestionsRequest = (id: string) =>
   axios.get(`${QUESTION_URL}${id}/`, requestConfig());
+
+// POST resume
+export const uploadResumeRequest = (data: FormData) =>
+  axios.post(UPLOAD_RESUME_URL, data, {
+    withCredentials: true,
+    headers: {
+      Authorization: `Token ${localStorage.getItem('token')}`,
+      'Content-Type': 'multipart/form-data',
+    },
+  });
+
+// get candidate data
+export const getCandidateDataRequest = () => axios.get(USER_URL, requestConfig());

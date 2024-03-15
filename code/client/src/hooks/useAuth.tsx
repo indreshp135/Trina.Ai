@@ -5,6 +5,7 @@ import { notifications } from '@mantine/notifications';
 import { loginRequest, logoutRequest, userRequest } from '../utils/requests';
 import { useLocalStorage } from './useLocalStorage';
 import { useLoading } from './useLoading';
+import { navLinks } from '../routes/navLinks';
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -33,7 +34,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       notifications.show({
         message: 'Login successful',
       });
-      route('/jobs');
+      route(navLinks.filter((link) => link.user === user.role)[0].link);
     }
   };
 

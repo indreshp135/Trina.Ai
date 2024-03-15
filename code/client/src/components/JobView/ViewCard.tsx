@@ -1,11 +1,13 @@
-import { Avatar, Text, Group, Paper, Stack, Button, Center } from '@mantine/core';
+import { Avatar, Text, Group, Paper, Stack, Button, Center, Anchor } from '@mantine/core';
 import { IconEdit, IconMapPin2, IconRecharging, IconTrash } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { modals } from '@mantine/modals';
 import { notifications } from '@mantine/notifications';
+import { useState } from 'react';
 import classes from './ViewCard.module.css';
-import { deleteJobRequest } from '@/utils/requests';
+import { deleteJobRequest, uploadResumeRequest } from '@/utils/requests';
 import { useLoading } from '@/hooks/useLoading';
+import UploadResume from './UploadResume';
 
 export function ViewCard({
   id,
@@ -13,16 +15,20 @@ export function ViewCard({
   title,
   location,
   lob,
+  apply,
 }: {
   id: number | undefined;
   jobCode: string | undefined;
   title: string | undefined;
   location: string[] | undefined;
   lob: string | undefined;
+  apply: boolean;
 }) {
   const navigate = useNavigate();
 
   const { request } = useLoading();
+
+  const [file, setFile] = useState<File | null>(null);
 
   const deleteJob = async () => {
     if (!id) return;
@@ -33,7 +39,7 @@ export function ViewCard({
     navigate('/jobs');
   };
 
-  const openModal = () =>
+  const openDeleteModal = () =>
     modals.openConfirmModal({
       title: 'Please confirm your action',
       centered: true,
@@ -45,6 +51,12 @@ export function ViewCard({
       ),
       labels: { confirm: 'Delete', cancel: 'Cancel' },
       onConfirm: () => deleteJob(),
+    });
+
+  const openUploadModal = () =>
+    modals.open({
+      title: 'Upload Resume',
+      children: <UploadResume setFile={setFile} />,
     });
 
   return (
@@ -82,24 +94,65 @@ export function ViewCard({
         </Group>
         <Center>
           <Stack gap="md" justify="space-around" align="stretch">
-            <Button
-              variant="light"
-              color="yellow"
-              justify="space-between"
-              rightSection={<IconEdit size={14} />}
-              onClick={() => navigate(`/edit-job/${id}`)}
-            >
-              Edit
-            </Button>
-            <Button
-              variant="light"
-              color="red"
-              justify="space-between"
-              rightSection={<IconTrash size={14} />}
-              onClick={openModal}
-            >
-              Delete
-            </Button>
+            {apply ? (
+              <>
+                {file && (
+                  <Anchor href={URL.createObjectURL(file)} download target="_blank">
+                    Check your resume
+                  </Anchor>
+                )}
+                <Button
+                  onClick={openUploadModal}
+                  variant="light"
+                  color="blue"
+                  justify="space-between"
+                >
+                  {file ? 'Change resume' : 'Upload resume'}
+                </Button>
+                {file && (
+                  <Button
+                    onClick={async () => {
+                      const formData = new FormData();
+                      formData.append('file_uploaded', file, file.name);
+                      formData.append('job_id', id?.toString() || '');
+                      const response = await request(() => uploadResumeRequest(formData));
+                      if (response.status === 200) {
+                        notifications.show({
+                          message: 'Resume submitted successfully',
+                          color: 'green',
+                        });
+                      }
+                      navigate('/search-jobs');
+                    }}
+                    color="green"
+                    justify="space-between"
+                  >
+                    Submit Resume
+                  </Button>
+                )}
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="light"
+                  color="yellow"
+                  justify="space-between"
+                  rightSection={<IconEdit size={14} />}
+                  onClick={() => navigate(`/edit-job/${id}`)}
+                >
+                  Edit
+                </Button>
+                <Button
+                  variant="light"
+                  color="red"
+                  justify="space-between"
+                  rightSection={<IconTrash size={14} />}
+                  onClick={openDeleteModal}
+                >
+                  Delete
+                </Button>
+              </>
+            )}
           </Stack>
         </Center>
       </Group>

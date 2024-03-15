@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/media-has-caption */
 import React, { useEffect } from 'react';
 import { useRecordWebcam } from 'react-record-webcam';
 import {
@@ -89,6 +90,8 @@ export default function Interview() {
 
   const [interviewVideosUrl, setInterviewVideosUrl] = React.useState<QuestionDataType[]>([]);
 
+  const [vtt, setVtt] = React.useState('');
+
   const { request } = useLoading();
 
   const prefetch = async () => {
@@ -147,6 +150,7 @@ export default function Interview() {
     }
     if (!aicam.current) return;
     aicam.current.src = BACKEND_URL + interviewVideosUrl[currentQuestion].url;
+    setVtt(BACKEND_URL + interviewVideosUrl[currentQuestion].vtt);
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);
@@ -158,6 +162,7 @@ export default function Interview() {
     aicam.current.onended = async () => {
       await setAiPlaying(false);
       await setCurrentQuestion(currentQuestion + 1);
+      await setVtt('');
       waitToAnswer();
     };
   };
@@ -228,17 +233,13 @@ export default function Interview() {
   };
 
   const startInterview = async () => {
-    if (currentQuestion === interviewVideosUrl.length) {
-      endinterview();
-      return;
-    }
     if (!aicam.current) return;
     aicam.current.src = '/ontime.mp4';
+    aicam.current.textTracks[0].mode = 'showing';
 
     await setTimeout(() => {}, 1000);
 
     aicam.current.onloadeddata = () => {
-      console.log('starting interview');
       setAiPlaying(true);
       setAicamStyle(centerView);
       setWebcamStyle(cornerView);
@@ -360,8 +361,9 @@ export default function Interview() {
                       <video
                         style={testStarted && aiPlaying ? aicamStyle : { display: 'none' }}
                         ref={aicam}
+                        crossOrigin="use-credentials"
                       >
-                        <track kind="captions" />
+                        <track kind="subtitles" src={vtt} srcLang="en" label="English" default />
                       </video>
 
                       <img

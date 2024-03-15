@@ -20,7 +20,7 @@ import { DotLottiePlayer } from '@dotlottie/react-player';
 import { registerRequest } from '../../utils/requests';
 import { useAuth } from '../../hooks/useAuth';
 import { useLoading } from '../../hooks/useLoading';
-// import { navLinks } from '../../routes/navLinks';
+import { navLinks } from '../../routes/navLinks';
 import classes from './style.module.css';
 
 export default function Auth() {
@@ -45,8 +45,7 @@ export default function Auth() {
 
   useEffect(() => {
     if (user) {
-      navigate('/jobs');
-      // navigate(navLinks.filter((link) => link.label === user.tabs[0])[0].link);
+      navigate(navLinks.filter((link) => link.user === user.role)[0].link);
     }
   }, [user, navigate]);
 

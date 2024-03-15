@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { UnstyledButton, ActionIcon, useMantineColorScheme, Center } from '@mantine/core';
 import { IconLogout, IconSun, IconMoonStars } from '@tabler/icons-react';
 import {
@@ -26,24 +26,26 @@ export function NavbarMenu({ opened, toggle }: { opened: boolean; toggle: () => 
 
   const navigate = useNavigate();
 
-  // const links = navLinks.filter((item) => user.tabs.includes(item.label)).map((item) => (
-  const links = navLinks.map((item) => (
-    <a
-      className={classes.link}
-      data-active={item.link === active || undefined}
-      href={item.link}
-      key={item.label}
-      onClick={(event) => {
-        event.preventDefault();
-        navigate(item.link);
-        setActive(item.link);
-        if (opened) toggle();
-      }}
-    >
-      <item.icon className={classes.linkIcon} stroke={1.5} />
-      <span>{item.label}</span>
-    </a>
-  ));
+  const links = navLinks
+    .filter((item) => user && user.role === item.user)
+    .map((item) => (
+      // const links = navLinks.map((item) => (
+      <a
+        className={classes.link}
+        data-active={item.link === active || undefined}
+        href={item.link}
+        key={item.label}
+        onClick={(event) => {
+          event.preventDefault();
+          navigate(item.link);
+          setActive(item.link);
+          if (opened) toggle();
+        }}
+      >
+        <item.icon className={classes.linkIcon} stroke={1.5} />
+        <span>{item.label}</span>
+      </a>
+    ));
 
   return (
     <>

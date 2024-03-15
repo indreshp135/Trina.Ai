@@ -34,15 +34,18 @@ function Switches() {
       {publicRoutes.map((route) => (
         <Route element={route.component} path={route.url} key={route.url} />
       ))}
-      {/* {user && privateRoutes.filter((item)=>user.tabs.includes(item.label)).map((route) => ( */}
       {user &&
-        privateRoutes.map((route: { url: string; component: React.ReactNode }) => (
-          <Route
-            path={route.url}
-            key={route.url}
-            element={<ProtectedRoute isAuthenticated={!!user}>{route.component}</ProtectedRoute>}
-          />
-        ))}
+        privateRoutes
+          .filter((item) => item.user === user.role)
+          .map((route) => (
+            // {user &&
+            // privateRoutes.map((route: { url: string; component: React.ReactNode }) => (
+            <Route
+              path={route.url}
+              key={route.url}
+              element={<ProtectedRoute isAuthenticated={!!user}>{route.component}</ProtectedRoute>}
+            />
+          ))}
     </Routes>
   );
 }

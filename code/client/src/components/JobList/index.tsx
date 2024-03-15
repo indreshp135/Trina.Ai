@@ -6,7 +6,7 @@ import { useMantineReactTable, MantineReactTable } from 'mantine-react-table';
 import { useLoading } from '@/hooks/useLoading';
 import { getAllClosedJobsRequest, getAllOpenJobsRequest } from '@/utils/requests';
 
-export default function JobList({ closed }: { closed?: boolean }) {
+export default function JobList({ closed, client }: { closed?: boolean; client?: boolean }) {
   const { request } = useLoading();
 
   const [jobs, setJobs] = useState<JobDataType[]>([
@@ -52,7 +52,7 @@ export default function JobList({ closed }: { closed?: boolean }) {
       placeholder: 'Search Jobs',
     },
     mantineTableBodyRowProps: ({ row }) => ({
-      onClick: () => (!closed ? navigate(`/job/${row.original.job_id}`) : navigate(`/candidates`)),
+      onClick: () => (!closed ? navigate(`./${row.original.job_id}`) : navigate(`/candidates`)),
       style: {
         cursor: 'pointer',
       },
@@ -128,7 +128,7 @@ export default function JobList({ closed }: { closed?: boolean }) {
       <Container size="md" p="md">
         <MantineReactTable table={table} />
       </Container>
-      {!closed && (
+      {!closed && !client && (
         <Tooltip data-mantine-composable label="Create new job" position="left">
           <ActionIcon
             variant="filled"

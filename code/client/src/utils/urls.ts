@@ -14,3 +14,5 @@ export const ANSWER_URL = `${BACKEND_URL}/answer/`;
 
 // question
 export const QUESTION_URL = `${BACKEND_URL}/video/list/`;
+
+export const UPLOAD_RESUME_URL = `${BACKEND_URL}/resume/upload/`;
