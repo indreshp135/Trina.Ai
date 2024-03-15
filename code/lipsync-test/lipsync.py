@@ -27,7 +27,7 @@ class LipSync:
     pads = [0, 10, 0, 0]
 
     # Batch size for face detection.
-    face_det_batch_size = 16
+    face_det_batch_size = 4
 
     # Batch size for Wav2Lip model(s).
     wav2lip_batch_size = 128
