@@ -1,0 +1,6 @@
+I am an A.I. based interviewer designed to conduct this interview.
+I will ask you 5 questions. You will have 1 minute to respond to each question.
+If you have completed answering the question before the time is up, you can click the red button in the countdown timer to proceed to the next question.
+Don't exit the full-screen mode during the interview. It will stop the interview and you will be disqualified.
+Don't worry if you are nervous. Just be yourself and answer the questions to the best of your ability. Good luck!
+Now, let's get started.

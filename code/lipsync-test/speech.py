@@ -4,8 +4,10 @@ from pydub import AudioSegment
 
 tts = gTTS(
     """
-    I am an AI-based interviewer designed to conduct this interview. My purpose is to gather information, assess your qualifications, and facilitate the selection process for this position.
-    I will ask you 5 questions. You will have 1 minute to respond to each question. Please ensure that you are in a quiet environment and that you have a stable internet connection.
+    I am an A.I. based interviewer designed to conduct this interview.
+    I will ask you 5 questions. You will have 1 minute to respond to each question.
+    If you have completed answering the question before the time is up, you can click the red button in the countdown timer to proceed to the next question.
+    Don't exit the full-screen mode during the interview. It will stop the interview and you will be disqualified.
     Don't worry if you are nervous. Just be yourself and answer the questions to the best of your ability. Good luck!
     Now, let's get started.
     """,
@@ -31,4 +33,4 @@ lip = LipSync(checkpoint_path='wav2lip_gan.pth',  # Downloaded weights
               cache_dir="cache"
               )
 
-lip.sync('video.mp4', 'audio.mp3', 'output/output.mp4')
+lip.sync('video.mp4', 'audio.mp3', 'output/starting.mp4')
