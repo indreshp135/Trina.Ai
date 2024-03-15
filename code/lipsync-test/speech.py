@@ -18,4 +18,4 @@ lip = LipSync(checkpoint_path='wav2lip_gan.pth',  # Downloaded weights
               cache_dir="cache"
               )
 
-lip.sync('v1.mp4', 'audio.mp3', 'output.mp4')
+lip.sync('video.mp4', 'audio.mp3', 'output.mp4')
