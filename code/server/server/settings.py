@@ -28,6 +28,11 @@ SECRET_KEY = 'django-insecure-d00v(^=yklz+nnif^+12zbb*2=n_f(j*fz88-99$^tm@)bnn1)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+ALLOWED_HOSTS = []
+
+CRONJOBS = [
+('0 1 * * *', 'app.cron.everyday','>> '+ os.path.join(BASE_DIR, 'log/cron.log'+' 2>&1 '))
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -43,7 +48,9 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework.authtoken',
     'drf_yasg',
-    'django_extensions'
+    'django_extensions',
+    'django_crontab'
+    
 ]
 
 MIDDLEWARE = [

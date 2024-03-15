@@ -1,2 +1,13 @@
-def check():
-    print('hi')
+from datetime import date
+from scripts.analyse_resume import analyze_resumes
+from app.utils.chat_api import ChatAPI
+import os
+def everyday():
+    today = date.today()
+    api_key = os.environ.get('OPEN_AI_KEY')
+    client = ChatAPI(api_key=api_key)
+    
+    analyze_resumes(today, client)
+
+
+

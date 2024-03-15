@@ -31,9 +31,9 @@ class JobApplication(models.Model):
     ja_id = models.AutoField(primary_key=True)
     job_id = models.ForeignKey(Job, related_name='job_applications', on_delete=models.CASCADE, default=1)
     candidate = models.ForeignKey(User, related_name='job_applications', on_delete=models.CASCADE, default=1)
-    resume_contents = models.JSONField()
+    resume_contents = models.TextField()
     resume_pdf = models.FileField(upload_to='resumes/', null=True, blank=True)
-
+    resume_analysis = models.JSONField(null=True, blank=True)
     def __str__(self):
         return f"{self.candidate.username} - {self.job_id}"
 

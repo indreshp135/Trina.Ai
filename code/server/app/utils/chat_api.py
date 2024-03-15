@@ -24,7 +24,6 @@ def get_all_schema():
     for schema in schema_list:
         with open(f"{os.path.dirname(__file__)}/schema/{schema}.json", "r") as f:
             schemas[schema] = f.read()
-    print(schemas)
     return schemas
 
 

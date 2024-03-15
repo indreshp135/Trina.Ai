@@ -1,17 +1,26 @@
 from app.trylipsync.lipsync import LipSync
 from gtts import gTTS
 from pydub import AudioSegment
-
+import os
+from django.conf import settings
+import sys
 
 def generate_video(qn, fileName):
 
     tts = gTTS(
         qn,
         lang='hi')
+    
+    BASE_DIR = settings.BASE_DIR
+    audio_file_path = os.path.join(BASE_DIR,f'app/audio_files/{fileName}.mp3')
+    video_file_path = os.path.join(BASE_DIR,f'app/video_files/{fileName}.mp4')
+    interviewer_path = os.path.join(BASE_DIR,'app/interviewer/video.mp4')
+    checkpoint_path = os.path.join(BASE_DIR,'app/trylipsync/wav2lip_gan.pth')
+    cache_dir = os.path.join(BASE_DIR,"app/trylipsync/cache")
+    
+    tts.save(audio_file_path)
 
-    tts.save(f'app/audio_files/{fileName}.mp3')
-
-    audio = AudioSegment.from_mp3(f'app/audio_files/{fileName}.mp3')
+    audio = AudioSegment.from_mp3(audio_file_path)
 
     padding_duration_in_ms = 1000
 
@@ -26,13 +35,12 @@ def generate_video(qn, fileName):
 
     hipitch_sound = hipitch_sound.set_frame_rate(44100)
 
-    hipitch_sound.export(f'app/audio_files/{fileName}.mp3', format="mp3")
+    hipitch_sound.export(audio_file_path, format="mp3")
 
-    lip = LipSync(checkpoint_path='app/trylipsync/wav2lip_gan.pth',  # Downloaded weights
+    lip = LipSync(checkpoint_path=checkpoint_path,  # Downloaded weights
                   nosmooth=True,
-                  cache_dir="app/trylipsync/cache"
+                  cache_dir=cache_dir
                   )
-    video = 'app/interviewer/video.mp4'
-    audio_file = f'app/audio_files/{fileName}.mp3'
-    video_file = f'app/video_files/{fileName}.mp4'
-    lip.sync(video, audio_file, video_file)
+
+    lip.sync(interviewer_path, audio_file_path, video_file_path)
+
