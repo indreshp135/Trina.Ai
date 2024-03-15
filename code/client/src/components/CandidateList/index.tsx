@@ -57,7 +57,11 @@ export default function CandidateList({ interviewed }: { interviewed?: boolean }
       style={{
         cursor: 'pointer',
       }}
-      onClick={() => (!interviewed ? navigate(`/candidate/${item.id}`) : null)}
+      onClick={() =>
+        !interviewed
+          ? navigate(`/candidate/${item.id}`)
+          : navigate(`/interviewed-candidate/${item.id}`)
+      }
     >
       <Table.Td>
         <Group gap="sm">

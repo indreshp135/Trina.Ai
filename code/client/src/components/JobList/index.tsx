@@ -141,7 +141,9 @@ export default function JobList({
   return (
     <Container size="responsive">
       <Center>
-        <Title order={1}>{closed ? 'Closed Jobs' : 'Open Jobs'}</Title>
+        <Title order={1}>
+          {closed ? 'Closed Jobs' : interviewed ? 'Interviewed Jobs' : 'Open Jobs'}
+        </Title>
       </Center>
       <Container size="md" p="md">
         <MantineReactTable table={table} />

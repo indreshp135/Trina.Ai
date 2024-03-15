@@ -12,10 +12,16 @@ import {
   Container,
   LoadingOverlay,
 } from '@mantine/core';
-import { IconNotebook, IconPresentationAnalytics, IconTools } from '@tabler/icons-react';
-
+import {
+  IconBrowser,
+  IconNotebook,
+  IconPresentationAnalytics,
+  IconTools,
+} from '@tabler/icons-react';
+import '@mantine/charts/styles.css';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { LineChart } from '@mantine/charts';
 import { useLoading } from '@/hooks/useLoading';
 import { getCandidateRequest } from '@/utils/requests';
 
@@ -25,7 +31,7 @@ const Education = lazy(() => import('./Tabs/Education'));
 const Experience = lazy(() => import('./Tabs/Experience'));
 const Resume = lazy(() => import('./Tabs/Resume'));
 
-export default function CandidateView() {
+export default function CandidateView({ interviewed }: { interviewed?: boolean }) {
   const { id } = useParams();
 
   const [resume, setResume] = useState({
@@ -47,6 +53,16 @@ export default function CandidateView() {
     rating: 0,
   });
 
+  const [answer_analysis, setAnswerAnalysis] = useState({
+    technicalKnowledgeRating: 0,
+    communicationSkillsRating: 0,
+    confidenceRating: 0,
+    responsibilityRating: 0,
+    positives: [],
+    negatives: [],
+    overallSummary: '',
+  });
+
   const [resumePDF, setResumePDF] = useState('' as string);
 
   const { request } = useLoading();
@@ -61,8 +77,16 @@ export default function CandidateView() {
     setAnalysis(
       JSON.parse(response.data.resume_analysis.replace('\n', '').replace('\\"', '"')).analysis
     );
+    if (interviewed)
+      setAnswerAnalysis(
+        JSON.parse(response.data.answer_analysis.replace('\n', '').replace('\\"', '"')).analysis
+      );
 
     setResumePDF(response.data.resume_pdf);
+
+    console.log(
+      JSON.parse(response.data.answer_analysis.replace('\n', '').replace('\\"', '"')).analysis
+    );
   };
 
   useEffect(() => {
@@ -96,8 +120,8 @@ export default function CandidateView() {
                 Skills
               </Title>
               <Group>
-                {resume.skills.map((skill) => (
-                  <Badge key={skill} variant="light" color="blue" style={{ marginRight: 10 }}>
+                {resume.skills.slice(10).map((skill) => (
+                  <Badge key={skill} variant="light" color="blue">
                     {skill}
                   </Badge>
                 ))}
@@ -107,48 +131,79 @@ export default function CandidateView() {
         </Paper>
         <Paper p="lg" radius="md" withBorder>
           <Center>
-            <RingProgress
-              roundCaps
-              thickness={24}
-              size={220}
-              label={
-                <Text
-                  size="lg"
-                  ta="center"
-                  fw={700}
-                  c={analysis.rating > 5 ? (analysis.rating > 7.5 ? 'green' : 'yellow') : 'red'}
-                >
-                  {analysis.rating}/10
-                </Text>
-              }
-              sections={[
-                {
-                  value: analysis.rating * 10,
-                  color: analysis.rating > 5 ? (analysis.rating > 7.5 ? 'green' : 'yellow') : 'red',
-                },
-              ]}
-            />
+            {interviewed ? (
+              <LineChart
+                h={200}
+                w={300}
+                tickLine="xy"
+                gridAxis="xy"
+                data={[
+                  {
+                    product: 'Resume Score',
+                    value: analysis.rating,
+                  },
+                  {
+                    product: 'Technical Knowledge',
+                    value: answer_analysis.technicalKnowledgeRating,
+                  },
+                  {
+                    product: 'Communication Skills',
+                    value: answer_analysis.communicationSkillsRating,
+                  },
+                  { product: 'Confidence', value: answer_analysis.confidenceRating },
+                  { product: 'Responsibility', value: answer_analysis.responsibilityRating },
+                ]}
+                dataKey="product"
+                series={[{ name: 'value', color: 'indigo' }]}
+              />
+            ) : (
+              <RingProgress
+                roundCaps
+                thickness={24}
+                size={220}
+                label={
+                  <Text
+                    size="lg"
+                    ta="center"
+                    fw={700}
+                    c={analysis.rating > 5 ? (analysis.rating > 7.5 ? 'green' : 'yellow') : 'red'}
+                  >
+                    {analysis.rating}/10
+                  </Text>
+                }
+                sections={[
+                  {
+                    value: analysis.rating * 10,
+                    color:
+                      analysis.rating > 5 ? (analysis.rating > 7.5 ? 'green' : 'yellow') : 'red',
+                  },
+                ]}
+              />
+            )}
           </Center>
 
           <Text size="lg" ta="center" mt="sm">
-            Resume Score
+            Score
           </Text>
         </Paper>
       </Flex>
       <Paper mt="lg" p="lg" radius="md" withBorder>
-        <Tabs variant="outline" radius="md" defaultValue="Analysis">
+        <Tabs variant="outline" radius="md" defaultValue="Education and Experience">
           <Tabs.List grow>
-            <Tabs.Tab value="Analysis" leftSection={<IconPresentationAnalytics />}>
-              Analysis
-            </Tabs.Tab>
             <Tabs.Tab value="Education and Experience" leftSection={<IconTools />}>
               Education and Experience
+            </Tabs.Tab>
+            <Tabs.Tab value="Interview Analysis" leftSection={<IconBrowser />}>
+              Interview Analysis
+            </Tabs.Tab>
+            <Tabs.Tab value="Resume Analysis" leftSection={<IconPresentationAnalytics />}>
+              Resume Analysis
             </Tabs.Tab>
             <Tabs.Tab value="Resume" leftSection={<IconNotebook />}>
               Resume
             </Tabs.Tab>
           </Tabs.List>
-          <Tabs.Panel value="Analysis">
+          <Tabs.Panel value="Resume Analysis">
             <Suspense
               fallback={
                 <LoadingOverlay
@@ -159,6 +214,25 @@ export default function CandidateView() {
               }
             >
               <Analysis analysis={analysis} />
+            </Suspense>
+          </Tabs.Panel>
+          <Tabs.Panel value="Interview Analysis">
+            <Suspense
+              fallback={
+                <LoadingOverlay
+                  loaderProps={{
+                    type: 'bars',
+                  }}
+                />
+              }
+            >
+              <Analysis
+                analysis={{
+                  relevantSkillsAndExperience: answer_analysis.positives,
+                  areasForConsideration: answer_analysis.negatives,
+                  overallSummary: answer_analysis.overallSummary,
+                }}
+              />
             </Suspense>
           </Tabs.Panel>
           <Tabs.Panel value="Education and Experience">

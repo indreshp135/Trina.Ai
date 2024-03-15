@@ -10,6 +10,7 @@ export default function Analysis({
     overallSummary: string;
   };
 }) {
+  console.log(analysis);
   return (
     <Container m="md">
       <Stack gap="md">

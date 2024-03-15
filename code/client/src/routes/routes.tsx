@@ -310,7 +310,30 @@ export const privateRoutes = [
     user: 'admin',
   },
   {
-    url: '/job/closed/:id',
+    url: '/interviewed-candidate/:id',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <CandidateView interviewed />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'IndividualProfilePage',
+    user: 'admin',
+  },
+
+  {
+    url: '/jobs/closed/:id',
     component: (
       <GeneralPageContainer
         child={

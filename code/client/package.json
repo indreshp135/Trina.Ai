@@ -20,6 +20,7 @@
   "dependencies": {
     "@dotlottie/react-player": "^1.6.17",
     "@lottiefiles/react-lottie-player": "^3.5.3",
+    "@mantine/charts": "^7.6.2",
     "@mantine/core": "^7.6.1",
     "@mantine/dates": "^7.6.1",
     "@mantine/dropzone": "^7.6.1",
@@ -52,7 +53,8 @@
     "react-dom": "^18.2.0",
     "react-full-screen": "^1.1.1",
     "react-record-webcam": "^1.1.2",
-    "react-router-dom": "^6.22.2"
+    "react-router-dom": "^6.22.2",
+    "recharts": "2"
   },
   "devDependencies": {
     "@testing-library/dom": "^9.3.3",
