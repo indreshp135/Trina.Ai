@@ -8,6 +8,8 @@ import asyncio
 from scripts.analyse import clear_files
 from app.utils.chat_api import ChatAPI
 import shutil
+from pypdf import PdfReader
+import textract
 
 
 def clearPdfDir(folder_path):
@@ -18,34 +20,50 @@ def clearPdfDir(folder_path):
         print(f"Error: {folder_path} : {e.strerror}")
 
 
-def download_files_from_bucket(bucket_name, destination_folder):
-    storage_client = storage.Client()
-    bucket = storage_client.bucket(bucket_name)
+def extract_bucket_and_folder(url):
+    # Regular expression pattern to extract bucket and folder from the URL
+    pattern = r"https://console.cloud.google.com/storage/browser/([^/]+)/?(.*)?"
+    match = re.match(pattern, url)
 
-    blobs = bucket.list_blobs(delimiter="/")
+    if match:
+        bucket_name = match.group(1)
+        folder_path = match.group(2)
+        if folder_path:
+            folder_path += "/"
+        return bucket_name, folder_path
+    else:
+        raise ValueError("Invalid Google Cloud Storage URL")
+
+def download_files_from_bucket(bucket_name, folder_path, destination_folder):
+    # Set up the client
+    client = storage.Client()
+
+    # Get the bucket
+    bucket = client.get_bucket(bucket_name)
+
+    # Get the blob (file) objects within the specified folder
+    blobs = bucket.list_blobs(prefix=folder_path)
+
+    # Iterate through the blobs and download the desired file types
     for blob in blobs:
-        if bool(re.match(r".*\.pdf$", blob.name)):
-            destination_file_name = os.path.join(destination_folder, blob.name)
+        if blob.name.endswith((".docx", ".doc", ".pdf")):
+            file_name = blob.name.split("/")[-1]
+            print(f"Downloading: {file_name}")
+            blob.download_to_filename(destination_folder + file_name)
 
-            # Create local path if it doesn't exist
-            os.makedirs(os.path.dirname(destination_file_name), exist_ok=True)
-            print(destination_file_name)
-            blob.download_to_filename(destination_file_name)
-            print(f"Downloaded {blob.name} to {destination_file_name}.")
-
-
-def extract_text_from_pdfs(folder_path):
-    from pypdf import PdfReader
-
-    pdf_files = [f for f in os.listdir(folder_path) if f.endswith(".pdf")]
+def extract_text_from_files(folder_path):
+    files = [f for f in os.listdir(folder_path)]
     pdf_texts = {}
-    for pdf_file in pdf_files:
-        pdf_id = pdf_file.split(".")[0]
-        pdf_path = os.path.join(folder_path, pdf_file)
-        pdf = PdfReader(pdf_path)
-        pdf_texts[pdf_id] = ""
-        for page in pdf.pages:
-            pdf_texts[pdf_id] += page.extract_text()
+    for file_name in files:
+        file_extention = file_name.split(".")[-1]
+        file_path = os.path.join(folder_path, file_name)
+        if file_extention.startswith("doc"):
+            pdf_texts[file_name] = textract.process(file_path).decode("utf-8")
+        else:
+            pdf = PdfReader(file_path)
+            pdf_texts[file_name] = ""
+            for page in pdf.pages:
+                pdf_texts[file_name] += page.extract_text()
     return pdf_texts
 
 
@@ -77,8 +95,8 @@ def prepare_response_for_resume_ratings(
     for analysis in all_analysis:
         results.append(
             {
-                "id": analysis["id"],
-                "path": f"{analysis['id']}.pdf",
+                "id": analysis["file_name"].split(".")[0],
+                "path": all_analysis["file_name"],
                 "score": analysis["rating"],
             }
         )
@@ -91,31 +109,23 @@ def prepare_response_for_resume_ratings(
     }
 
 
-def get_bucket_name_from_url(inputPath):
-    # sample input: https://console.cloud.google.com/storage/browser/hackathontestdata2024
-    # or
-    # sample input: https://console.cloud.google.com/storage/browser/hackathontestdata2024/
-    # sample output: hackathontestdata2024
-    return re.search(r"storage/browser/(.*?)(/|$)", inputPath).group(1)
-
-
-async def get_openai_response(chat_api: ChatAPI, pdf_id, pdf_text, context):
+async def get_openai_response(chat_api: ChatAPI, file_name, pdf_text, context):
     analysis_json = await chat_api.evaluate_resume(pdf_text, context)
     analysis_json = json.loads(analysis_json)
-    analysis_json["id"] = pdf_id
+    analysis_json["file_name"] = file_name
     return analysis_json
 
 
-async def get_openai_response_for_jd(chat_api: ChatAPI, pdf_id, pdf_text, context):
+async def get_openai_response_for_jd(chat_api: ChatAPI, file_name, pdf_text, context):
     analysis_json = await chat_api.evaluate_jd(context, pdf_text)
     analysis_json = json.loads(analysis_json)
-    analysis_json["id"] = pdf_id
+    analysis_json["file_name"] = file_name
     return analysis_json
 
 
 # get_resume_ratings request mock
 async def get_ratings(context, category, threshold, noOfMatches, inputPath):
-    bucket_name = get_bucket_name_from_url(inputPath)
+    bucket_name, folder_path = extract_bucket_and_folder(inputPath)
     chat_api = ChatAPI(
         os.getenv("OPEN_AI_KEY"),
         os.getenv("OPEN_AI_ENDPOINT"),
@@ -125,12 +135,12 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
             random.choices(string.ascii_uppercase + string.digits, k=10)
         )
         os.makedirs(downloads_folder, exist_ok=True)
-        download_files_from_bucket(bucket_name, downloads_folder)
-        pdf_texts = extract_text_from_pdfs(downloads_folder)
+        download_files_from_bucket(bucket_name, folder_path, downloads_folder)
+        pdf_texts = extract_text_from_files(downloads_folder)
         all_analysis = []
         tasks = []
-        for pdf_id, pdf_text in pdf_texts.items():
-            tasks.append(get_openai_response(chat_api, pdf_id, pdf_text, context))
+        for file_name, pdf_text in pdf_texts.items():
+            tasks.append(get_openai_response(chat_api, file_name, pdf_text, context))
         all_analysis = await asyncio.gather(*tasks)
         return prepare_response_for_resume_ratings(
             all_analysis, threshold, noOfMatches, downloads_folder
@@ -140,17 +150,20 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
             random.choices(string.ascii_uppercase + string.digits, k=10)
         )
         os.makedirs(downloads_folder, exist_ok=True)
-        download_files_from_bucket(bucket_name, downloads_folder)
-        pdf_texts = extract_text_from_pdfs(downloads_folder)
+        download_files_from_bucket(bucket_name, folder_path, downloads_folder)
+        pdf_texts = extract_text_from_files(downloads_folder)
         all_analysis = []
         tasks = []
-        for pdf_id, pdf_text in pdf_texts.items():
-            tasks.append(get_openai_response_for_jd(chat_api, pdf_id, pdf_text, context))
+        for file_name, pdf_text in pdf_texts.items():
+            tasks.append(
+                get_openai_response_for_jd(chat_api, file_name, pdf_text, context)
+            )
         all_analysis = await asyncio.gather(*tasks)
         return prepare_response_for_resume_ratings(
             all_analysis, threshold, noOfMatches, downloads_folder
         )
     else:
         # raise value exception
-        raise ValueError("Bad Request Please check category should be either resume or job!")
-    
+        raise ValueError(
+            "Bad Request Please check category should be either resume or job!"
+        )

@@ -4,6 +4,10 @@ from django.http import HttpResponse, JsonResponse
 from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
 from adrf.decorators import api_view
+import psutil
+from django.db import connections
+import time
+from asgiref.sync import sync_to_async
 
 
 @swagger_auto_schema(
@@ -28,7 +32,7 @@ from adrf.decorators import api_view
 @api_view(["POST", "GET"])
 async def PingFunc(request):
     if request.method == "GET":
-        return GetPing()
+        return await GetPing()
     else:
         try:
             context = request.data["context"]
@@ -49,14 +53,55 @@ async def PingFunc(request):
             return JsonResponse({"status": str(e)}, status=400)
 
 
+@sync_to_async
 def GetPing():
+    # use psutil to get information
+    cpu_usage = psutil.cpu_percent()
+    memory_usage = psutil.virtual_memory().percent
+    # check database status and response time
+
+    data = {}
+    for conn in connections.all():
+        # Get the database alias
+        alias = conn.alias
+
+        # Check if the database is available
+        try:
+            conn.cursor().execute("SELECT 1;")
+            available = True
+        except Exception as e:
+            available = False
+            data[alias] = {"available": available, "error": str(e)}
+            continue
+
+        # Measure the response time
+        start_time = time.time()
+        conn.cursor().execute("SELECT 1;")
+        response_time = time.time() - start_time
+
+        # convert to ms
+        response_time = response_time * 1000
+        # round to 2 decimal places
+        response_time = round(response_time, 2)
+
+        data[alias] = {
+            "connection": "available" if available else "unavailable",
+            "responseTime": f"{response_time} ms",
+        }
+
+    # get first or empty of data
+    database = data.get("default", {})
+
+    # predict aure open ai status, "online" or "offline"
+    azure_open_ai_status = "online"
+
     response_json = {
         "status": "healthy",
         "dependencies": {
-            "modelAPIS": {"AzureOpenAI": "online"},
-            "database": {"connection": "available todo", "responseTime": "todo ms"},
-            "memory": {"usage": "todo normal"},
-            "cpu": {"usage": "todo .5"},
+            "modelAPIS": {"AzureOpenAI": azure_open_ai_status},
+            "database": database,
+            "memory": {"usage": f"{memory_usage}%"},
+            "cpu": {"usage": f"{cpu_usage}%"},
         },
     }
     return JsonResponse(response_json)
