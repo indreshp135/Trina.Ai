@@ -1,5 +1,5 @@
 from rest_framework.decorators import parser_classes, action
-from app.utils.ping_utils import get_resume_ratings
+from app.utils.ping_utils import get_ratings
 from django.http import HttpResponse, JsonResponse
 from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
@@ -36,7 +36,7 @@ async def PingFunc(request):
         noOfMatches = request.data['noOfMatches']
         inputPath = request.data['inputPath']
 
-        response = await get_resume_ratings(context, category, threshold, noOfMatches, inputPath)
+        response = await get_ratings(context, category, threshold, noOfMatches, inputPath)
 
         print(response)
         return JsonResponse(response)
@@ -44,8 +44,3 @@ async def PingFunc(request):
     except ValueError:
         
         raise 
-
-
-
-
-

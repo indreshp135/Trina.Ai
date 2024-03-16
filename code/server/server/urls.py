@@ -35,7 +35,7 @@ schema_view = get_schema_view(
 urlpatterns = [
     path('docs/', schema_view.with_ui('swagger', cache_timeout=0),name='schema-swagger-ui'),
     path('admin/', admin.site.urls),
-    path('ping/', ping, name='ping'),
+    # path('ping/', ping, name='ping'),
     
     # Auth related
     
@@ -63,7 +63,7 @@ urlpatterns = [
 
     ##Ping related
 
-    path('ping/upload', PingFunc, name='Upload ping')
+    path('ping/', PingFunc, name='Upload ping')
 
 ]
 

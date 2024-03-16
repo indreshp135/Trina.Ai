@@ -2,12 +2,14 @@
   "type": "object",
   "properties": {
     "relevantSkillsAndExperience": {
+      "description": "List of skills and experience that are relevant to the job description. eg.) Python Expertise: Charles has experience working with Python, including using data science libraries like NumPy, Pandas, and SciPy, which are required for the position.",
       "type": "array",
       "items": {
         "type": "string"
       }
     },
     "areasForConsideration": {
+      "description": "List of areas that need to be considered for the job. eg.) Lack of Experience with Hadoop/HDFS and Hive: While John Doe has experience with X, there is no specific mention of experience with Y and Z.",
       "type": "array",
       "items": {
         "type": "string"

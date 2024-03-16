@@ -24,6 +24,7 @@ def get_all_schema():
         "interview_questions",
         "interview_analysis",
         "analysis",
+        "jd_analysis"
     ]
     schemas = {}
     for schema in schema_list:
@@ -34,7 +35,9 @@ def get_all_schema():
 
 class ChatAPI:
     def __init__(self, api_key, endpoint) -> None:
-        self.client = OpenAI(api_key=api_key, azure_endpoint=endpoint, api_version="2024-02-15-preview")
+        self.client = OpenAI(
+            api_key=api_key, azure_endpoint=endpoint, api_version="2024-02-15-preview"
+        )
         self.schemas = get_all_schema()
 
     @extract_json
@@ -115,7 +118,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Return the data strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 0 to 1. Return the data strictly as JSON object according to this schema: {schema}",
                 },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
@@ -124,3 +127,23 @@ class ChatAPI:
 
         return completion.choices[0].message.content
 
+    @extract_json
+    async def evaluate_jd(self, resume_text, job_description):
+        schema = self.schemas["jd_analysis"]
+        completion = await self.client.chat.completions.create(
+            model="tvk",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are a helpful assistant who can analyze resumes and job descriptions to help identify the best jobs for a candidate.",
+                },
+                {
+                    "role": "user",
+                    "content": f"Given the attached job description, extract relevant information and assess the job's suitability for the candidate. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 0 to 1. Return the data strictly as JSON object according to this schema: {schema}",
+                },
+                {"role": "user", "content": f"Resume: {resume_text}"},
+                {"role": "user", "content": f"Job Description: {job_description}"},
+            ],
+        )
+
+        return completion.choices[0].message.content

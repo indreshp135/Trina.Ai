@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "properties": {
+    "relevantSkillsAndExperience": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "A list of skills and experience of candidate that are relevant to the job description"
+    },
+    "areasForConsideration": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "A list of areas the candidate lacks in skills and experience that are relevant to the job description"
+    },
+    "overallSummary": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A number between 0 and 1 representing the rating of the candidate"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A number between 0 and 1 representing the confidence of the rating"
+    },
+    "technicalKnowledgeRating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "A number between 0 and 1 representing the rating of the candidate's technical knowledge for the job"
+    }
+  },
+  "required": [
+    "relevantSkillsAndExperience",
+    "areasForConsideration",
+    "overallSummary",
+    "rating",
+    "confidence"
+  ]
+}
