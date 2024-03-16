@@ -60,13 +60,13 @@ export default function Features() {
       </Group>
 
       <Title order={2} className={classes.title} ta="center" mt="sm">
-        Efficient, unbiased resume matching powered by GPT: smarter hiring, faster results.
+        Efficient, unbiased candidate finder: smarter hiring, faster results.
       </Title>
 
       <Text c="dimmed" className={classes.description} ta="center" mt="md">
-        GPT-powered resume filtering matches candidates with job descriptions by understanding
-        semantics, reducing bias, and increasing efficiency, resulting in accurate and fair
-        candidate selection while saving time for recruiters.
+        Matches candidates with job descriptions by understanding semantics, reducing bias, and
+        increasing efficiency, resulting in accurate and fair candidate selection while saving time
+        for recruiters.
       </Text>
 
       <SimpleGrid cols={{ base: 1, md: 3 }} spacing="xl" mt={50}>

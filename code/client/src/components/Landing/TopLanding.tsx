@@ -12,11 +12,13 @@ export default function TopLanding() {
         <div className={classes.inner}>
           <div className={classes.content}>
             <Title className={classes.title}>
-              <span className={classes.highlight}>Hire Smarter</span>: Resume Filter Made Easy.
+              <span className={classes.highlight}>Trina: </span>
+              <br />
+              Hiring Made Easy.
             </Title>
             <Text c="dimmed" mt="md">
-              Optimize your hiring process by effortlessly filtering resumes for smarter recruitment
-              decisions.
+              Optimize the hiring process by effortlessly filtering resumes and conducting A.I.
+              based interviews for smarter recruitment decisions.
             </Text>
             <Group mt={30}>
               <Button
@@ -26,6 +28,15 @@ export default function TopLanding() {
                 onClick={() => navigate('/login')}
               >
                 Login to get started
+              </Button>
+              <Button
+                radius="xl"
+                size="md"
+                color="gray"
+                className={classes.control}
+                onClick={() => navigate('/login')}
+              >
+                Try a demo interview
               </Button>
             </Group>
           </div>

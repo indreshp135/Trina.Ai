@@ -67,8 +67,16 @@ export default function Auth() {
     <>
       <Container my={60}>
         <Paper radius="md" shadow="md" p="xl" withBorder>
-          <div className={classes.PaperParent}>
-            <div>
+          <div className={classes['paper-parent']}>
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 20,
+              }}
+            >
               <Title ta="left" fw={300} className={classes.title}>
                 {type.toLocaleUpperCase()}
               </Title>
@@ -82,7 +90,14 @@ export default function Auth() {
                 />
               </Center>
             </div>
-            <form onSubmit={form.onSubmit(() => submitForm())}>
+            <form
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-evenly',
+              }}
+              onSubmit={form.onSubmit(() => submitForm())}
+            >
               <Stack>
                 <TextInput
                   required

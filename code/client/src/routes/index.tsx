@@ -55,7 +55,13 @@ export function Routers() {
   return (
     <Router>
       <AuthProvider>
-        <LoadingOverlay visible={isLoading} style={{ position: 'fixed' }} />
+        <LoadingOverlay
+          visible={isLoading}
+          loaderProps={{
+            type: 'bars',
+          }}
+          style={{ position: 'fixed' }}
+        />
         <Switches />
       </AuthProvider>
     </Router>

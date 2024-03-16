@@ -3,7 +3,7 @@
   font-weight: 900;
 }
 
-.PaperParent {
+.paper-parent {
   display: flex;
   width: 100%;
   justify-content: space-around;
