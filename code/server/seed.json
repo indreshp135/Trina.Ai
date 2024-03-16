@@ -1,0 +1,512 @@
+[
+    {
+        "model": "app.Job",
+        "pk": 1,
+        "fields": {
+            "job_code": "ICS-12345",
+            "created_at": "2023-09-15T10:30:00Z",
+            "title": "Software Engineer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Design, develop and maintain software applications.<br/>Collaborate with cross-functional teams.<br/>Troubleshoot and debug issues.",
+            "closing_date": "2024-02-28"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 2,
+        "fields": {
+            "job_code": "CLT-67890",
+            "created_at": "2023-10-01T14:15:00Z",
+            "title": "Data Analyst",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Collect, analyze and interpret data.<br/>Identify trends and patterns.<br/>Create reports and visualizations.",
+            "closing_date": "2024-03-31"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 3,
+        "fields": {
+            "job_code": "TCOO-24680",
+            "created_at": "2023-08-20T09:00:00Z",
+            "title": "Project Manager",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Plan and oversee projects from start to finish.<br/>Manage resources and timelines.<br/>Communicate effectively with stakeholders.",
+            "closing_date": "2024-01-31"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 4,
+        "fields": {
+            "job_code": "CCIBT-13579",
+            "created_at": "2023-11-10T16:30:00Z",
+            "title": "Business Analyst",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Analyze business processes and requirements.<br/>Identify areas for improvement.<br/>Collaborate with cross-functional teams.",
+            "closing_date": "2024-04-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 5,
+        "fields": {
+            "job_code": "ICS-98765",
+            "created_at": "2023-07-05T11:45:00Z",
+            "title": "DevOps Engineer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Automate software deployment processes.<br/>Implement CI/CD pipelines.<br/>Monitor and maintain infrastructure.",
+            "closing_date": "2023-12-31"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 6,
+        "fields": {
+            "job_code": "CLT-45678",
+            "created_at": "2023-09-20T13:15:00Z",
+            "title": "Data Scientist",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Develop and implement machine learning models.<br/>Perform data mining and analysis.<br/>Communicate findings to stakeholders.",
+            "closing_date": "2024-03-01"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 7,
+        "fields": {
+            "job_code": "TCOO-89012",
+            "created_at": "2023-08-01T08:30:00Z",
+            "title": "Scrum Master",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Facilitate Agile ceremonies and processes.<br/>Ensure team collaboration and productivity.<br/>Remove impediments and foster continuous improvement.",
+            "closing_date": "2023-11-30"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 8,
+        "fields": {
+            "job_code": "CCIBT-34567",
+            "created_at": "2023-10-15T10:00:00Z",
+            "title": "Product Manager",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Define product vision and strategy.<br/>Prioritize features and requirements.<br/>Collaborate with cross-functional teams.",
+            "closing_date": "2024-04-30"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 9,
+        "fields": {
+            "job_code": "ICS-76543",
+            "created_at": "2023-06-10T14:20:00Z",
+            "title": "Cybersecurity Analyst",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Monitor and analyze security events.<br/>Identify and mitigate security risks.<br/>Implement security controls and best practices.",
+            "closing_date": "2023-11-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 10,
+        "fields": {
+            "job_code": "CLT-21098",
+            "created_at": "2023-08-25T09:45:00Z",
+            "title": "BI Developer",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Design and develop business intelligence solutions.<br/>Build data warehouses and ETL processes.<br/>Create reports and dashboards.",
+            "closing_date": "2024-02-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 11,
+        "fields": {
+            "job_code": "TCOO-65432",
+            "created_at": "2023-09-01T12:00:00Z",
+            "title": "Technical Writer",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Create and maintain technical documentation.<br/>Collaborate with subject matter experts.<br/>Ensure clear and concise communication.",
+            "closing_date": "2024-03-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 12,
+        "fields": {
+            "job_code": "CCIBT-98765",
+            "created_at": "2023-11-20T15:30:00Z",
+            "title": "UX Designer",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Design user-friendly interfaces and experiences.<br/>Conduct user research and usability testing.<br/>Collaborate with cross-functional teams.",
+            "closing_date": "2024-05-31"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 13,
+        "fields": {
+            "job_code": "ICS-43210",
+            "created_at": "2023-07-15T10:15:00Z",
+            "title": "Cloud Architect",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Design and implement cloud architectures.<br/>Optimize cloud infrastructure and resources.<br/>Ensure security, scalability, and cost-effectiveness.",
+            "closing_date": "2024-01-10"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 14,
+        "fields": {
+            "job_code": "CLT-87654",
+            "created_at": "2023-10-05T11:30:00Z",
+            "title": "Data Engineer",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Build and maintain data pipelines.<br/>Ensure data integrity and quality.<br/>Optimize data processing and storage.",
+            "closing_date": "2024-04-20"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 15,
+        "fields": {
+            "job_code": "TCOO-09876",
+            "created_at": "2023-08-10T09:45:00Z",
+            "title": "Agile Coach",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Facilitate Agile transformations.<br/>Coach teams on Agile principles and practices.<br/>Foster a culture of continuous improvement.",
+            "closing_date": "2024-02-28"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 16,
+        "fields": {
+            "job_code": "CCIBT-54321",
+            "created_at": "2023-11-25T14:00:00Z",
+            "title": "Marketing Analyst",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Analyze marketing data and campaign performance.<br/>Identify trends and opportunities.<br/>Provide insights to drive marketing strategies.",
+            "closing_date": "2024-06-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 17,
+        "fields": {
+            "job_code": "ICS-76533",
+            "created_at": "2023-07-20T13:30:00Z",
+            "title": "Network Engineer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Design, implement, and maintain network infrastructure.<br/>Ensure network security and performance.<br/>Troubleshoot and resolve network issues.",
+            "closing_date": "2024-01-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 18,
+        "fields": {
+            "job_code": "CLT-32109",
+            "created_at": "2023-09-10T10:45:00Z",
+            "title": "Machine Learning Engineer",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Build and deploy machine learning models.<br/>Optimize model performance and scalability.<br/>Collaborate with data scientists and engineers.",
+            "closing_date": "2024-03-31"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 19,
+        "fields": {
+            "job_code": "TCOO-98765",
+            "created_at": "2023-08-15T11:15:00Z",
+            "title": "IT Trainer",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Develop and deliver training programs.<br/>Facilitate knowledge transfer and skill development.<br/>Assess and evaluate training effectiveness.",
+            "closing_date": "2024-03-01"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 20,
+        "fields": {
+            "job_code": "CCIBT-67890",
+            "created_at": "2023-12-01T09:00:00Z",
+            "title": "Sales Operations Analyst",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Analyze sales data and performance metrics.<br/>Optimize sales processes and operations.<br/>Support sales team with data-driven insights.",
+            "closing_date": "2024-06-30"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 21,
+        "fields": {
+            "job_code": "ICS-11345",
+            "created_at": "2023-12-10T08:30:00Z",
+            "title": "Frontend Developer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Develop and maintain responsive web applications.<br/>Implement user interfaces using modern frameworks.<br/>Collaborate with cross-functional teams.",
+            "closing_date": "2024-03-14"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 22,
+        "fields": {
+            "job_code": "CLT-61890",
+            "created_at": "2023-11-15T10:15:00Z",
+            "title": "Data Visualization Specialist",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Create compelling data visualizations and dashboards.<br/>Translate complex data into insightful visuals.<br/>Collaborate with data analysts and stakeholders.",
+            "closing_date": "2024-03-14"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 23,
+        "fields": {
+            "job_code": "TCOO-14680",
+            "created_at": "2023-10-20T13:45:00Z",
+            "title": "Quality Assurance Engineer",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Design and execute test plans and cases.<br/>Ensure software quality and reliability.<br/>Collaborate with development and product teams.",
+            "closing_date": "2024-03-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 24,
+        "fields": {
+            "job_code": "CCIBT-13179",
+            "created_at": "2023-12-05T11:30:00Z",
+            "title": "Digital Marketing Specialist",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Develop and execute digital marketing strategies.<br/>Manage social media and online advertising campaigns.<br/>Analyze and optimize campaign performance.",
+            "closing_date": "2024-03-15"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 25,
+        "fields": {
+            "job_code": "ICS-98761",
+            "created_at": "2023-11-20T09:00:00Z",
+            "title": "Mobile App Developer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Design and develop mobile applications for iOS and Android.<br/>Implement intuitive user experiences.<br/>Ensure app performance and security.",
+            "closing_date": "2024-03-16"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 26,
+        "fields": {
+            "job_code": "CLT-45672",
+            "created_at": "2023-10-25T14:30:00Z",
+            "title": "Quantitative Analyst",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Develop and implement quantitative models.<br/>Analyze financial data and market trends.<br/>Support decision-making with data-driven insights.",
+            "closing_date": "2024-03-16"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 27,
+        "fields": {
+            "job_code": "TCOO-89022",
+            "created_at": "2023-09-01T12:15:00Z",
+            "title": "Technical Support Engineer",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Provide technical support and troubleshooting.<br/>Resolve hardware and software issues.<br/>Document and communicate resolutions.",
+            "closing_date": "2024-03-17"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 28,
+        "fields": {
+            "job_code": "CCIBT-34267",
+            "created_at": "2023-11-10T10:45:00Z",
+            "title": "Content Marketing Manager",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Develop and implement content marketing strategies.<br/>Create engaging and valuable content.<br/>Analyze and optimize content performance.",
+            "closing_date": "2024-03-17"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 29,
+        "fields": {
+            "job_code": "ICS-76544",
+            "created_at": "2023-12-15T14:00:00Z",
+            "title": "Blockchain Developer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Design and develop blockchain-based applications.<br/>Implement secure and decentralized solutions.<br/>Stay up-to-date with emerging blockchain technologies.",
+            "closing_date": "2024-03-18"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 30,
+        "fields": {
+            "job_code": "CLT-21095",
+            "created_at": "2023-11-05T09:30:00Z",
+            "title": "Data Governance Specialist",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Develop and implement data governance policies.<br/>Ensure data quality, security, and compliance.<br/>Collaborate with data stakeholders across the organization.",
+            "closing_date": "2024-03-18"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 31,
+        "fields": {
+            "job_code": "TCOO-65422",
+            "created_at": "2023-10-01T11:45:00Z",
+            "title": "IT Auditor",
+            "location": [
+                "HYD"
+            ],
+            "lob": "TCOO",
+            "description": "Evaluate and assess IT systems and processes.<br/>Ensure compliance with regulations and standards.<br/>Identify risks and provide recommendations.",
+            "closing_date": "2024-03-19"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 32,
+        "fields": {
+            "job_code": "CCIBT-98365",
+            "created_at": "2023-12-20T13:15:00Z",
+            "title": "Social Media Manager",
+            "location": [
+                "CHN"
+            ],
+            "lob": "CCIBT",
+            "description": "Develop and execute social media strategies.<br/>Create engaging content and campaigns.<br/>Analyze and optimize social media performance.",
+            "closing_date": "2024-03-19"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 33,
+        "fields": {
+            "job_code": "ICS-43214",
+            "created_at": "2023-11-25T10:00:00Z",
+            "title": "Embedded Systems Engineer",
+            "location": [
+                "BLR"
+            ],
+            "lob": "ICS",
+            "description": "Design and develop embedded systems and firmware.<br/>Optimize system performance and efficiency.<br/>Collaborate with hardware and software teams.",
+            "closing_date": "2024-03-20"
+        }
+    },
+    {
+        "model": "app.Job",
+        "pk": 34,
+        "fields": {
+            "job_code": "CLT-87653",
+            "created_at": "2023-10-10T15:30:00Z",
+            "title": "Data Modeler",
+            "location": [
+                "MAN"
+            ],
+            "lob": "CLT",
+            "description": "Design and develop data models.<br/>Ensure data integrity and consistency.<br/>Collaborate with data architects and stakeholders.",
+            "closing_date": "2024-03-20"
+        }
+    }
+]

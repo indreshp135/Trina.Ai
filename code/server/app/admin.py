@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Job, JobDescription, JobApplication, InitialScreening
+from .models import Job, JobApplication, InitialScreening
 
 admin.site.register(Job)
 # admin.site.register(JobDescription)
