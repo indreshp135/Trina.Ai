@@ -23,7 +23,7 @@ export default function TopLanding() {
                 radius="xl"
                 size="md"
                 className={classes.control}
-                onClick={() => navigate('/auth')}
+                onClick={() => navigate('/login')}
               >
                 Login to get started
               </Button>

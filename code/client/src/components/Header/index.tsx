@@ -30,6 +30,17 @@ export function HeaderMenu({
 
   const theme = useMantineTheme();
 
+  const BurgerMenu = () => (
+    <Burger
+      opened={open}
+      onClick={() => handler()}
+      size="sm"
+      color={theme.colors.gray[6]}
+      hiddenFrom="sm"
+      ms="xl"
+    />
+  );
+
   const items = (
     <UnstyledButton
       aria-label="Toggle theme"
@@ -57,16 +68,9 @@ export function HeaderMenu({
           gap: theme.spacing.md,
         }}
       >
-        {location.pathname !== '/as' && location.pathname !== '/auth' && (
-          <Burger
-            opened={open}
-            onClick={() => handler()}
-            size="sm"
-            color={theme.colors.gray[6]}
-            hiddenFrom="sm"
-            ms="xl"
-          />
-        )}
+        {location.pathname !== '/' &&
+          location.pathname !== '/auth' &&
+          location.pathname !== '/register' && <BurgerMenu />}
         <UnstyledButton className={classes.flexer} onClick={() => navigate('/')}>
           <img src={logo} height={60} alt="logo" />
         </UnstyledButton>

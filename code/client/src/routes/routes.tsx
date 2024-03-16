@@ -18,7 +18,8 @@ const Interview = lazy(() => import('@/components/Interview'));
 const InterviewOver = lazy(() => import('@/components/InterviewOver'));
 const CandidateView = lazy(() => import('@/components/CandidateView'));
 const CandidateList = lazy(() => import('@/components/CandidateList'));
-
+const SearchJob = lazy(() => import('@/components/SearchJobs'));
+const Register = lazy(() => import('@/components/Auth/Register'));
 export const publicRoutes = [
   {
     url: '/',
@@ -44,7 +45,7 @@ export const publicRoutes = [
     name: 'LandingPage',
   },
   {
-    url: '/auth',
+    url: '/login',
     component: (
       <HeaderPage
         child={
@@ -58,6 +59,27 @@ export const publicRoutes = [
             }
           >
             <Auth />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'AuthPage',
+  },
+  {
+    url: '/register',
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <Register />
           </Suspense>
         }
       />
@@ -147,7 +169,7 @@ export const privateRoutes = [
               />
             }
           >
-            <JobList client />
+            <SearchJob />
           </Suspense>
         }
       />

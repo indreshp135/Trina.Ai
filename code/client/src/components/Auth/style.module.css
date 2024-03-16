@@ -1,4 +1,10 @@
 .title {
-    font-family: "Greycliff CF", var(--mantine-font-family);
-    font-weight: 900;
+  font-family: 'Greycliff CF', var(--mantine-font-family);
+  font-weight: 900;
+}
+
+.PaperParent {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
 }

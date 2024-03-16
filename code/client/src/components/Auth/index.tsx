@@ -1,4 +1,4 @@
-import { useToggle, upperFirst } from '@mantine/hooks';
+import { upperFirst } from '@mantine/hooks';
 import { useForm } from '@mantine/form';
 import { useEffect } from 'react';
 import {
@@ -8,7 +8,6 @@ import {
   Group,
   Button,
   Anchor,
-  Select,
   Stack,
   Container,
   Center,
@@ -24,7 +23,7 @@ import { navLinks } from '../../routes/navLinks';
 import classes from './style.module.css';
 
 export default function Auth() {
-  const [type, toggle] = useToggle(['login', 'register']);
+  const type = 'login';
   const navigate = useNavigate();
   const { login, user } = useAuth();
   const { request } = useLoading();
@@ -39,7 +38,7 @@ export default function Auth() {
 
     validate: {
       email: (val) => (/^\S+@\S+$/.test(val) ? null : 'Invalid email'),
-      password: (val) => (val.length <= 6 ? 'Password should include at least 6 characters' : null),
+      password: (val) => (val.length <= 5 ? 'Password should include at least 6 characters' : null),
     },
   });
 
@@ -68,85 +67,51 @@ export default function Auth() {
     <>
       <Container my={60}>
         <Paper radius="md" shadow="md" p="xl" withBorder>
-          <Title ta="center" className={classes.title}>
-            {type.toLocaleUpperCase()}
-          </Title>
+          <div className={classes.PaperParent}>
+            <div>
+              <Title ta="left" fw={300} className={classes.title}>
+                {type.toLocaleUpperCase()}
+              </Title>
 
-          <Center>
-            <DotLottiePlayer
-              autoplay
-              loop
-              src="https://lottie.host/820a6a1b-57aa-4163-87d8-9eb331ea7c0d/a5iS4jVDGo.lottie"
-              style={{ width: 200 }}
-            />
-          </Center>
-
-          <form onSubmit={form.onSubmit(() => submitForm())}>
-            <Stack>
-              {type === 'register' && (
+              <Center>
+                <DotLottiePlayer
+                  autoplay
+                  loop
+                  src="https://lottie.host/820a6a1b-57aa-4163-87d8-9eb331ea7c0d/a5iS4jVDGo.lottie"
+                  style={{ width: 200 }}
+                />
+              </Center>
+            </div>
+            <form onSubmit={form.onSubmit(() => submitForm())}>
+              <Stack>
                 <TextInput
-                  label="Name"
-                  data-testid="name-input"
-                  placeholder="Your name"
-                  value={form.values.name}
-                  onChange={(event) => form.setFieldValue('name', event.currentTarget.value)}
+                  required
+                  label="Email"
+                  placeholder="hello@gmail.com"
+                  value={form.values.email}
+                  onChange={(event) => form.setFieldValue('email', event.currentTarget.value)}
+                  error={form.errors.email && 'Invalid email'}
                 />
-              )}
 
-              <TextInput
-                required
-                label="Email"
-                placeholder="hello@gmail.com"
-                value={form.values.email}
-                onChange={(event) => form.setFieldValue('email', event.currentTarget.value)}
-                error={form.errors.email && 'Invalid email'}
-              />
-
-              <PasswordInput
-                required
-                label="Password"
-                placeholder="********"
-                data-testid="password-input"
-                value={form.values.password}
-                onChange={(event) => form.setFieldValue('password', event.currentTarget.value)}
-                error={form.errors.password && 'Password should include at least 6 characters'}
-              />
-
-              {type === 'register' && (
-                <Select
-                  style={{ marginTop: 20, zIndex: 2 }}
-                  data={[
-                    { label: 'Client', value: 'client' },
-                    { label: 'Admin', value: 'admin' },
-                  ]}
-                  placeholder="Set role"
-                  label="Role"
-                  classNames={classes}
-                  value={form.values.role}
-                  onChange={(opted) => {
-                    if (opted) {
-                      form.setFieldValue('role', opted);
-                    }
-                  }}
+                <PasswordInput
+                  required
+                  label="Password"
+                  placeholder="********"
+                  data-testid="password-input"
+                  value={form.values.password}
+                  onChange={(event) => form.setFieldValue('password', event.currentTarget.value)}
+                  error={form.errors.password && 'Password should include at least 6 characters'}
                 />
-              )}
-            </Stack>
+              </Stack>
 
-            <Group justify="space-between" mt="xl">
-              <Anchor
-                component="button"
-                type="button"
-                c="dimmed"
-                onClick={() => toggle()}
-                size="xs"
-              >
-                {type === 'register'
-                  ? 'Already have an account? Login'
-                  : "Don't have an account? Register"}
-              </Anchor>
-              <Button type="submit">{upperFirst(type)}</Button>
-            </Group>
-          </form>
+              <Group justify="space-between" mt="xl">
+                <Anchor href="/register" type="button" c="dimmed" size="xs">
+                  {" Don't have an account? Register"}
+                </Anchor>
+                <Button type="submit">{upperFirst(type)}</Button>
+              </Group>
+            </form>
+          </div>
         </Paper>
       </Container>
     </>
