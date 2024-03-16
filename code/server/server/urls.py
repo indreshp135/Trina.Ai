@@ -19,7 +19,7 @@ from django.urls import path, include
 from app.views.health import ping
 from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed, JobListInterviewed
 from app.views.JobApplication import JobApplicationList, JobApplicationIndividual
-from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer, GetAnswerVideosList
+from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer, GetAnswerVideosList, GetJAFromCandidate
 from app.views.Ping import PingFunc
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
@@ -51,6 +51,7 @@ urlpatterns = [
     path('job/<int:job_id>/', Job.as_view(), name='Get Job by job id'),
     
     ## Job Application related
+    path('ja/candidate/', GetJAFromCandidate.as_view(), name='Get job application by candidate'),
     path('job/ja/<int:job_id>/', JobApplicationList.as_view(), name='Get all job applications'),
     path('ja/<int:ja_id>/', JobApplicationIndividual.as_view(), name='Get job application by id'),
 

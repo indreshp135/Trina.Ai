@@ -141,3 +141,10 @@ class UploadAnswer(generics.CreateAPIView):
             response = "POST API and you have uploaded a video file"
             extract_answers.delay(question_id)
             return Response(response)
+
+class GetJAFromCandidate(generics.ListAPIView):
+    serializer_class = UploadSerializer
+    authentication_classes = [TokenAuthentication, BasicAuthentication]
+
+    def get_queryset(self):
+        return JobApplication.objects.filter(candidate=self.request.user)
