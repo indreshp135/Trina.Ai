@@ -150,4 +150,7 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
         return prepare_response_for_resume_ratings(
             all_analysis, threshold, noOfMatches, downloads_folder
         )
+    else:
+        # raise value exception
+        raise ValueError("Bad Request Please check category should be either resume or job!")
     
