@@ -50,7 +50,8 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'drf_yasg',
     'django_extensions',
-    'django_crontab'
+    'django_crontab',
+    'adrf'
 ]
 
 MIDDLEWARE = [

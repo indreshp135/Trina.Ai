@@ -5,24 +5,31 @@ import string
 import json
 import re
 import asyncio
-
-from chat_api import ChatAPI
+from scripts.analyse import clear_files
+from app.utils.chat_api import ChatAPI
+import shutil
+def clearPdfDir(folder_path):
+    try:
+        shutil.rmtree(folder_path)
+        print(f"Folder '{folder_path}' successfully deleted.")
+    except OSError as e:
+        print(f"Error: {folder_path} : {e.strerror}")
 
 
 def download_files_from_bucket(bucket_name, destination_folder):
     storage_client = storage.Client()
     bucket = storage_client.bucket(bucket_name)
 
-    blobs = bucket.list_blobs()
-
+    blobs = bucket.list_blobs(delimiter='/')
     for blob in blobs:
-        destination_file_name = os.path.join(destination_folder, blob.name)
+        if(bool(re.match(r'.*\.pdf$', blob.name))):
+            destination_file_name = os.path.join(destination_folder, blob.name)
 
-        # Create local path if it doesn't exist
-        os.makedirs(os.path.dirname(destination_file_name), exist_ok=True)
-
-        blob.download_to_filename(destination_file_name)
-        print(f"Downloaded {blob.name} to {destination_file_name}.")
+            # Create local path if it doesn't exist
+            #os.makedirs(os.path.dirname(destination_file_name), exist_ok=True)
+            print(destination_file_name)
+            blob.download_to_filename(destination_file_name)
+            print(f"Downloaded {blob.name} to {destination_file_name}.")
 
 
 def extract_text_from_pdfs(folder_path):
@@ -47,7 +54,7 @@ def calculate_confidence_score(results):
     return round(sum([r["confidence"] for r in results]) / len(results), 2)
 
 
-def prepare_response_for_resume_ratings(all_analysis, threshold, maxMatches):
+def prepare_response_for_resume_ratings(all_analysis, threshold, maxMatches, downloads_folder):
     # filter analysis by threshold
     all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
@@ -71,7 +78,7 @@ def prepare_response_for_resume_ratings(all_analysis, threshold, maxMatches):
                 "score": analysis["rating"],
             }
         )
-
+    clearPdfDir(downloads_folder)
     return {
         "count": len(results),
         "metadata": {"confidenceScore": confidence_score},
@@ -114,7 +121,7 @@ async def get_resume_ratings(context, category, threshold, noOfMatches, inputPat
         for pdf_id, pdf_text in pdf_texts.items():
             tasks.append(get_openai_response(chat_api, pdf_id, pdf_text, context))
         all_analysis = await asyncio.gather(*tasks)
-        return prepare_response_for_resume_ratings(all_analysis, threshold, noOfMatches)
+        return prepare_response_for_resume_ratings(all_analysis, threshold, noOfMatches, downloads_folder)
     else:
         return {}
 

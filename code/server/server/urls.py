@@ -20,6 +20,7 @@ from app.views.health import ping
 from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed, JobListInterviewed
 from app.views.JobApplication import JobApplicationList, JobApplicationIndividual
 from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer, GetAnswerVideosList
+from app.views.Ping import PingFunc
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from rest_framework import permissions
@@ -59,6 +60,10 @@ urlpatterns = [
     path('video/list/<int:job_application_id>/', GetVideoList.as_view(), name='Get list of question videos'),
     path('answer/video/<int:job_application_id>/', GetAnswerVideosList.as_view(), name='Get list of answer videos'),
     path('answer/', UploadAnswer.as_view(), name='upload answers'),
+
+    ##Ping related
+
+    path('ping/upload', PingFunc, name='Upload ping')
 
 ]
 
