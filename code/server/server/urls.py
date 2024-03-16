@@ -64,8 +64,8 @@ urlpatterns = [
 
     ##Ping related
 
-    path('ping/', PingFunc, name='Upload ping')
-
+    path('ping/', PingFunc, name='Upload ping'),
+    path('ping', PingFunc, name='Upload ping')
 ]
 
 # Media files
