@@ -121,19 +121,19 @@ export default function JobList({
         Cell: ({ cell }) => new Date(cell.getValue<Date>()).toLocaleDateString(),
         header: 'Closing Date',
       },
-      {
-        accessorKey: 'description',
-        enableColumnFilter: false,
-        enableGlobalFilter: false,
-        filterVariant: 'text',
-        enableGrouping: false,
-        Cell: ({ cell }) => {
-          const ele = document.createElement('div');
-          ele.innerHTML = cell.getValue<string>();
-          return ele.innerText.length > 50 ? `${ele.innerText.slice(0, 50)}...` : ele.innerText;
-        },
-        header: 'Description',
-      },
+      // {
+      //   accessorKey: 'description',
+      //   enableColumnFilter: false,
+      //   enableGlobalFilter: false,
+      //   filterVariant: 'text',
+      //   enableGrouping: false,
+      //   Cell: ({ cell }) => {
+      //     const ele = document.createElement('div');
+      //     ele.innerHTML = cell.getValue<string>();
+      //     return ele.innerText.length > 50 ? `${ele.innerText.slice(0, 50)}...` : ele.innerText;
+      //   },
+      //   header: 'Description',
+      // },
     ],
     data: jobs,
   });
