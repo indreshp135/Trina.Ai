@@ -4,7 +4,7 @@ from app.serializers.JobSerializer import JobSerializer, JobListSerializer
 from rest_framework.authentication import TokenAuthentication
 from datetime import date, timedelta
 
-today = date.today()
+today = date.today() + timedelta(hours=5, minutes=30)
 
 class JobListOpen(generics.ListAPIView):
     serializer_class=JobListSerializer

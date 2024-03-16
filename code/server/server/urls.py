@@ -19,7 +19,7 @@ from django.urls import path, include
 from app.views.health import ping
 from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed, JobListInterviewed
 from app.views.JobApplication import JobApplicationList, JobApplicationIndividual
-from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer
+from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer, GetAnswerVideosList
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
 from rest_framework import permissions
@@ -57,6 +57,7 @@ urlpatterns = [
     path('resume/drive/', UploadDrive, name='upload drive link'),
     path('resume/upload/', UploadResume.as_view(), name='upload resume'),
     path('video/list/<int:job_application_id>/', GetVideoList.as_view(), name='Get list of question videos'),
+    path('answer/video/<int:job_application_id>/', GetAnswerVideosList.as_view(), name='Get list of answer videos'),
     path('answer/', UploadAnswer.as_view(), name='upload answers'),
 
 ]

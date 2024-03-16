@@ -60,7 +60,8 @@ def generate_interview_questions_video():
                     file, name=os.path.basename(video_file_path))
                 qn.save()
 
-            vtt_file_path = os.path.join(BASE_DIR, f'app/vtt_files/{qn.is_id}.vtt')
+            vtt_file_path = os.path.join(
+                BASE_DIR, f'app/vtt_files/{qn.is_id}.vtt')
             with open(vtt_file_path, 'rb') as file:
                 qn.vtt_file = File(file, name=os.path.basename(vtt_file_path))
                 qn.save()
@@ -95,7 +96,7 @@ def clear_files(folder_path):
 def analyze_answers(today, client: ChatAPI):
     print(f'Analyzing answers for {today}')
     jas = JobApplication.objects.filter(
-        job_id__closing_date__lt=today + timedelta(days=2))
+        job_id__closing_date__lt=today - timedelta(days=2))
 
     print(f'Found {jas.count()} job applications whose interviews are due')
 

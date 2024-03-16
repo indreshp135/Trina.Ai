@@ -29,6 +29,19 @@ class GetVideoList(views.APIView):
             return JsonResponse({'status': 500, 'error': ValueError})
 
 
+class GetAnswerVideosList(views.APIView):
+    @swagger_auto_schema(operation_description='Get answer video list for job application')
+    def get(self, request, job_application_id):
+        try:
+            initial_screening = InitialScreening.objects.filter(
+                job_application_id=job_application_id)
+            list_of_videos = [{"id": x.is_id, "url": x.answer_video.url,
+                               "answer_text": x.answer_text, "question_text": x.question_text} for x in initial_screening]
+            return JsonResponse({'status': 200, 'list_of_videos': list_of_videos})
+        except ValueError:
+            return JsonResponse({'status': 500, 'error': ValueError})
+
+
 class UploadResume(generics.CreateAPIView):
     serializer_class = UploadSerializer
     authentication_classes = [TokenAuthentication, BasicAuthentication]
