@@ -26,7 +26,7 @@ def download_files_from_bucket(bucket_name, destination_folder):
             destination_file_name = os.path.join(destination_folder, blob.name)
 
             # Create local path if it doesn't exist
-            #os.makedirs(os.path.dirname(destination_file_name), exist_ok=True)
+            os.makedirs(os.path.dirname(destination_file_name), exist_ok=True)
             print(destination_file_name)
             blob.download_to_filename(destination_file_name)
             print(f"Downloaded {blob.name} to {destination_file_name}.")
