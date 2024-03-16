@@ -13,6 +13,7 @@ from app.utils.ocr import ResumeOcr
 from app.models import JobApplication, Job, InitialScreening
 from rest_framework.authentication import TokenAuthentication, BasicAuthentication
 from app.utils.extract_answers import extract_answers
+from app.serializers.JobApplicationSerializer import JobApplicationListSerializer
 
 
 class GetVideoList(views.APIView):
@@ -142,9 +143,11 @@ class UploadAnswer(generics.CreateAPIView):
             extract_answers.delay(question_id)
             return Response(response)
 
-class GetJAFromCandidate(generics.ListAPIView):
-    serializer_class = UploadSerializer
-    authentication_classes = [TokenAuthentication, BasicAuthentication]
 
+class GetJAFromCandidate(generics.ListAPIView):
+    authentication_classes = [TokenAuthentication, BasicAuthentication]
+    serializer_class = JobApplicationListSerializer
+    
     def get_queryset(self):
-        return JobApplication.objects.filter(candidate=self.request.user)
+        return JobApplication.objects.filter(candidate=self.request.user.id)
+    
