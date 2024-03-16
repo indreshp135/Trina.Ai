@@ -10,8 +10,8 @@ from app.utils.chat_api import ChatAPI
 import shutil
 from pypdf import PdfReader
 import textract
-
-
+import requests
+import xml.etree.ElementTree as ET
 def clearPdfDir(folder_path):
     try:
         shutil.rmtree(folder_path)
@@ -33,8 +33,27 @@ def extract_bucket_and_folder(url):
         return bucket_name, folder_path
     else:
         raise ValueError("Invalid Google Cloud Storage URL")
+def download_files_from_azure_bucket(url, downloads_folder):
+    response = requests.get(url)
+    xml_data = response.content
 
-def download_files_from_bucket(bucket_name, folder_path, destination_folder):
+# Parse the XML data
+    root = ET.fromstring(xml_data)
+
+    # Iterate over the blobs (elements or nodes)
+    for blob in root.iter():
+        
+        if(blob.tag=='Url'):
+            fileName = blob.text.split('/')[-1]
+            if fileName.name.endswith((".docx", ".doc", ".pdf")):
+                resp = requests.get(blob.text)
+                if resp.status_code == 200:
+                    pdf_data = resp.content
+                    
+                    with open(f'{downloads_folder}/{fileName}', "wb") as pdf_file:
+                        pdf_file.write(pdf_data)
+
+def download_files_from_google_bucket(bucket_name, folder_path, destination_folder):
     # Set up the client
     client = storage.Client()
 
@@ -125,7 +144,14 @@ async def get_openai_response_for_jd(chat_api: ChatAPI, file_name, pdf_text, con
 
 # get_resume_ratings request mock
 async def get_ratings(context, category, threshold, noOfMatches, inputPath):
-    bucket_name, folder_path = extract_bucket_and_folder(inputPath)
+    google_storage_pattern = r'console\.cloud\.google'
+    azure_storage_pattern = r'core\.windows\.net'
+
+    if(re.search(google_storage_pattern, inputPath)):
+        bucket_name, folder_path = extract_bucket_and_folder(inputPath)
+        storage_company='google'
+    elif(re.search(azure_storage_pattern, inputPath)):
+        storage_company='azure'
     chat_api = ChatAPI(
         os.getenv("OPEN_AI_KEY"),
         os.getenv("OPEN_AI_ENDPOINT"),
@@ -135,8 +161,14 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
             random.choices(string.ascii_uppercase + string.digits, k=10)
         )
         os.makedirs(downloads_folder, exist_ok=True)
-        download_files_from_bucket(bucket_name, folder_path, downloads_folder)
+        print(downloads_folder)
+        if(storage_company=='google'):
+            download_files_from_google_bucket(bucket_name, folder_path, downloads_folder)
+        elif(storage_company=='azure'):
+            download_files_from_azure_bucket(inputPath, downloads_folder)
+
         pdf_texts = extract_text_from_files(downloads_folder)
+        print(pdf_texts)
         all_analysis = []
         tasks = []
         for file_name, pdf_text in pdf_texts.items():
@@ -150,7 +182,10 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
             random.choices(string.ascii_uppercase + string.digits, k=10)
         )
         os.makedirs(downloads_folder, exist_ok=True)
-        download_files_from_bucket(bucket_name, folder_path, downloads_folder)
+        if(storage_company=='google'):
+            download_files_from_google_bucket(bucket_name, folder_path, downloads_folder)
+        elif(storage_company=='azure'):
+            download_files_from_azure_bucket(inputPath, downloads_folder)
         pdf_texts = extract_text_from_files(downloads_folder)
         all_analysis = []
         tasks = []
