@@ -6,6 +6,7 @@ from django.conf import settings
 import os
 from pathlib import Path
 from app.utils.chat_api import ChatAPI
+from .email import send_email
 
 from datetime import timedelta
 
@@ -25,6 +26,15 @@ def analyze_resumes(today, client: ChatAPI):
                 ja.save()
                 print(f'{ja} resume analysed and saved')
                 generate_interview_questions_text(job.description, ja, client)
+                context = {
+                    'name': ja.candidate.username,
+                    'link': os.environ.get('FRONTEND_URL', 'http://localhost:5173') + '/interview/' + str(ja.ja_id)
+                }
+                from_email = "sgokulraj1525@gmail.com"
+                to_email = ja.candidate.email
+                subject = "Invitation to next round of interview"
+        
+                send_email(from_email, to_email, subject, context)
 
         generate_interview_questions_video()
 
@@ -76,6 +86,8 @@ def generate_interview_questions_video():
     clear_files(video_folder_path)
     clear_files(audio_folder_path)
     clear_files(vtt_folder_path)
+
+    
 
 
 def clear_files(folder_path):
