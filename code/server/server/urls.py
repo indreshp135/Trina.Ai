@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
 from app.views.health import ping
 from app.views.Job import JobCreate, JobDelete, JobUpdate, JobSearch, JobListOpen, JobListClosed, JobListInterviewed
 from app.views.JobApplication import JobApplicationList, JobApplicationIndividual
@@ -33,7 +33,8 @@ schema_view = get_schema_view(
     permission_classes=(permissions.AllowAny,),
 )
 urlpatterns = [
-    path('docs/', schema_view.with_ui('swagger', cache_timeout=0),name='schema-swagger-ui'),
+    re_path(r'^api/', include([
+        path('docs/', schema_view.with_ui('swagger', cache_timeout=0),name='schema-swagger-ui'),
     path('admin/', admin.site.urls),
     # path('ping/', ping, name='ping'),
     
@@ -66,6 +67,7 @@ urlpatterns = [
 
     path('ping/', PingFunc, name='Upload ping'),
     path('ping', PingFunc, name='Upload ping')
+    ])),
 ]
 
 # Media files
