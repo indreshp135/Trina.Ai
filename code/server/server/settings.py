@@ -175,7 +175,7 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
 
 
 
-MEDIA_URL = '/api/media/'
+MEDIA_URL = os.environ.get('FRONTEND_URL') + '/api/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 # Celery

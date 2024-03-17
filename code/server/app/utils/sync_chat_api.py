@@ -52,12 +52,17 @@ class ChatAPI:
                     "role": "system",
                     "content": "You are a helpful assistant who can analyze resumes and job descriptions to help identify the best candidates for a job.",
                 },
-                {
-                    "role": "user",
-                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Return the data strictly as JSON object according to this schema  without any extra text like an API would: {schema}",
-                },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
+                {
+                    "role": "user",
+                    "content": f"""Given the attached resume, extract relevant information and assess the candidate's suitability for the position.
+                    Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10.
+                    Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
+                    {schema}
+                    The Json Response:    
+                    """,
+                },
             ],
         )
 
@@ -74,12 +79,16 @@ class ChatAPI:
                     "role": "system",
                     "content": "You are a helpful assistant who can generate interview questions for a remote video interview based on a job description and a resume. The questions should be easy given the experience mentioned in their resume, and they should be answerable within 30 seconds.",
                 },
-                {
-                    "role": "user",
-                    "content": f"Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position. Return the questions strictly as JSON object according to this schema without any extra text like an API would: {schema}",
-                },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
+                {
+                    "role": "user",
+                    "content": f"""Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position.
+                    Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
+                    {schema}
+                    The Json Response:    
+                    """,
+                },
             ],
         )
 
@@ -97,11 +106,15 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, evaluate the candidate's answers to the interview questions. Return the evaluation strictly as JSON object according to this schema without any extra text like an API would: {schema}",
+                    "content": f"Questions and Answers: {questions_and_answers}",
                 },
                 {
                     "role": "user",
-                    "content": f"Questions and Answers: {questions_and_answers}",
+                    "content": f"""Given the questions and anwers to the interview, evaluate the candidate's answers to the interview questions.
+                    Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
+                    {schema}
+                    The Json Response:    
+                    """,
                 },
             ],
         )

@@ -28,7 +28,7 @@ def analyze_resumes(today, client: ChatAPI):
                 generate_interview_questions_text(job.description, ja, client)
                 context = {
                     'name': ja.candidate.first_name,
-                    'link': os.environ.get('FRONTEND_URL', 'http://localhost:5173/') + 'interview/' + str(ja.ja_id)
+                    'link': os.environ.get('FRONTEND_URL', 'http://localhost:5173/') + '/interview/' + str(ja.ja_id)
                 }
                 from_email = "sgokulraj1525@gmail.com"
                 to_email = ja.candidate.email
