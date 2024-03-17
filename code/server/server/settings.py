@@ -28,7 +28,11 @@ SECRET_KEY = 'django-insecure-d00v(^=yklz+nnif^+12zbb*2=n_f(j*fz88-99$^tm@)bnn1)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
+CSRF_TRUSTED_ORIGINS = [
+     os.getenv('FRONTEND_URL', 'http://localhost:5173'),
+]
 
 CRONJOBS = [
     ('0 1 * * *', 'app.cron.everyday', '>> ' +
@@ -59,7 +63,6 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -170,7 +173,6 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
     os.getenv('FRONTEND_URL', 'http://localhost:5173'),
 ]
 
-ALLOWED_HOSTS = ['*']
 
 
 MEDIA_URL = '/api/media/'

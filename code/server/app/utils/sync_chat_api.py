@@ -7,8 +7,10 @@ import os
 def extract_json(func):
     def wrapper(*args, **kwargs):
         response = func(*args, **kwargs)
+        print("response", response)
         # use regex to get everything between { and } including new lines
         json_data = re.search(r"{.*}", response, re.DOTALL)
+        print("data_group",json_data.group())
         if json_data:
             return json_data.group()
         else:

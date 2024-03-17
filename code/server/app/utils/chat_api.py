@@ -7,6 +7,7 @@ import os
 def extract_json(func):
     async def wrapper(*args, **kwargs):
         response = await func(*args, **kwargs)
+        print(response)
         # use regex to get everything between { and } including new lines
         json_data = re.search(r"{.*}", response, re.DOTALL)
         if json_data:
