@@ -104,7 +104,7 @@ def prepare_response_for_resume_ratings(
 
     # sort analysis by rating, if rating is same then by confidence, if confidence is same then technicalKnowledgeRating
     
-    print(all_analysis)
+    # print(all_analysis)
     all_analysis = sorted(
         all_analysis,
         key=lambda x: (x["rating"], x["technicalKnowledgeRating"], x["confidence"]),
@@ -138,25 +138,37 @@ def prepare_response_for_resume_ratings(
 
 
 async def get_openai_response(chat_api: ChatAPI, file_name, pdf_text, context):
-    analysis_json = await chat_api.evaluate_resume(pdf_text, context)
-    # return none if none
-    if analysis_json is None:
-        return None
+    try:
+        print('analyzing resume: ', file_name)
+        analysis_json = await chat_api.evaluate_resume(pdf_text, context)
+        # return none if none
+        if analysis_json is None:
+            return None
 
-    # analysis_json = json.loads(analysis_json)
-    analysis_json["file_name"] = file_name
-    return analysis_json
+        # analysis_json = json.loads(analysis_json)
+        analysis_json["file_name"] = file_name
+        print('analysis done: ', file_name)
+        return analysis_json
+    except Exception as e:
+        print(f"Error: {e}")
+        return None
 
 
 async def get_openai_response_for_jd(chat_api: ChatAPI, file_name, pdf_text, context):
-    analysis_json = await chat_api.evaluate_jd(context, pdf_text)
-    # return none if none
-    if analysis_json is None:
-        return None
+    try:
+        print('analyzing resume: ', file_name)
+        analysis_json = await chat_api.evaluate_jd(context, pdf_text)
+        # return none if none
+        if analysis_json is None:
+            return None
 
-    # analysis_json = json.loads(analysis_json)
-    analysis_json["file_name"] = file_name
-    return analysis_json
+        # analysis_json = json.loads(analysis_json)
+        analysis_json["file_name"] = file_name
+        print('analysis done: ', file_name)
+        return analysis_json
+    except Exception as e:
+        print(f"Error: {e}")
+        return None
 
 
 # get_resume_ratings request mock

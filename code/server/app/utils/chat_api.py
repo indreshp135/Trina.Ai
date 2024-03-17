@@ -21,9 +21,11 @@ def extract_json(func):
             json_data = json.loads(json_data)
             for key in required_keys:
                 if key not in json_data:
+                    print(f"Prompt Failure: Key {key} not found in the json data")
                     return False
             return True
         except:
+            print(f"Prompt Failure: invalid json")
             return False
 
     async def wrapper(*args, **kwargs):
