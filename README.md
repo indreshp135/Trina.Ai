@@ -83,6 +83,12 @@ https://github.com/Hackathon2024-March/carnation/assets/63254562/e24844a1-3085-4
 
 Now you are good to go...
 
+## 📊 Presentation
+[Trina.ai Presentation](artifacts/demo_presentation/TRINA-AI-Based-Smart-Hire-Assistant.pptx)
+
+## 🧪 Testing
+[Trina.ai API test results](/artifacts/test_results/README.md)
+
 ## 📝 Conclusion
 
 Trina is the future of hiring, making the process smarter and more efficient. With advanced AI features, including intelligent interviewing and resume analysis, Trina revolutionizes recruitment. Join us and experience the difference with Trina. Thank you for using Trina.
