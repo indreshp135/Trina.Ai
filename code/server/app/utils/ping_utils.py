@@ -90,25 +90,26 @@ def calculate_confidence_score(results):
     # round off to 2 decimals
     if len(results) == 0:
         return 0
-    return round(sum([r["confidence"] for r in results]) / len(results), 2)
+    return round(sum([r["score"] for r in results]) / len(results), 2)
 
 
 def prepare_response_for_resume_ratings(
     all_analysis, threshold, maxMatches, downloads_folder
 ):
-    # filter analysis by threshold
-    all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
+    # # filter analysis by threshold
+    # all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
     # sort analysis by rating, if rating is same then by confidence, if confidence is same then technicalKnowledgeRating
     all_analysis = sorted(
         all_analysis,
-        key=lambda x: (x["rating"], x["confidence"], x["technicalKnowledgeRating"]),
+        key=lambda x: (x["rating"], x["technicalKnowledgeRating"], x["confidence"]),
         reverse=True,
     )
 
     all_analysis = all_analysis[:maxMatches]
 
-    confidence_score = calculate_confidence_score(all_analysis)
+    # calculate confidence score with only top 3
+    confidence_score = calculate_confidence_score(all_analysis[:3])
 
     results = []
     for analysis in all_analysis:
