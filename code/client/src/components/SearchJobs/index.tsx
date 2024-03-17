@@ -75,35 +75,49 @@ export default function SearchJob({
   }, [closed, client, interviewed]);
 
   const filterJob = (Query: any, LobFilter: any, LocationFilter: any) => {
-    const arr = [];
+    const jobsAfterLocationFilter: JobDataType[] = [];
 
-    for (let i = 0; i < jobs.length; i += 1) {
-      for (let j = 0; j < LocationFilter.length; j += 1) {
-        if (jobs[i].location.indexOf(LocationFilter[j]) !== -1) {
-          arr.push(jobs[i]);
+    if (LocationFilter.length > 0) {
+      jobs.forEach((job) => {
+        if (job.location.some((r) => LocationFilter.includes(r))) {
+          jobsAfterLocationFilter.push(job);
         }
-      }
+      });
+    } else {
+      jobsAfterLocationFilter.push(...jobs);
     }
 
-    for (let i = 0; i < jobs.length; i += 1) {
-      for (let j = 0; j < LobFilter.length; j += 1) {
-        if (jobs[i].lob === LobFilter[j]) {
-          arr.push(jobs[i]);
+    const jobsAfterLobFilter: JobDataType[] = [];
+
+    if (LobFilter.length > 0) {
+      jobsAfterLocationFilter.forEach((job) => {
+        if (LobFilter.includes(job.lob)) {
+          jobsAfterLobFilter.push(job);
         }
-      }
+      });
+    } else {
+      jobsAfterLobFilter.push(...jobsAfterLocationFilter);
     }
-    const finalArr = arr.length === 0 ? jobs : arr;
-    const resArr = [];
-    for (let i = 0; i < finalArr.length; i += 1) {
-      if (finalArr[i].title.toLocaleLowerCase().includes(Query.toLocaleLowerCase().trim())) {
-        resArr.push(finalArr[i]);
-      }
+
+    const jobsAfterQueryFilter: JobDataType[] = [];
+
+    if (Query.length > 0) {
+      jobsAfterLobFilter.forEach((job) => {
+        if (job.title.toLowerCase().includes(Query.toLowerCase())) {
+          jobsAfterQueryFilter.push(job);
+        }
+      });
+    } else {
+      jobsAfterQueryFilter.push(...jobsAfterLobFilter);
     }
-    const finalResArr = resArr.length === 0 ? jobs : resArr;
-    if (resArr.length === 0) {
+
+    if (jobsAfterQueryFilter.length === 0) {
       setNoDataFlag(true);
+    } else {
+      setNoDataFlag(false);
     }
-    setFilteredJobs(finalResArr);
+
+    setFilteredJobs(jobsAfterQueryFilter);
   };
   const handleQuery = (e: any) => {
     setQuery(e.target.value.trim());
@@ -151,21 +165,26 @@ export default function SearchJob({
         value={query}
         onChange={(e) => handleQuery(e)}
       />
-      {noDataFlag && (
-        <Notification
-          icon={xIcon}
-          color="red"
-          title="No data found , showing all results"
-          onClick={() => {
-            setNoDataFlag(false);
-            setQuery('');
-          }}
-        />
-      )}
-      {filteredJobs && filteredJobs.length !== 0 && (
-        <Grid mih={400} h="auto" justify="space-between" p={10}>
-          <Grid.Col span={9}>
-            {filteredJobs.map((x: JobDataType) => (
+
+      <Grid mih={400} h="auto" justify="space-between" p={10}>
+        <Grid.Col span={9}>
+          {noDataFlag && (
+            <Notification
+              icon={xIcon}
+              color="red"
+              title="No data found , showing all results"
+              onClick={() => {
+                setNoDataFlag(false);
+                setQuery('');
+                setLocationFilter([]);
+                setLobFilter([]);
+                setFilteredJobs(jobs);
+              }}
+            />
+          )}
+          {filteredJobs &&
+            filteredJobs.length !== 0 &&
+            filteredJobs.map((x: JobDataType) => (
               <Paper mb="md">
                 <Stack py={15} px={30}>
                   <Flex justify="space-between">
@@ -192,86 +211,100 @@ export default function SearchJob({
                 </Stack>
               </Paper>
             ))}
-          </Grid.Col>
-          <Grid.Col span={2.9}>
-            <Paper p={5} px={10} mih="100%">
-              <div className={styles.title}>
-                <Text fw={500} size="lg">
-                  Filter Jobs
-                </Text>
-              </div>
-              <Divider size="xs" />
-              <Accordion pl={10} pt={5} defaultValue="Location">
-                <Accordion.Item key="Region" value="Location">
-                  <Accordion.Control>Region</Accordion.Control>
-                  <Accordion.Panel>
-                    <Stack>
-                      <Checkbox
-                        value="HYD"
-                        onChange={(e) => {
-                          handleLocationFilterArray(e.target.value);
-                        }}
-                        label="Hyderabad"
-                      />
-                      <Checkbox
-                        value="CHN"
-                        onChange={(e) => {
-                          handleLocationFilterArray(e.target.value);
-                        }}
-                        label="Chennai"
-                      />
-                      <Checkbox
-                        value="BLR"
-                        onChange={(e) => {
-                          handleLocationFilterArray(e.target.value);
-                        }}
-                        label="Bangalore"
-                      />
-                    </Stack>
-                  </Accordion.Panel>
-                </Accordion.Item>
-              </Accordion>
-              <Accordion defaultValue="LOB" pl={10}>
-                <Accordion.Item key="LOB-KEY" value="LOB">
-                  <Accordion.Control>LOB</Accordion.Control>
-                  <Accordion.Panel>
-                    <Stack>
-                      <Checkbox
-                        onChange={(e) => {
-                          handleLobFilter(e.target.value);
-                        }}
-                        value="TCOO"
-                        label="TCOO"
-                      />
-                      <Checkbox
-                        onChange={(e) => {
-                          handleLobFilter(e.target.value);
-                        }}
-                        value="CCIBT"
-                        label="CCIBT"
-                      />
-                      <Checkbox
-                        onChange={(e) => {
-                          handleLobFilter(e.target.value);
-                        }}
-                        value="CLT"
-                        label="CLT"
-                      />
-                      <Checkbox
-                        onChange={(e) => {
-                          handleLobFilter(e.target.value);
-                        }}
-                        value="ICS"
-                        label="ICS"
-                      />
-                    </Stack>
-                  </Accordion.Panel>
-                </Accordion.Item>
-              </Accordion>
-            </Paper>
-          </Grid.Col>
-        </Grid>
-      )}
+        </Grid.Col>
+        <Grid.Col span={2.9}>
+          <Paper p={5} px={10} mih="100%">
+            <div className={styles.title}>
+              <Text fw={500} size="lg">
+                Filter Jobs
+              </Text>
+            </div>
+            <Divider size="xs" />
+            <Accordion pl={10} pt={5} defaultValue="Location">
+              <Accordion.Item key="Region" value="Location">
+                <Accordion.Control>Region</Accordion.Control>
+                <Accordion.Panel>
+                  <Stack>
+                    <Checkbox
+                      value="HYD"
+                      checked={locationFilter.includes('HYD')}
+                      onChange={(e) => {
+                        handleLocationFilterArray(e.target.value);
+                      }}
+                      label="Hyderabad"
+                    />
+                    <Checkbox
+                      value="CHN"
+                      checked={locationFilter.includes('CHN')}
+                      onChange={(e) => {
+                        handleLocationFilterArray(e.target.value);
+                      }}
+                      label="Chennai"
+                    />
+                    <Checkbox
+                      value="BLR"
+                      onChange={(e) => {
+                        handleLocationFilterArray(e.target.value);
+                      }}
+                      checked={locationFilter.includes('BLR')}
+                      label="Bangalore"
+                    />
+                    <Checkbox
+                      value="MAN"
+                      onChange={(e) => {
+                        handleLocationFilterArray(e.target.value);
+                      }}
+                      checked={locationFilter.includes('MAN')}
+                      label="Manila"
+                    />
+                  </Stack>
+                </Accordion.Panel>
+              </Accordion.Item>
+            </Accordion>
+            <Accordion defaultValue="LOB" pl={10}>
+              <Accordion.Item key="LOB-KEY" value="LOB">
+                <Accordion.Control>LOB</Accordion.Control>
+                <Accordion.Panel>
+                  <Stack>
+                    <Checkbox
+                      onChange={(e) => {
+                        handleLobFilter(e.target.value);
+                      }}
+                      checked={lobFilter.includes('TCOO')}
+                      value="TCOO"
+                      label="TCOO"
+                    />
+                    <Checkbox
+                      onChange={(e) => {
+                        handleLobFilter(e.target.value);
+                      }}
+                      checked={lobFilter.includes('CCIBT')}
+                      value="CCIBT"
+                      label="CCIBT"
+                    />
+                    <Checkbox
+                      onChange={(e) => {
+                        handleLobFilter(e.target.value);
+                      }}
+                      checked={lobFilter.includes('CCIB')}
+                      value="CLT"
+                      label="CLT"
+                    />
+                    <Checkbox
+                      onChange={(e) => {
+                        handleLobFilter(e.target.value);
+                      }}
+                      checked={lobFilter.includes('ICS')}
+                      value="ICS"
+                      label="ICS"
+                    />
+                  </Stack>
+                </Accordion.Panel>
+              </Accordion.Item>
+            </Accordion>
+          </Paper>
+        </Grid.Col>
+      </Grid>
     </Container>
   );
 }

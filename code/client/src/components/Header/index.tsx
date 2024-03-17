@@ -13,7 +13,6 @@ import { IconMoon, IconSun } from '@tabler/icons-react';
 import PropTypes from 'prop-types';
 import { useLocation, useNavigate } from 'react-router-dom';
 import logo from './logo.png';
-import logoLight from './logo-light.png';
 import classes from './style.module.css';
 
 export function HeaderMenu({
@@ -73,7 +72,7 @@ export function HeaderMenu({
           location.pathname !== '/auth' &&
           location.pathname !== '/register' && <BurgerMenu />}
         <UnstyledButton className={classes.flexer} onClick={() => navigate('/')}>
-          <img src={colorScheme === 'dark' ? logo : logoLight} alt="logo" height={40} />
+          <img src={logo} alt="logo" height={40} />
         </UnstyledButton>
       </div>
       {visible && (

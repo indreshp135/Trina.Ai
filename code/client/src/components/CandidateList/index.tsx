@@ -26,24 +26,37 @@ export default function CandidateList({ interviewed }: { interviewed?: boolean }
   const getData = async () => {
     if (!id) return;
     const response = await request(() => getCandidatesRequest(id));
+
     setData(
-      response.data.map((item: any) => ({
-        id: item.ja_id,
-        name: item.candidate.first_name,
-        email: item.candidate.email,
-        resume_rating: JSON.parse(item.resume_analysis.replace('\n', '').replace('\\"', '"'))
-          .analysis.rating,
-        technicalKnowledgeRating: JSON.parse(
-          item.answer_analysis.replace('\n', '').replace('\\"', '"')
-        ).analysis.technicalKnowledgeRating,
-        communicationSkillsRating: JSON.parse(
-          item.answer_analysis.replace('\n', '').replace('\\"', '"')
-        ).analysis.communicationSkillsRating,
-        confidenceRating: JSON.parse(item.answer_analysis.replace('\n', '').replace('\\"', '"'))
-          .analysis.confidenceRating,
-        responsibilityRating: JSON.parse(item.answer_analysis.replace('\n', '').replace('\\"', '"'))
-          .analysis.responsibilityRating,
-      }))
+      response.data.map((item: any) => {
+        if (interviewed) {
+          return {
+            id: item.ja_id,
+            name: item.candidate.first_name,
+            email: item.candidate.email,
+            resume_rating: JSON.parse(item.resume_analysis.replace('\n', '').replace('\\"', '"'))
+              .analysis.rating,
+            technicalKnowledgeRating: JSON.parse(
+              item.answer_analysis.replace('\n', '').replace('\\"', '"')
+            ).analysis.technicalKnowledgeRating,
+            communicationSkillsRating: JSON.parse(
+              item.answer_analysis.replace('\n', '').replace('\\"', '"')
+            ).analysis.communicationSkillsRating,
+            confidenceRating: JSON.parse(item.answer_analysis.replace('\n', '').replace('\\"', '"'))
+              .analysis.confidenceRating,
+            responsibilityRating: JSON.parse(
+              item.answer_analysis.replace('\n', '').replace('\\"', '"')
+            ).analysis.responsibilityRating,
+          };
+        }
+        return {
+          id: item.ja_id,
+          name: item.candidate.first_name,
+          email: item.candidate.email,
+          resume_rating: JSON.parse(item.resume_analysis.replace('\n', '').replace('\\"', '"'))
+            .analysis.rating,
+        };
+      })
     );
   };
 
@@ -84,12 +97,9 @@ export default function CandidateList({ interviewed }: { interviewed?: boolean }
 
       <Tooltip label={`${item.resume_rating}/10`} position="top" withArrow my={20}>
         <Table.Td>
-          <Progress.Root size="sm">
-            <Progress.Section
-              value={item.resume_rating * 10}
-              color={item.resume_rating > 7.5 ? 'teal' : item.resume_rating > 5 ? 'yellow' : 'red'}
-            />
-          </Progress.Root>
+          <Text c={item.resume_rating > 7.5 ? 'teal' : item.resume_rating > 5 ? 'yellow' : 'red'}>
+            {item.resume_rating} / 10
+          </Text>
         </Table.Td>
       </Tooltip>
 
@@ -175,7 +185,7 @@ export default function CandidateList({ interviewed }: { interviewed?: boolean }
         </Title>
       </Center>
       <Table.ScrollContainer minWidth={800}>
-        <Table verticalSpacing="sm" striped highlightOnHover withTableBorder>
+        <Table verticalSpacing="sm" striped highlightOnHover withRowBorders withTableBorder>
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Employee</Table.Th>

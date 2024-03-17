@@ -5,6 +5,7 @@ import { LoadingOverlay } from '@mantine/core';
 // Pages
 import { GeneralPageContainer } from '@/pages/General.page';
 import { HeaderPage } from '@/pages/Header.page';
+import AppliedJobs from '@/components/AppliedJobs';
 
 // Components
 const CreateEditJob = lazy(() => import('@/components/CreateEditJob'));
@@ -397,5 +398,27 @@ export const privateRoutes = [
     ),
     name: 'CandidatesPage',
     user: 'admin',
+  },
+  {
+    url: '/applied-jobs',
+    component: (
+      <GeneralPageContainer
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <AppliedJobs />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'AppliedJobsPage',
+    user: 'client',
   },
 ];

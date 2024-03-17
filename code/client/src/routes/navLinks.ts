@@ -1,4 +1,10 @@
-import { IconBriefcase, IconBriefcase2, IconBriefcaseOff, IconSearch } from '@tabler/icons-react';
+import {
+  IconAlignBoxBottomLeft,
+  IconBriefcase,
+  IconBriefcase2,
+  IconBriefcaseOff,
+  IconSearch,
+} from '@tabler/icons-react';
 
 export const navLinks = [
   {
@@ -23,6 +29,12 @@ export const navLinks = [
     label: 'Search Jobs',
     link: '/search-jobs',
     icon: IconSearch,
+    user: 'client',
+  },
+  {
+    label: 'Applied Jobs',
+    link: '/applied-jobs',
+    icon: IconAlignBoxBottomLeft,
     user: 'client',
   },
 ];

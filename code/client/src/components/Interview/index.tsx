@@ -369,6 +369,7 @@ export default function Interview() {
                         style={testStarted && aiPlaying ? aicamStyle : { display: 'none' }}
                         ref={aicam}
                         crossOrigin="use-credentials"
+                        controls
                       >
                         <track kind="subtitles" src={vtt} srcLang="en" label="English" default />
                       </video>

@@ -92,3 +92,5 @@ export const getCandidatesRequest = (id: string) =>
 
 // get candidate data
 export const getCandidateRequest = (id: string) => axios.get(`${JA_URL}${id}/`, requestConfig());
+
+export const getJAOfCandidateRequest = () => axios.get(`${JA_URL}candidate/`, requestConfig());
