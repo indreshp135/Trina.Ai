@@ -26,7 +26,7 @@ import { LineChart } from '@mantine/charts';
 import { preloadVideo } from '@remotion/preload';
 import { useLoading } from '@/hooks/useLoading';
 import { getCandidateRequest, getAnswersRequest } from '@/utils/requests';
-import { BACKEND_URL } from '@/config';
+import { ROOT_BACKEND_URL as BACKEND_URL } from '@/config';
 
 const UserCard = lazy(() => import('./UserCard'));
 const Analysis = lazy(() => import('./Tabs/Analysis'));
@@ -100,10 +100,6 @@ export default function CandidateView({ interviewed }: { interviewed?: boolean }
       );
 
     setResumePDF(response.data.resume_pdf);
-
-    console.log(
-      JSON.parse(response.data.answer_analysis.replace('\n', '').replace('\\"', '"')).analysis
-    );
   };
 
   useEffect(() => {

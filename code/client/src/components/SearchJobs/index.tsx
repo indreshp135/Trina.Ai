@@ -188,7 +188,7 @@ export default function SearchJob({
               <Paper mb="md">
                 <Stack py={15} px={30}>
                   <Flex justify="space-between">
-                    <Anchor size="xl" href={`/search-jobs/${x.job_id}`} target="_blank">
+                    <Anchor size="xl" href={`/search-jobs/${x.job_id}`}>
                       {x.title}{' '}
                     </Anchor>
                     <Badge color="green">

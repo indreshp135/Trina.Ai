@@ -20,8 +20,8 @@ export function StatsCard({ job }: { job: JobDataType }) {
         <Text fz="sm" c="dimmed">
           {job.lob}
         </Text>
-        <Badge color={new Date(job.closing_date) > new Date() ? 'teal' : 'red'} size="sm">
-          {new Date(job.closing_date) > new Date() ? 'Open' : 'Closed'}
+        <Badge color={new Date(job.closing_date) >= new Date() ? 'teal' : 'red'} size="sm">
+          {new Date(job.closing_date) >= new Date() ? 'Open' : 'Closed'}
         </Badge>
       </Group>
     </Paper>

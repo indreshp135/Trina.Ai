@@ -64,6 +64,7 @@ export default function Register() {
         type: 'success',
         message: 'Registration successful',
       });
+      navigate('/login');
     }
   };
 

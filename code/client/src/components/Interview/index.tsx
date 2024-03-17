@@ -24,7 +24,7 @@ import { Instructions } from './Instructions';
 import aiperson from './aiperson.png';
 import { useLoading } from '@/hooks/useLoading';
 import { getQuestionsRequest } from '@/utils/requests';
-import { BACKEND_URL } from '@/config';
+import { ROOT_BACKEND_URL as BACKEND_URL } from '@/config';
 import { ANSWER_URL } from '@/utils/urls';
 
 const INTERVIEW_DURATION = 60;

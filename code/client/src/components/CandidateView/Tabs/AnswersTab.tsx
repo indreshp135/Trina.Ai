@@ -1,11 +1,11 @@
 import { Stack, Title, Group, Card, Text } from '@mantine/core';
-import { BACKEND_URL } from '@/config';
+import { ROOT_BACKEND_URL as BACKEND_URL } from '@/config';
 
 export function AnswerCard({ video }: { video: AnswerDataType }) {
   return (
     <Card withBorder padding="lg" radius="md" mih={400} maw={360}>
       <Card.Section mb="sm">
-        <video height={200} width={360} src={BACKEND_URL + video.url} controls>
+        <video height={200} width={360} src={BACKEND_URL + video.url}>
           <track kind="captions" srcLang="en" label="English" />
         </video>
       </Card.Section>

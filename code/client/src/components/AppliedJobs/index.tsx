@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Center, Container, Group, Title } from '@mantine/core';
+import { Center, Container, SimpleGrid, Title } from '@mantine/core';
 import { useLoading } from '@/hooks/useLoading';
 import { getJAOfCandidateRequest } from '@/utils/requests';
 import { StatsCard } from './ViewCard';
@@ -10,7 +10,6 @@ export default function AppliedJobs() {
 
   const getData = async () => {
     const response = await request(getJAOfCandidateRequest);
-    console.log(response);
     setData(response.data);
   };
 
@@ -23,9 +22,9 @@ export default function AppliedJobs() {
       <Center>
         <Title order={1}>Applied Jobs</Title>
       </Center>
-      <Group mt={20}>
+      <SimpleGrid cols={3} spacing="ms">
         {data && data.map((job: any) => <StatsCard key={job.id} job={job.job_id} />)}
-      </Group>
+      </SimpleGrid>
     </Container>
   );
 }
