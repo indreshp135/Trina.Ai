@@ -7,6 +7,10 @@ import os
 def extract_json(func):
     async def wrapper(*args, **kwargs):
         response = await func(*args, **kwargs)
+        # append args and response to a file
+        with open("openai_responses.txt", "a") as f:
+            f.write(f"Args: {args}\nResponse: {response}\n\n")
+        # use regex to get everything between { and } including new lines
         print(response)
         # use regex to get everything between { and } including new lines
         json_data = re.search(r"{.*}", response, re.DOTALL)

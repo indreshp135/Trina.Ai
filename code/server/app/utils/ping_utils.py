@@ -96,8 +96,8 @@ def calculate_confidence_score(results):
 def prepare_response_for_resume_ratings(
     all_analysis, threshold, maxMatches, downloads_folder
 ):
-    # # filter analysis by threshold
-    # all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
+    # filter analysis by threshold
+    all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
     # sort analysis by rating, if rating is same then by confidence, if confidence is same then technicalKnowledgeRating
     
@@ -108,7 +108,9 @@ def prepare_response_for_resume_ratings(
         reverse=True,
     )
 
-    all_analysis = all_analysis[:maxMatches]
+    # all_analysis = all_analysis[:maxMatches]
+    # return a mazimum of three matches only
+    all_analysis = all_analysis[:3]
 
     # calculate confidence score with only top 3
     
