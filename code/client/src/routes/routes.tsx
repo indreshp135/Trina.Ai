@@ -5,7 +5,6 @@ import { LoadingOverlay } from '@mantine/core';
 // Pages
 import { GeneralPageContainer } from '@/pages/General.page';
 import { HeaderPage } from '@/pages/Header.page';
-import AppliedJobs from '@/components/AppliedJobs';
 
 // Components
 const CreateEditJob = lazy(() => import('@/components/CreateEditJob'));
@@ -21,6 +20,9 @@ const CandidateView = lazy(() => import('@/components/CandidateView'));
 const CandidateList = lazy(() => import('@/components/CandidateList'));
 const SearchJob = lazy(() => import('@/components/SearchJobs'));
 const Register = lazy(() => import('@/components/Auth/Register'));
+const DemoInterview = lazy(() => import('@/components/DemoInterview'));
+const AppliedJobs = lazy(() => import('@/components/AppliedJobs'));
+
 export const publicRoutes = [
   {
     url: '/',
@@ -87,6 +89,48 @@ export const publicRoutes = [
     ),
     name: 'AuthPage',
   },
+  {
+    url: '/interview',
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <DemoInterview />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'InterviewPage',
+  },
+  {
+    url: '/interview-over',
+    component: (
+      <HeaderPage
+        child={
+          <Suspense
+            fallback={
+              <LoadingOverlay
+                loaderProps={{
+                  type: 'bars',
+                }}
+              />
+            }
+          >
+            <InterviewOver />
+          </Suspense>
+        }
+      />
+    ),
+    name: 'InterviewOverPage',
+  },
 ];
 
 export const privateRoutes = [
@@ -112,28 +156,7 @@ export const privateRoutes = [
     name: 'InterviewPage',
     user: 'client',
   },
-  {
-    url: '/interview-over',
-    component: (
-      <HeaderPage
-        child={
-          <Suspense
-            fallback={
-              <LoadingOverlay
-                loaderProps={{
-                  type: 'bars',
-                }}
-              />
-            }
-          >
-            <InterviewOver />
-          </Suspense>
-        }
-      />
-    ),
-    name: 'InterviewOverPage',
-    user: 'client',
-  },
+
   {
     url: '/jobs',
     component: (

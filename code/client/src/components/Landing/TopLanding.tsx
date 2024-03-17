@@ -34,7 +34,7 @@ export default function TopLanding() {
                 size="md"
                 color="gray"
                 className={classes.control}
-                onClick={() => navigate('/login')}
+                onClick={() => navigate('/interview')}
               >
                 Try a demo interview
               </Button>
