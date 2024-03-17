@@ -1,5 +1,3 @@
-# artifacts/test_results
-
 ## Testing
 
 We conducted thorough testing of the application to ensure its functionality and performance. Here are the test results for four sample requests:
