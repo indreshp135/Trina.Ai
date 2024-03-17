@@ -24,7 +24,6 @@ import { Instructions } from './Instructions';
 import aiperson from './aiperson.png';
 import { useLoading } from '@/hooks/useLoading';
 import { getQuestionsRequest } from '@/utils/requests';
-import { ROOT_BACKEND_URL as BACKEND_URL } from '@/config';
 import { ANSWER_URL } from '@/utils/urls';
 
 const INTERVIEW_DURATION = 60;
@@ -101,7 +100,7 @@ export default function Interview() {
       await setInterviewVideosUrl(response.data.list_of_videos);
     }
     interviewVideosUrl.forEach((videos: QuestionDataType) => {
-      preloadVideo(BACKEND_URL + videos.url);
+      preloadVideo(videos.url);
     });
   };
 
@@ -151,8 +150,8 @@ export default function Interview() {
       return;
     }
     if (!aicam.current) return;
-    aicam.current.src = BACKEND_URL + interviewVideosUrl[currentQuestion].url;
-    setVtt(BACKEND_URL + interviewVideosUrl[currentQuestion].vtt);
+    aicam.current.src = interviewVideosUrl[currentQuestion].url;
+    setVtt(interviewVideosUrl[currentQuestion].vtt);
 
     aicam.current.onloadeddata = () => {
       setAiPlaying(true);

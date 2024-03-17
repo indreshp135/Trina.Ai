@@ -26,7 +26,6 @@ import { LineChart } from '@mantine/charts';
 import { preloadVideo } from '@remotion/preload';
 import { useLoading } from '@/hooks/useLoading';
 import { getCandidateRequest, getAnswersRequest } from '@/utils/requests';
-import { ROOT_BACKEND_URL as BACKEND_URL } from '@/config';
 
 const UserCard = lazy(() => import('./UserCard'));
 const Analysis = lazy(() => import('./Tabs/Analysis'));
@@ -80,7 +79,7 @@ export default function CandidateView({ interviewed }: { interviewed?: boolean }
       await setInterview(response.data.list_of_videos);
     }
     interview.forEach((videos: AnswerDataType) => {
-      preloadVideo(BACKEND_URL + videos.url);
+      preloadVideo(videos.url);
     });
   };
 
