@@ -2,16 +2,14 @@
 
 <a href="https://carnation.southindia.cloudapp.azure.com/" target="_blank" title="Go to the Trina.ai website"><img width="196px" alt="trina.ai logo" src="./code/client/src/components/Header/logo.png"></a>
 
-<a name="readme-top"></a>
+
+[![Trina.ai](https://img.shields.io/badge/Trina.ai-Visit%20Website-blue?style=for-the-badge&logo=appveyor)](https://carnation.southindia.cloudapp.azure.com/)
 
 Trina revolutionizes hiring with advanced AI features, including intelligent interviewing and resume analysis. It's the future of recruitment, making hiring smarter and more efficient. Join us and experience the difference with Trina.
 
-<video width="100%" height="100%" controls autoplay loop>
-  <source src="./artifacts/demo_presentation/demo-video.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+https://github.com/Hackathon2024-March/carnation/assets/63254562/e24844a1-3085-4090-b0d2-f18ce06e83e0
 
-[Click here to watch on YouTube](https://www.youtube.com/watch?v=iVQQzjhngdY)
+[Click here to check the demo video in youtube with full clarity](https://www.youtube.com/watch?v=iVQQzjhngdY)
 
 </div>
 
@@ -23,6 +21,10 @@ Trina revolutionizes hiring with advanced AI features, including intelligent int
 3. **Interview Analysis**: Trina uses AI to analyze interviews and provide insights on the candidate's performance.
 
 4. **Job Matching**: Trina matches candidates with job openings, making it easier to find the right fit.
+
+## 🏗️ Architecture
+
+[High Level Design Architecture](./artifacts/design/README.md)
 
 ## 🚀 Getting Started
 1. **Clone the repository**:
@@ -61,18 +63,26 @@ Trina revolutionizes hiring with advanced AI features, including intelligent int
 > ```sh
 > docker compose up -d
 
-6. **Run migrations and start the server**:
+6. **Copy lipsync models to the server**:
+    Download the model from [this link](https://drive.google.com/file/d/1koFfBHRCI-i20Cd7IEVR6v6vvRg-ACY5/view?usp=sharing) and place it in the `carnation/code/server/trylipsync` folder.
+
+    Download the video from [this link](https://drive.google.com/file/d/1bKqRy78HN63nXS318OMOAnmNM-d1D46j/view?usp=sharing) and place it in the `carnation/code/server/trylipsync/cache` folder.
+
+7. **Run migrations and start the server**:
     ```sh
     cd carnation/code/server
     python manage.py migrate
     python manage.py runserver
     ```
 
-7. **Start the celery worker**:
+8. **Start the celery worker**:
     ```sh
     cd carnation/code/server
     celery -A server worker -l info
     ```
 
-You can now access the Trina.ai website at [http://localhost:5173](http://localhost:5173).
+Now you are good to go...
 
+## 📝 Conclusion
+
+Trina is the future of hiring, making the process smarter and more efficient. With advanced AI features, including intelligent interviewing and resume analysis, Trina revolutionizes recruitment. Join us and experience the difference with Trina. Thank you for using Trina.
