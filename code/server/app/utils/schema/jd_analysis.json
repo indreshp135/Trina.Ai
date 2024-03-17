@@ -42,6 +42,7 @@
     "areasForConsideration",
     "overallSummary",
     "rating",
-    "confidence"
+    "confidence",
+    "technicalKnowledgeRating"
   ]
 }

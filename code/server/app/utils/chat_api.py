@@ -16,6 +16,7 @@ def extract_json(func):
                 "overallSummary",
                 "rating",
                 "confidence",
+                "technicalKnowledgeRating",
             ]
             json_data = json.loads(json_data)
             for key in required_keys:
