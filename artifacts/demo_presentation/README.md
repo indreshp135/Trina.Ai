@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://carnation.southindia.cloudapp.azure.com/" target="_blank" title="Go to the Trina.ai website"><img width="196px" alt="trina.ai logo" src="./code/client/src/components/Header/logo.png"></a>
+<a href="https://carnation.southindia.cloudapp.azure.com/" target="_blank" title="Go to the Trina.ai website"><img width="196px" alt="trina.ai logo" src="/code/client/src/components/Header/logo.png"></a>
 
 
 [![Trina.ai](https://img.shields.io/badge/Trina.ai-Visit%20Website-blue?style=for-the-badge&logo=appveyor)](https://carnation.southindia.cloudapp.azure.com/)
