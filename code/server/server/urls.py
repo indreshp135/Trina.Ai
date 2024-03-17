@@ -66,7 +66,10 @@ urlpatterns = [
     ##Ping related
 
     path('ping/', PingFunc, name='Upload ping'),
-    path('ping', PingFunc, name='Upload ping')
+    path('ping', PingFunc, name='Upload ping'),
+    
+    path('search/', PingFunc, name='Search'),
+    path('search', PingFunc, name='Search'),
     ])),
 ]
 

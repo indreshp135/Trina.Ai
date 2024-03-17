@@ -96,8 +96,11 @@ def calculate_confidence_score(results):
 def prepare_response_for_resume_ratings(
     all_analysis, threshold, maxMatches, downloads_folder
 ):
-    # filter analysis by threshold
-    all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
+    # remove None values from analysis
+    all_analysis = [a for a in all_analysis if a is not None]
+
+    # # filter analysis by threshold
+    # all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
     # sort analysis by rating, if rating is same then by confidence, if confidence is same then technicalKnowledgeRating
     
@@ -136,14 +139,22 @@ def prepare_response_for_resume_ratings(
 
 async def get_openai_response(chat_api: ChatAPI, file_name, pdf_text, context):
     analysis_json = await chat_api.evaluate_resume(pdf_text, context)
-    analysis_json = json.loads(analysis_json)
+    # return none if none
+    if analysis_json is None:
+        return None
+
+    # analysis_json = json.loads(analysis_json)
     analysis_json["file_name"] = file_name
     return analysis_json
 
 
 async def get_openai_response_for_jd(chat_api: ChatAPI, file_name, pdf_text, context):
     analysis_json = await chat_api.evaluate_jd(context, pdf_text)
-    analysis_json = json.loads(analysis_json)
+    # return none if none
+    if analysis_json is None:
+        return None
+
+    # analysis_json = json.loads(analysis_json)
     analysis_json["file_name"] = file_name
     return analysis_json
 

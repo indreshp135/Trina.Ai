@@ -4,8 +4,6 @@ from pydub import AudioSegment
 import whisper
 from celery import shared_task
 
-model = whisper.load_model("base")  # Change this to your desired model
-
 
 @shared_task
 def extract_answers(id):
@@ -16,6 +14,8 @@ def extract_answers(id):
 
     audio_path = os.path.join(os.path.dirname(
         answer_video), ans.answer_video.name.split('/')[1].split('.')[0] + '.wav')
+    
+    print("audio path", audio_path)
 
     os.system(f"ffmpeg -i {answer_video} -vn {audio_path}")
 
@@ -28,14 +28,18 @@ def extract_answers(id):
         audio + AudioSegment.silent(duration=padding_duration_in_ms)
 
     audio.export(audio_path, format="wav")
+    
+    print("audio exported")
 
     try:
-        transcription = model.transcribe(audio_path)['text']
-
+        model = whisper.load_model("base")
+        print("audio path", audio_path)
+        transcription = model.transcribe(audio_path)
+        print("transcription done", transcription)
         print(transcription)
 
-        ans.answer_text = transcription
+        ans.answer_text = transcription['text']
         ans.save()
 
-    except:
-        print("Could not request results from Whisper")
+    except Exception as e:
+        print("Could not request results from Whisper", e)

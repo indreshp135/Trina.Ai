@@ -1,23 +1,61 @@
 from openai import AsyncAzureOpenAI as OpenAI
 import re
 import os
+import json
 
 
 # decorator to extract json from the response
 def extract_json(func):
+
+    def verify_schema(json_data):
+        # verify that the json_data matches the schema
+        required_keys = [
+            "relevantSkillsAndExperience",
+            "areasForConsideration",
+            "overallSummary",
+            "rating",
+            "confidence",
+        ]
+        json_data = json.loads(json_data)
+        for key in required_keys:
+            if key not in json_data:
+                return False
+        return True
+
     async def wrapper(*args, **kwargs):
-        response = await func(*args, **kwargs)
-        # append args and response to a file
-        with open("openai_responses.txt", "a") as f:
-            f.write(f"Args: {args}\nResponse: {response}\n\n")
-        # use regex to get everything between { and } including new lines
-        print(response)
-        # use regex to get everything between { and } including new lines
-        json_data = re.search(r"{.*}", response, re.DOTALL)
-        if json_data:
-            return json_data.group()
-        else:
-            return "{}"
+        is_schema_valid = False
+
+        # try upto 4 times to get a valid schema
+        for i in range(4):
+            response = await func(*args, **kwargs)
+            json_data = re.search(r"{.*}", response, re.DOTALL)
+            if json_data:
+                json_data = json_data.group()
+                if verify_schema(json_data):
+                    is_schema_valid = True
+                    break
+
+        if not is_schema_valid:
+            return None
+
+        json_data = json.loads(json_data)
+        return json_data
+
+
+        # old
+
+        # response = await func(*args, **kwargs)
+        # # append args and response to a file
+        # # with open("openai_responses.txt", "a") as f:
+        # #     f.write(f"Args: {args}\nResponse: {response}\n\n")
+
+        # print(response)
+
+        # json_data = re.search(r"{.*}", response, re.DOTALL)
+        # if json_data:
+        #     return json_data.group()
+        # else:
+        #     return "{}"
 
     return wrapper
 
@@ -25,9 +63,6 @@ def extract_json(func):
 # get all the schema from the schema folder
 def get_all_schema():
     schema_list = [
-        "resume_and_analysis",
-        "interview_questions",
-        "interview_analysis",
         "analysis",
         "jd_analysis",
     ]
@@ -92,8 +127,8 @@ class ChatAPI:
                     Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
                     {schema}
                     The Json Response:    
-                    """
-                }
+                    """,
+                },
             ],
         )
 
