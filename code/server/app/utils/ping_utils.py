@@ -100,6 +100,8 @@ def prepare_response_for_resume_ratings(
     # all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
     # sort analysis by rating, if rating is same then by confidence, if confidence is same then technicalKnowledgeRating
+    
+    print(all_analysis)
     all_analysis = sorted(
         all_analysis,
         key=lambda x: (x["rating"], x["technicalKnowledgeRating"], x["confidence"]),
@@ -109,7 +111,7 @@ def prepare_response_for_resume_ratings(
     all_analysis = all_analysis[:maxMatches]
 
     # calculate confidence score with only top 3
-    confidence_score = calculate_confidence_score(all_analysis[:3])
+    
 
     results = []
     for analysis in all_analysis:
@@ -121,6 +123,7 @@ def prepare_response_for_resume_ratings(
             }
         )
     clearPdfDir(downloads_folder)
+    confidence_score = calculate_confidence_score(results[:3])
     return {
         "count": len(results),
         "metadata": {"confidenceScore": confidence_score},
@@ -162,14 +165,14 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
             random.choices(string.ascii_uppercase + string.digits, k=10)
         )
         os.makedirs(downloads_folder, exist_ok=True)
-        print(downloads_folder)
+        #print(downloads_folder)
         if(storage_company=='google'):
             download_files_from_google_bucket(bucket_name, folder_path, downloads_folder)
         elif(storage_company=='azure'):
             download_files_from_azure_bucket(inputPath, downloads_folder)
 
         pdf_texts = extract_text_from_files(downloads_folder)
-        print(pdf_texts)
+        #print(pdf_texts)
         all_analysis = []
         tasks = []
         for file_name, pdf_text in pdf_texts.items():
