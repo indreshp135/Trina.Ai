@@ -9,18 +9,21 @@ def extract_json(func):
 
     def verify_schema(json_data):
         # verify that the json_data matches the schema
-        required_keys = [
-            "relevantSkillsAndExperience",
-            "areasForConsideration",
-            "overallSummary",
-            "rating",
-            "confidence",
-        ]
-        json_data = json.loads(json_data)
-        for key in required_keys:
-            if key not in json_data:
-                return False
-        return True
+        try:
+            required_keys = [
+                "relevantSkillsAndExperience",
+                "areasForConsideration",
+                "overallSummary",
+                "rating",
+                "confidence",
+            ]
+            json_data = json.loads(json_data)
+            for key in required_keys:
+                if key not in json_data:
+                    return False
+            return True
+        except:
+            return False
 
     async def wrapper(*args, **kwargs):
         is_schema_valid = False
