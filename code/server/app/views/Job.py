@@ -8,15 +8,15 @@ today = date.today() + timedelta(hours=5, minutes=30)
 
 class JobListOpen(generics.ListAPIView):
     serializer_class=JobListSerializer
-    queryset = Job.objects.filter(closing_date__gte=today)
+    queryset = Job.objects.filter(closing_date__gte=today).order_by('-created_at')
     
 class JobListClosed(generics.ListAPIView):
     serializer_class=JobListSerializer
-    queryset = Job.objects.filter(closing_date__lt=today, closing_date__gte = today - timedelta(days=2))
+    queryset = Job.objects.filter(closing_date__lt=today, closing_date__gte = today - timedelta(days=2)).order_by('-created_at')
     
 class JobListInterviewed(generics.ListAPIView):
     serializer_class=JobListSerializer
-    queryset = Job.objects.filter(closing_date__lt=today - timedelta(days=2))
+    queryset = Job.objects.filter(closing_date__lt=today - timedelta(days=2)).order_by('-created_at')
 
 class JobCreate(generics.CreateAPIView):
     queryset = Job.objects.all()
@@ -31,7 +31,7 @@ class JobUpdate(generics.UpdateAPIView):
     serializer_class=JobListSerializer
     queryset = Job.objects.all()
     
-class Job(generics.RetrieveAPIView):
+class JobSearch(generics.RetrieveAPIView):
     serializer_class=JobListSerializer
     queryset = Job.objects.all()
     lookup_field = 'job_id'

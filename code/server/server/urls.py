@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from app.views.health import ping
-from app.views.Job import JobCreate, JobDelete, JobUpdate, Job, JobListOpen, JobListClosed, JobListInterviewed
+from app.views.Job import JobCreate, JobDelete, JobUpdate, JobSearch, JobListOpen, JobListClosed, JobListInterviewed
 from app.views.JobApplication import JobApplicationList, JobApplicationIndividual
 from app.views.Candidate import UploadDrive, UploadResume, GetVideoList, UploadAnswer, GetAnswerVideosList, GetJAFromCandidate
 from app.views.Ping import PingFunc
@@ -48,7 +48,7 @@ urlpatterns = [
     path('job/', JobCreate.as_view(), name='Create Job'),
     path('job/<int:pk>/delete/', JobDelete.as_view(), name='Delete Job'),
     path('job/<int:pk>/update/', JobUpdate.as_view(), name='Update Job'),
-    path('job/<int:job_id>/', Job.as_view(), name='Get Job by job id'),
+    path('job/<int:job_id>/', JobSearch.as_view(), name='Get Job by job id'),
     
     ## Job Application related
     path('ja/candidate/', GetJAFromCandidate.as_view(), name='Get job application by candidate'),
