@@ -25,7 +25,7 @@ def get_all_schema():
         "interview_questions",
         "interview_analysis",
         "analysis",
-        "jd_analysis"
+        "jd_analysis",
     ]
     schemas = {}
     for schema in schema_list:
@@ -53,7 +53,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Return the data strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Return the data strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
@@ -75,7 +75,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position. Return the questions strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position. Return the questions strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
@@ -96,7 +96,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, evaluate the candidate's answers to the interview questions. Return the evaluation strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, evaluate the candidate's answers to the interview questions. Return the evaluation strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {
                     "role": "user",
@@ -119,7 +119,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 0 to 1. Return the data strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 0 to 1. Return the data strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
@@ -140,7 +140,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached job description, extract relevant information and assess the job's suitability for the candidate. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 0 to 1. Return the data strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached job description, extract relevant information and assess the job's suitability for the candidate. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 0 to 1. Return the data strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {"role": "user", "content": f"Resume: {resume_text}"},
                 {"role": "user", "content": f"Job Description: {job_description}"},

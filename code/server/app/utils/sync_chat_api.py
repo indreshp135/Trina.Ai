@@ -10,7 +10,7 @@ def extract_json(func):
         print("response", response)
         # use regex to get everything between { and } including new lines
         json_data = re.search(r"{.*}", response, re.DOTALL)
-        print("data_group",json_data.group())
+        print("data_group", json_data.group())
         if json_data:
             return json_data.group()
         else:
@@ -26,7 +26,7 @@ def get_all_schema():
         "interview_questions",
         "interview_analysis",
         "analysis",
-        "jd_analysis"
+        "jd_analysis",
     ]
     schemas = {}
     for schema in schema_list:
@@ -54,7 +54,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Return the data strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Return the data strictly as JSON object according to this schema  without any extra text like an API would: {schema}",
                 },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
@@ -76,7 +76,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position. Return the questions strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position. Return the questions strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {"role": "user", "content": f"Job Description: {job_description}"},
                 {"role": "user", "content": f"Resume: {resume_text}"},
@@ -97,7 +97,7 @@ class ChatAPI:
                 },
                 {
                     "role": "user",
-                    "content": f"Given the attached resume, evaluate the candidate's answers to the interview questions. Return the evaluation strictly as JSON object according to this schema: {schema}",
+                    "content": f"Given the attached resume, evaluate the candidate's answers to the interview questions. Return the evaluation strictly as JSON object according to this schema without any extra text like an API would: {schema}",
                 },
                 {
                     "role": "user",
