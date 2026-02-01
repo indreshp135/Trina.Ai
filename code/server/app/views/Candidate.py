@@ -82,7 +82,8 @@ class UploadResume(generics.CreateAPIView):
                 job_id=job,
                 resume_contents=extracted_text,
                 candidate=request.user,
-                resume_pdf=file_uploaded
+                resume_pdf=file_uploaded,
+                resume_analysis={},
             )
             response = "POST API and you have uploaded a {} file".format(
                 content_type)

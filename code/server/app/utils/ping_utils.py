@@ -9,7 +9,7 @@ from scripts.analyse import clear_files
 from app.utils.chat_api import ChatAPI
 import shutil
 from pypdf import PdfReader
-import textract
+import docx2txt
 import requests
 import xml.etree.ElementTree as ET
 def clearPdfDir(folder_path):
@@ -77,7 +77,12 @@ def extract_text_from_files(folder_path):
         file_extention = file_name.split(".")[-1]
         file_path = os.path.join(folder_path, file_name)
         if file_extention.startswith("doc"):
-            pdf_texts[file_name] = textract.process(file_path).decode("utf-8")
+            try:
+                pdf_texts[file_name] = docx2txt.process(file_path) or ""
+            except Exception as e:
+                # .doc (binary) not supported by docx2txt; only .docx is
+                print(f"Could not extract text from {file_name}: {e}")
+                pdf_texts[file_name] = ""
         else:
             pdf = PdfReader(file_path)
             pdf_texts[file_name] = ""
@@ -182,8 +187,8 @@ async def get_ratings(context, category, threshold, noOfMatches, inputPath):
     elif(re.search(azure_storage_pattern, inputPath)):
         storage_company='azure'
     chat_api = ChatAPI(
-        os.getenv("OPEN_AI_KEY"),
-        os.getenv("OPEN_AI_ENDPOINT"),
+        api_key=os.getenv("GEMINI_API_KEY"),
+        endpoint=None,
     )
     if category == "resume":
         downloads_folder = "".join(

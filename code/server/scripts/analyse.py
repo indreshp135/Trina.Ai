@@ -30,7 +30,7 @@ def analyze_resumes(today, client: ChatAPI):
                     'name': ja.candidate.first_name,
                     'link': os.environ.get('FRONTEND_URL', 'http://localhost:5173/') + '/interview/' + str(ja.ja_id)
                 }
-                from_email = "sgokulraj1525@gmail.com"
+                from_email = "indreshp135@gmail.com"
                 to_email = ja.candidate.email
                 subject = "Invitation for A.I. based interview"
 

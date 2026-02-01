@@ -1,26 +1,11 @@
-from openai import AzureOpenAI as OpenAI
+import google.generativeai as genai
 import re
 import os
+import json
 
 
-# decorator to extract json from the response
-def extract_json(func):
-    def wrapper(*args, **kwargs):
-        response = func(*args, **kwargs)
-        print("response", response)
-        # use regex to get everything between { and } including new lines
-        json_data = re.search(r"{.*}", response, re.DOTALL)
-        print("data_group", json_data.group())
-        if json_data:
-            return json_data.group()
-        else:
-            return "{}"
-
-    return wrapper
-
-
-# get all the schema from the schema folder
-def get_all_schema():
+def get_schema_dicts():
+    """Load schema JSON files as dicts for response_schema."""
     schema_list = [
         "resume_and_analysis",
         "interview_questions",
@@ -29,94 +14,146 @@ def get_all_schema():
         "jd_analysis",
     ]
     schemas = {}
-    for schema in schema_list:
-        with open(f"{os.path.dirname(__file__)}/schema/{schema}.json", "r") as f:
-            schemas[schema] = f.read()
+    base = os.path.dirname(__file__)
+    for name in schema_list:
+        with open(f"{base}/schema/{name}.json", "r") as f:
+            schemas[name] = json.load(f)
     return schemas
 
 
+# Keys the Gemini SDK Schema proto accepts; others (e.g. minimum, maximum) are stripped.
+_SCHEMA_ALLOWED_KEYS = frozenset(
+    {"type", "format", "description", "properties", "items", "required", "enum"}
+)
+
+
+def _normalize_schema_for_sdk(schema):
+    """Recursively normalize JSON Schema so the SDK accepts it.
+    - type must be a single string (not e.g. ["string", "null"]).
+    - Strips fields the Schema proto doesn't support (e.g. minimum, maximum).
+    """
+    if not isinstance(schema, dict):
+        return schema
+    out = {}
+    for key, value in schema.items():
+        if key not in _SCHEMA_ALLOWED_KEYS:
+            continue
+        if key == "type" and isinstance(value, list):
+            out[key] = next((t for t in value if t != "null"), value[0])
+        elif key == "properties" and isinstance(value, dict):
+            out[key] = {k: _normalize_schema_for_sdk(v) for k, v in value.items()}
+        elif key == "items" and isinstance(value, dict):
+            out[key] = _normalize_schema_for_sdk(value)
+        elif key == "required" and isinstance(value, list):
+            out[key] = value
+        else:
+            out[key] = value
+    return out
+
+
+def _build_prompt(messages):
+    """Convert OpenAI-style messages to a single prompt string for Gemini."""
+    parts = []
+    for msg in messages:
+        role = msg.get("role", "user")
+        content = msg.get("content", "")
+        if role == "system":
+            parts.append(f"System: {content}")
+        else:
+            parts.append(f"{content}")
+    return "\n\n".join(parts)
+
+
+def _call_gemini(api_key, model_name, messages, schema_dict):
+    """Sync call to Gemini with structured output."""
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel(model_name)
+    prompt = _build_prompt(messages)
+    normalized_schema = _normalize_schema_for_sdk(schema_dict)
+    generation_config = {
+        "response_mime_type": "application/json",
+        "response_schema": normalized_schema,
+    }
+    response = model.generate_content(
+        prompt,
+        generation_config=generation_config,
+    )
+    if response.text:
+        return response.text
+    raise ValueError("Empty or blocked response from Gemini")
+
+
+def _parse_json_response(response_text):
+    """Extract JSON from response (for backward compatibility with callers)."""
+    if not response_text:
+        return "{}"
+    match = re.search(r"{.*}", response_text, re.DOTALL)
+    return match.group() if match else "{}"
+
+
 class ChatAPI:
-    def __init__(self, api_key, endpoint) -> None:
-        self.client = OpenAI(
-            api_key=api_key, azure_endpoint=endpoint, api_version="2024-02-15-preview"
+    def __init__(self, api_key, endpoint=None) -> None:
+        self.api_key = api_key
+        self.model_name = os.environ.get(
+            "GEMINI_MODEL", "gemini-2.5-flash-lite"
         )
-        self.schemas = get_all_schema()
+        self.schema_dicts = get_schema_dicts()
 
-    @extract_json
     def extract_and_analyse_resume(self, job_description, resume_text):
-        schema = self.schemas["resume_and_analysis"]
-        completion = self.client.chat.completions.create(
-            model="tvk",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "You are a helpful assistant who can analyze resumes and job descriptions to help identify the best candidates for a job.",
-                },
-                {"role": "user", "content": f"Job Description: {job_description}"},
-                {"role": "user", "content": f"Resume: {resume_text}"},
-                {
-                    "role": "user",
-                    "content": f"""Given the attached resume, extract relevant information and assess the candidate's suitability for the position.
-                    Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10.
-                    Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
-                    {schema}
-                    The Json Response:    
-                    """,
-                },
-            ],
+        schema_dict = self.schema_dicts["resume_and_analysis"]
+        messages = [
+            {
+                "role": "system",
+                "content": "You are a helpful assistant who can analyze resumes and job descriptions to help identify the best candidates for a job.",
+            },
+            {"role": "user", "content": f"Job Description: {job_description}"},
+            {"role": "user", "content": f"Resume: {resume_text}"},
+            {
+                "role": "user",
+                "content": "Given the attached resume, extract relevant information and assess the candidate's suitability for the position. Highlight relevant skills, experience, and qualifications. Provide an overall rating on a scale of 1-10. Respond with JSON matching the required schema only.",
+            },
+        ]
+        response = _call_gemini(
+            self.api_key, self.model_name, messages, schema_dict
         )
+        return _parse_json_response(response)
 
-        completion.usage.total_tokens
-        return completion.choices[0].message.content
-
-    @extract_json
     def generate_interview_questions(self, job_description, resume_text):
-        schema = self.schemas["interview_questions"]
-        completion = self.client.chat.completions.create(
-            model="tvk",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "You are a helpful assistant who can generate interview questions for a remote video interview based on a job description and a resume. The questions should be easy given the experience mentioned in their resume, and they should be answerable within 30 seconds.",
-                },
-                {"role": "user", "content": f"Job Description: {job_description}"},
-                {"role": "user", "content": f"Resume: {resume_text}"},
-                {
-                    "role": "user",
-                    "content": f"""Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position.
-                    Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
-                    {schema}
-                    The Json Response:    
-                    """,
-                },
-            ],
+        schema_dict = self.schema_dicts["interview_questions"]
+        messages = [
+            {
+                "role": "system",
+                "content": "You are a helpful assistant who can generate interview questions for a remote video interview based on a job description and a resume. The questions should be easy given the experience mentioned in their resume, and they should be answerable within 30 seconds.",
+            },
+            {"role": "user", "content": f"Job Description: {job_description}"},
+            {"role": "user", "content": f"Resume: {resume_text}"},
+            {
+                "role": "user",
+                "content": "Given the attached resume, generate 3 technical interview and 3 non-technical questions based on the candidate's suitability for the position. Respond with JSON matching the required schema only.",
+            },
+        ]
+        response = _call_gemini(
+            self.api_key, self.model_name, messages, schema_dict
         )
+        return _parse_json_response(response)
 
-        return completion.choices[0].message.content
-
-    @extract_json
     def evaluate_interview_answers(self, questions_and_answers):
-        schema = self.schemas["interview_analysis"]
-        completion = self.client.chat.completions.create(
-            model="tvk",
-            messages=[
-                {
-                    "role": "system",
-                    "content": "You are a helpful assistant who can evaluate interview answers based on a set of interview questions.",
-                },
-                {
-                    "role": "user",
-                    "content": f"Questions and Answers: {questions_and_answers}",
-                },
-                {
-                    "role": "user",
-                    "content": f"""Given the questions and anwers to the interview, evaluate the candidate's answers to the interview questions.
-                    Do not include any explanations, only provide a RFC8259 compliant JSON response following this schema (use the schema to generate the json object) without deviation:
-                    {schema}
-                    The Json Response:    
-                    """,
-                },
-            ],
+        schema_dict = self.schema_dicts["interview_analysis"]
+        messages = [
+            {
+                "role": "system",
+                "content": "You are a helpful assistant who can evaluate interview answers based on a set of interview questions.",
+            },
+            {
+                "role": "user",
+                "content": f"Questions and Answers: {questions_and_answers}",
+            },
+            {
+                "role": "user",
+                "content": "Given the questions and answers to the interview, evaluate the candidate's answers to the interview questions. Respond with JSON matching the required schema only.",
+            },
+        ]
+        response = _call_gemini(
+            self.api_key, self.model_name, messages, schema_dict
         )
-
-        return completion.choices[0].message.content
+        return _parse_json_response(response)

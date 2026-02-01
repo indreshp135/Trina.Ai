@@ -6,7 +6,7 @@ import json
 import re
 import asyncio
 
-from chat_api import ChatAPI
+from app.utils.chat_api import ChatAPI
 
 
 def download_files_from_bucket(bucket_name, destination_folder):
@@ -48,6 +48,8 @@ def calculate_confidence_score(results):
 
 
 def prepare_response_for_resume_ratings(all_analysis, threshold, maxMatches):
+    # remove None results
+    all_analysis = [a for a in all_analysis if a is not None]
     # filter analysis by threshold
     all_analysis = [a for a in all_analysis if a["rating"] >= threshold]
 
@@ -90,7 +92,10 @@ def get_bucket_name_from_url(inputPath):
 
 async def get_openai_response(chat_api: ChatAPI, pdf_id, pdf_text, context):
     analysis_json = await chat_api.evaluate_resume(pdf_text, context)
-    analysis_json = json.loads(analysis_json)
+    if analysis_json is None:
+        return None
+    if isinstance(analysis_json, str):
+        analysis_json = json.loads(analysis_json)
     analysis_json["id"] = pdf_id
     return analysis_json
 
@@ -99,8 +104,8 @@ async def get_openai_response(chat_api: ChatAPI, pdf_id, pdf_text, context):
 async def get_resume_ratings(context, category, threshold, noOfMatches, inputPath):
     bucket_name = get_bucket_name_from_url(inputPath)
     chat_api = ChatAPI(
-        os.getenv("OPEN_AI_KEY"),
-        os.getenv("OPEN_AI_ENDPOINT"),
+        api_key=os.getenv("GEMINI_API_KEY"),
+        endpoint=None,
     )
     if category == "resume":
         downloads_folder = "".join(

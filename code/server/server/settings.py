@@ -35,7 +35,7 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 CRONJOBS = [
-    ('0 1 * * *', 'app.cron.everyday', '>> ' +
+    ('* * * * *', 'app.cron.everyday', '>> ' +
      os.path.join(BASE_DIR, 'log/cron.log'+' 2>&1 '))
 ]
 # Application definition

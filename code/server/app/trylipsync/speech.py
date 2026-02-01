@@ -16,7 +16,7 @@ def generate_video(qn, fileName):
     BASE_DIR = settings.BASE_DIR
     audio_file_path = os.path.join(BASE_DIR, f'app/audio_files/{fileName}.mp3')
     video_file_path = os.path.join(BASE_DIR, f'app/video_files/{fileName}.mp4')
-    interviewer_path = os.path.join(BASE_DIR, 'app/interviewer/video.mp4')
+    interviewer_path = os.path.join(BASE_DIR, 'app/trylipsync/interviewer.png')
     checkpoint_path = os.path.join(BASE_DIR, 'app/trylipsync/wav2lip_gan.pth')
     cache_dir = os.path.join(BASE_DIR, "app/trylipsync/cache")
 

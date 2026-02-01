@@ -48,8 +48,8 @@
           "maximum": 10
         }
       },
-      "required": ["positives", "negatives", "overallSummary", "rating"]
+      "required": ["positives", "negatives", "overallSummary", "overallRating"]
     }
   },
-  "required": ["resume", "analysis"]
+  "required": ["analysis"]
 }
