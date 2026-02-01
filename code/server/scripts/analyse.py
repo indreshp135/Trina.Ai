@@ -12,7 +12,7 @@ from datetime import timedelta
 
 
 def analyze_resumes(today, client: ChatAPI):
-    closing_jobs = Job.objects.filter(closing_date__lt=today)
+    closing_jobs = Job.objects.filter(closing_date__gte=today)
     print(f'{closing_jobs.count()} jobs have closing date {today}')
     for job in closing_jobs:
         print(f'Fetching resumes for job {job}')
@@ -30,7 +30,7 @@ def analyze_resumes(today, client: ChatAPI):
                     'name': ja.candidate.first_name,
                     'link': os.environ.get('FRONTEND_URL', 'http://localhost:5173/') + '/interview/' + str(ja.ja_id)
                 }
-                from_email = "indreshp135@gmail.com"
+                from_email = "indresh.pradeepkumar@gmail.com"
                 to_email = ja.candidate.email
                 subject = "Invitation for A.I. based interview"
 
