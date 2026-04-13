@@ -1,5 +1,6 @@
 from app.models import InitialScreening
 import os
+import subprocess
 from pydub import AudioSegment
 import whisper
 from celery import shared_task
@@ -17,7 +18,8 @@ def extract_answers(id):
     
     print("audio path", audio_path)
 
-    os.system(f"ffmpeg -i {answer_video} -vn {audio_path}")
+    # Use a list of args (shell=False) to prevent command injection via filenames.
+    subprocess.run(["ffmpeg", "-i", answer_video, "-vn", audio_path], check=True)
 
     # pad audio with silence
     audio = AudioSegment.from_wav(audio_path)

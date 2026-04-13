@@ -12,11 +12,15 @@ from app.utils.drive import pdf_list_from_drive
 from app.utils.ocr import ResumeOcr
 from app.models import JobApplication, Job, InitialScreening
 from rest_framework.authentication import TokenAuthentication, BasicAuthentication
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from app.utils.extract_answers import extract_answers
 from app.serializers.JobApplicationSerializer import JobApplicationListSerializer
 
 
 class GetVideoList(views.APIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
+
     @swagger_auto_schema(operation_description='Get video list for job application')
     def get(self, request, job_application_id):
         try:
@@ -27,10 +31,13 @@ class GetVideoList(views.APIView):
                                "vtt": x.vtt_file.url} for x in initial_screening]
             return JsonResponse({'status': 200, 'list_of_videos': list_of_videos})
         except ValueError:
-            return JsonResponse({'status': 500, 'error': ValueError})
+            return JsonResponse({'status': 500, 'error': 'Invalid job application ID'})
 
 
 class GetAnswerVideosList(views.APIView):
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAdminUser]
+
     @swagger_auto_schema(operation_description='Get answer video list for job application')
     def get(self, request, job_application_id):
         try:
@@ -40,7 +47,7 @@ class GetAnswerVideosList(views.APIView):
                                "answer_text": x.answer_text, "question_text": x.question_text} for x in initial_screening]
             return JsonResponse({'status': 200, 'list_of_videos': list_of_videos})
         except ValueError:
-            return JsonResponse({'status': 500, 'error': ValueError})
+            return JsonResponse({'status': 500, 'error': 'Invalid job application ID'})
 
 
 class UploadResume(generics.CreateAPIView):
@@ -111,6 +118,8 @@ class UploadResume(generics.CreateAPIView):
 )
 @api_view(["POST"])
 def UploadDrive(request):
+    if not request.user or not request.user.is_authenticated:
+        return JsonResponse({'status': 401, 'error': 'Authentication required'}, status=401)
     file_list = pdf_list_from_drive(request.data['drive'])
     if hasattr(file_list[0], 'error'):
         return (JsonResponse({'status': 500, 'error': file_list}))
@@ -120,6 +129,8 @@ def UploadDrive(request):
 class UploadAnswer(generics.CreateAPIView):
     parser_classes = (MultiPartParser, FormParser)
     serializer_class = UploadAnswerSerializer
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAuthenticated]
 
     @swagger_auto_schema(
         manual_parameters=[

@@ -21,20 +21,17 @@ class RegisterView(APIView):
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
         if serializer.is_valid():
-            if serializer.validated_data['role'] == 'admin':
-                user = User.objects.create_superuser(username=serializer.validated_data['email'],
-                                                email=serializer.validated_data['email'],
-                                                password=serializer.validated_data['password'])
-                user.first_name = serializer.validated_data['name']
-                user.save()
-                return Response({'message': "Admin created successfully"}, status=status.HTTP_201_CREATED)
-            else:
-                user = User.objects.create_user(username=serializer.validated_data['email'],
-                                                email=serializer.validated_data['email'],
-                                                password=serializer.validated_data['password'])
-                user.first_name = serializer.validated_data['name']
-                user.save()
-                return Response({'message': "User created successfully"}, status=status.HTTP_201_CREATED)
+            # Superuser/admin accounts must be created via Django management
+            # commands or a protected internal endpoint — never via this public
+            # endpoint. Ignore any 'role: admin' submitted by the caller.
+            user = User.objects.create_user(
+                username=serializer.validated_data['email'],
+                email=serializer.validated_data['email'],
+                password=serializer.validated_data['password'],
+            )
+            user.first_name = serializer.validated_data['name']
+            user.save()
+            return Response({'message': "User created successfully"}, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 

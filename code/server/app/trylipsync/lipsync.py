@@ -251,11 +251,11 @@ class LipSync:
             print('Extracting raw audio...')
 
             filename = self.create_temp_file('wav')
-            command = 'ffmpeg -y -i {} -strict -2 {} -loglevel {}'.format(
-                audio_file, filename, self.ffmpeg_loglevel
+            # Use a list of args (shell=False) to prevent command injection.
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", audio_file, "-strict", "-2", filename, "-loglevel", self.ffmpeg_loglevel],
+                check=False
             )
-
-            subprocess.call(command, shell=True)
             audio_file = filename
 
         wav = audio.load_wav(audio_file, 16000)
@@ -314,9 +314,10 @@ class LipSync:
 
         out.release()
 
-        command = 'ffmpeg -y -i {} -i {} -strict -2 -q:v 1 {} -loglevel {}'.format(
-            audio_file, temp_result_avi, outfile, self.ffmpeg_loglevel
+        # Use a list of args (shell=False) to prevent command injection.
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", audio_file, "-i", temp_result_avi, "-strict", "-2", "-q:v", "1", outfile, "-loglevel", self.ffmpeg_loglevel],
+            check=False
         )
-        subprocess.call(command, shell=True)
 
         return outfile
