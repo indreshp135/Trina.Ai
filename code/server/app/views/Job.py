@@ -2,6 +2,7 @@ from rest_framework import generics
 from app.models import Job
 from app.serializers.JobSerializer import JobSerializer, JobListSerializer
 from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import IsAdminUser
 from datetime import date, timedelta
 
 today = date.today() + timedelta(hours=5, minutes=30)
@@ -26,10 +27,14 @@ class JobCreate(generics.CreateAPIView):
 class JobDelete(generics.DestroyAPIView):
     serializer_class=JobListSerializer
     queryset = Job.objects.all()
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAdminUser]
 
 class JobUpdate(generics.UpdateAPIView):
     serializer_class=JobListSerializer
     queryset = Job.objects.all()
+    authentication_classes = [TokenAuthentication]
+    permission_classes = [IsAdminUser]
     
 class JobSearch(generics.RetrieveAPIView):
     serializer_class=JobListSerializer

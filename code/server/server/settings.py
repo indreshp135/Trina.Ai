@@ -23,12 +23,18 @@ environ.Env.read_env(env_file=os.path.join(BASE_DIR, ".env"))
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-d00v(^=yklz+nnif^+12zbb*2=n_f(j*fz88-99$^tm@)bnn1)'
+# Set SECRET_KEY in your .env file. The insecure fallback is for local dev only.
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-d00v(^=yklz+nnif^+12zbb*2=n_f(j*fz88-99$^tm@)bnn1)'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Set DEBUG=True in .env for local development only.
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['*']
+# Comma-separated list of allowed hosts (e.g. ALLOWED_HOSTS=example.com,www.example.com)
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 CSRF_TRUSTED_ORIGINS = [
      os.getenv('FRONTEND_URL', 'http://localhost:5173'),
@@ -164,12 +170,10 @@ REST_FRAMEWORK = {
     ],
 }
 
-CORS_ALLOW_ALL_ORIGINS = True
+# Do NOT set CORS_ALLOW_ALL_ORIGINS = True — it overrides the allowlist and
+# combined with CORS_ALLOW_CREDENTIALS exposes session tokens to any origin.
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
-    os.getenv('FRONTEND_URL', 'http://localhost:5173'),
-]
-CORS_ALLOWED_ORIGIN_REGEXES = [
     os.getenv('FRONTEND_URL', 'http://localhost:5173'),
 ]
 
